@@ -1,0 +1,8 @@
+{
+  "schema_version": "hatch.probe_ui_session.v1",
+  "socket": "/home/hatch/workspace/ts-spaces/amir-sport-website/.harness/probe-ui/sock",
+  "slug": "amir-sport-website",
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-d2f59e00-9a01-484f-9c7c-97675770ad51/",
+  "audit_session_id": "dbe71df6-b52a-4326-ab67-ca56d4d0808c",
+  "pid": 9303
+}
