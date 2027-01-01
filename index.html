@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <link rel="preload" as="image" href="assets/hero-1.webp" media="(min-width:681px)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-1m.webp" media="(max-width:680px)" fetchpriority="high" />
-<script>(function(){var d=document.documentElement;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");var h=location.hash;if(h&&h!=="#top")return;try{if(sessionStorage.getItem("amir-preloader-seen"))return;sessionStorage.setItem("amir-preloader-seen","1");}catch(e){}d.classList.add("preloading");})();</script>
+<script>(function(){var d=document.documentElement;var h=location.hash;var nonHome=h==="#contact"||/^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps)(\/|$)/.test(h);d.classList.add("hdr");if(!nonHome){d.classList.add("home-view");if(!h||h==="#top")d.classList.add("over-hero");}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");if(h&&h!=="#top")return;try{if(sessionStorage.getItem("amir-preloader-seen"))return;sessionStorage.setItem("amir-preloader-seen","1");}catch(e){}d.classList.add("preloading");})();</script>
 <title>Amir Sport — Premium Sportswear &amp; Equipment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,9 +33,12 @@
   --ease:cubic-bezier(.22,.61,.21,1);
   --shadow-card:0 10px 28px rgba(3,40,46,.10);
   --shadow-lift:0 22px 44px rgba(3,40,46,.18);
+  --topbar-h:36px;
+  --header-h:86px;
+  --head-h:calc(var(--topbar-h) + var(--header-h));
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 14px)}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -57,51 +60,109 @@ p{margin:0;text-wrap:pretty}
 .icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .icon.fill{fill:currentColor;stroke:none}
 
-/* ---------- top bar ---------- */
-.topbar{background:var(--black);color:#d7e6e9;font-size:12.5px;font-weight:600;letter-spacing:.02em}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px;padding-top:5px;padding-bottom:5px}
-.topbar .left,.topbar .right{display:flex;align-items:center;gap:10px;white-space:nowrap}
-.topbar .sep{width:1px;height:14px;background:#33454b}
-.topbar .icon{width:14px;height:14px;color:var(--teal-bright)}
-.topbar a{display:inline-flex;align-items:center;gap:6px;padding:4px 0}
-.topbar a:hover{color:#fff}
-
-/* ---------- header ---------- */
-header.site{
-  position:sticky;top:0;z-index:60;background:#fff;
-  box-shadow:0 1px 0 var(--line);
-  transition:box-shadow .25s var(--ease);
+/* ---------- top bar + header ----------
+   The whole head (teal strip + dark bar) is one fixed stack, so the
+   page content never shifts when it changes state. Over the homepage
+   hero it is transparent: the teal strip collapses away and only a
+   soft top scrim keeps logo/nav readable on every slide. Once the
+   hero has scrolled past, the strip slides back in and the dark
+   black-teal bar fades in under it, staying pinned while scrolling.
+   Category / detail / contact views are always the solid version.
+   Without JS (no .hdr class) it falls back to the plain sticky bar. */
+html.hdr .site-head{position:fixed;top:0;left:0;right:0;z-index:60}
+html.hdr:not(.home-view) body{padding-top:var(--head-h)}
+/* readability scrim behind the transparent bar, fading out below it */
+html.hdr .site-head::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:calc(var(--header-h) + 96px);
+  background:linear-gradient(180deg,rgba(2,18,22,.58) 0%,rgba(2,18,22,.34) 46%,rgba(2,18,22,0) 100%);
+  opacity:0;pointer-events:none;transition:opacity .38s var(--ease);
 }
-header.site.scrolled{box-shadow:0 1px 0 var(--line),0 14px 34px rgba(3,40,46,.12)}
-.header-in{display:flex;align-items:center;gap:clamp(12px,2.2vw,36px);min-height:78px;flex-wrap:nowrap}
-.logo{display:flex;align-items:center;flex:none}
-.logo img{height:56px;width:auto}
+html.hdr.over-hero .site-head::after{opacity:1}
+html.hdr.over-hero body.drawer-open .site-head::after{opacity:0}
+/* Bright teal strip over the dark header: black text keeps contrast
+   high, uppercase micro-labels give the athletic retail feel. */
+.topbar{
+  position:relative;z-index:1;height:var(--topbar-h);overflow:hidden;
+  background:linear-gradient(90deg,#0cc9d8,var(--teal-bright) 45%,#08b3c2);color:#03282e;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  transition:height .38s var(--ease),opacity .3s var(--ease),visibility 0s;
+}
+html.hdr.over-hero .topbar{height:0;opacity:0;visibility:hidden;transition:height .38s var(--ease),opacity .3s var(--ease),visibility 0s .38s}
+html.hdr.over-hero .topbar .wrap{display:none}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--topbar-h);padding-top:4px;padding-bottom:4px}
+.topbar .left,.topbar .right{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.topbar .sep{width:1px;height:14px;background:rgba(3,40,46,.35);flex:none}
+.topbar .icon{width:14px;height:14px;color:#03282e;flex:none}
+.topbar a{display:inline-flex;align-items:center;gap:6px;padding:5px 0;min-height:28px}
+.topbar a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Dark premium athletic bar: near-black teal gradient, diagonal slash
+   accents echoing the hero/about artwork, white logo, uppercase nav
+   with a slanted teal underline instead of pills, and an angular
+   (parallelogram) quote button. The solid background lives on
+   ::before so it can fade in/out over the hero without a hard cut. */
+header.site{
+  position:sticky;top:0;z-index:60;color:#fff;
+  box-shadow:inset 0 -1px 0 rgba(25,211,224,.28),0 18px 38px rgba(3,24,28,.38);
+  transition:box-shadow .38s var(--ease);
+}
+html.hdr header.site{position:relative;z-index:1}
+header.site::before,header.site::after{content:"";position:absolute;pointer-events:none;transition:opacity .38s var(--ease)}
+header.site::before{
+  inset:0;
+  background:
+    linear-gradient(105deg,transparent 0 71%,rgba(25,211,224,.17) 71% 78.5%,rgba(0,183,197,.04) 78.5% 81.5%,transparent 81.5%),
+    linear-gradient(100deg,#04090b 0%,#07252c 52%,#04090b 100%);
+}
+header.site::after{
+  left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--teal) 0%,var(--teal-bright) 34%,rgba(25,211,224,0) 72%);
+}
+/* over the hero: no bar, no bottom line, no shadow — just the scrim.
+   Opening the mobile drawer brings the solid bar back behind it. */
+html.hdr.over-hero header.site{box-shadow:none}
+html.hdr.over-hero header.site::before,html.hdr.over-hero header.site::after{opacity:0}
+html.hdr.over-hero body.drawer-open header.site::before,html.hdr.over-hero body.drawer-open header.site::after{opacity:1}
+html.hdr.over-hero body.drawer-open header.site{box-shadow:inset 0 -1px 0 rgba(25,211,224,.28),0 18px 38px rgba(3,24,28,.38)}
+.header-in{position:relative;z-index:1;display:flex;align-items:center;gap:clamp(14px,2vw,32px);min-height:var(--header-h);flex-wrap:nowrap}
+.logo{display:flex;align-items:center;flex:none;padding:6px 0}
+.logo img{height:58px;width:auto}
 nav.main{display:flex;align-items:center;gap:2px;margin-left:auto;flex:none;white-space:nowrap}
 nav.main>a,nav.main .drop-btn{
-  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
-  padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink);
-  transition:background .18s,color .18s;min-height:40px;
+  position:relative;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  padding:12px 13px;font-weight:700;font-size:13.5px;letter-spacing:.055em;text-transform:uppercase;
+  color:#c7dade;transition:color .18s;min-height:46px;
 }
-nav.main>a:hover,nav.main .drop-btn:hover{color:var(--teal-dark);background:var(--soft)}
-nav.main>a.active{background:var(--teal);color:#fff}
-nav.main .chev{width:15px;height:15px;transition:transform .18s}
+nav.main>a::after,nav.main .drop-btn::after{
+  content:"";position:absolute;left:13px;right:13px;bottom:4px;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-bright));
+  transform:scaleX(0) skewX(-18deg);transform-origin:left;transition:transform .28s var(--ease);
+}
+nav.main>a:hover,nav.main .drop-btn:hover{color:#fff}
+nav.main>a:hover::after,nav.main .drop-btn:hover::after,
+nav.main>a.active::after,nav.main .drop-btn.active::after{transform:scaleX(1) skewX(-18deg)}
+nav.main>a.active,nav.main .drop-btn.active{color:#fff}
+nav.main .chev{width:15px;height:15px;color:var(--teal-bright);transition:transform .18s}
 .has-drop{position:relative}
 .has-drop.open .chev{transform:rotate(180deg)}
 .dropdown{
-  position:absolute;top:calc(100% + 10px);left:0;min-width:230px;background:#fff;border:1px solid var(--line);
-  border-radius:14px;box-shadow:0 24px 50px rgba(3,40,46,.16);padding:8px;
+  position:absolute;top:calc(100% + 16px);left:0;min-width:238px;color:#fff;
+  background:linear-gradient(165deg,#0a2026,#050f12);border:1px solid rgba(25,211,224,.32);
+  border-radius:14px;box-shadow:0 28px 54px rgba(0,0,0,.45);padding:8px;
   opacity:0;visibility:hidden;transform:translateY(6px);transition:.18s;
 }
+/* invisible bridge so hover is not lost crossing the gap to the menu */
+.dropdown::before{content:"";position:absolute;left:0;right:0;top:-17px;height:17px}
 .has-drop.open .dropdown,.has-drop:hover .dropdown,.has-drop:focus-within .dropdown{opacity:1;visibility:visible;transform:none}
-.dropdown a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:9px;font-weight:600;font-size:14.5px}
-.dropdown a:hover{background:var(--soft);color:var(--teal-dark)}
-.dropdown a .icon{width:16px;height:16px;color:var(--teal)}
-.header-actions{display:flex;align-items:center;gap:8px;margin-left:4px;flex:none}
+.dropdown a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:9px;font-weight:600;font-size:14.5px;color:#d7e6e9}
+.dropdown a:hover{background:rgba(0,183,197,.16);color:#fff}
+.dropdown a .icon{width:16px;height:16px;color:var(--teal-bright)}
+.header-actions{display:flex;align-items:center;gap:12px;margin-left:6px;padding-left:18px;border-left:1px solid rgba(255,255,255,.14);flex:none}
 .icon-btn{
-  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);
-  transition:background .18s,color .18s;
+  width:44px;height:44px;min-height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  border:1.5px solid rgba(25,211,224,.5);background:rgba(255,255,255,.04);
+  transition:background .18s,color .18s,border-color .18s;
 }
-.icon-btn:hover{background:var(--soft);color:var(--teal-dark)}
+.icon-btn:hover{background:var(--teal-bright);border-color:var(--teal-bright);color:#03282e}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   background:linear-gradient(180deg,#08c2d1,var(--teal) 55%,#00a5b3);color:#fff;font-weight:700;font-size:15px;letter-spacing:.01em;
@@ -113,28 +174,46 @@ nav.main .chev{width:15px;height:15px;transition:transform .18s}
 .btn:hover{background:linear-gradient(180deg,#0cc9d8,#00b0bf 55%,#009dab);transform:translateY(-2px);box-shadow:0 16px 30px rgba(0,183,197,.38),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn:hover .icon{transform:translateX(3px)}
 .btn:active{transform:translateY(0)}
-.btn-quote{padding:12px 24px}
+/* angular quote button, dark text on bright teal for real contrast */
+.btn-quote,.drawer .btn{
+  border-radius:0;clip-path:polygon(13px 0,100% 0,calc(100% - 13px) 100%,0 100%);
+  background:linear-gradient(100deg,#19d3e0,#00b7c5);color:#03282e;
+  font-weight:800;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;
+  padding:13px 32px;box-shadow:none;
+}
+.btn-quote:hover,.drawer .btn:hover{background:linear-gradient(100deg,#3fe0ec,#0cc9d8);box-shadow:none}
 .burger{display:none}
+/* transparent state: brighter nav, soft shadows and glassy round
+   buttons so everything stays readable on the bright hero slides */
+html.hdr.over-hero .logo img{filter:drop-shadow(0 2px 10px rgba(2,18,22,.55))}
+html.hdr.over-hero nav.main>a,html.hdr.over-hero nav.main .drop-btn{color:#eef7f8;text-shadow:0 1px 12px rgba(2,18,22,.65),0 1px 3px rgba(2,18,22,.6)}
+html.hdr.over-hero .header-actions{border-left-color:rgba(255,255,255,.32)}
+html.hdr.over-hero .icon-btn{background:rgba(3,20,24,.30);border-color:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html.hdr.over-hero .icon-btn:hover{background:var(--teal-bright);border-color:var(--teal-bright)}
 
-/* mobile drawer */
+/* mobile drawer — same dark treatment as the bar above it */
 .drawer{
-  display:none;border-top:1px solid var(--line);background:#fff;padding:10px var(--pad) 22px;
-  max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain;
-  box-shadow:0 28px 44px rgba(3,40,46,.16);
+  display:none;position:relative;z-index:1;color:#fff;
+  border-top:1px solid rgba(25,211,224,.22);
+  background:linear-gradient(170deg,#081b20,#04090b 70%);
+  padding:8px var(--pad) 24px;
+  max-height:calc(100dvh - var(--head-h));overflow-y:auto;overscroll-behavior:contain;
+  box-shadow:0 28px 44px rgba(0,0,0,.4);
 }
 .drawer.open{display:block;animation:drawerIn .28s var(--ease)}
 @keyframes drawerIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.drawer a{display:flex;align-items:center;justify-content:space-between;padding:13px 6px;font-weight:700;font-size:16px;border-bottom:1px solid var(--line)}
-.drawer a .icon{width:17px;height:17px;color:var(--teal)}
-.drawer .btn{width:100%;margin-top:16px;justify-content:center;border-bottom:0}
-.drawer .sub-label{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);padding:14px 6px 2px;text-transform:uppercase}
-.drawer .sub-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 6px;font-weight:700;font-size:16px;border-bottom:1px solid var(--line);text-align:left;min-height:52px}
-.drawer .sub-toggle .icon{width:17px;height:17px;color:var(--teal);transition:transform .25s var(--ease)}
+.drawer a{display:flex;align-items:center;justify-content:space-between;padding:12px 6px;font-weight:700;font-size:15.5px;letter-spacing:.04em;text-transform:uppercase;color:#eef7f8;border-bottom:1px solid rgba(255,255,255,.09);min-height:48px}
+.drawer a .icon{width:17px;height:17px;color:var(--teal-bright)}
+.drawer .btn{width:100%;margin-top:18px;justify-content:center;border-bottom:0;min-height:54px}
+.drawer .sub-label{font-size:12px;font-weight:800;letter-spacing:.14em;color:#9fd8de;padding:14px 6px 2px;text-transform:uppercase}
+.drawer .sub-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 6px;background:transparent;font-weight:700;font-size:15.5px;letter-spacing:.04em;text-transform:uppercase;color:#eef7f8;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;min-height:48px}
+.drawer .sub-toggle .icon{width:17px;height:17px;color:var(--teal-bright);transition:transform .25s var(--ease)}
+.drawer .sub-toggle[aria-expanded="true"]{color:var(--teal-bright)}
 .drawer .sub-toggle[aria-expanded="true"] .icon{transform:rotate(90deg)}
 .drawer .sub-menu{display:none}
 .drawer .sub-menu.open{display:block;animation:drawerIn .25s var(--ease)}
-.drawer .sub-menu a{padding-left:22px;font-size:15px;color:var(--muted)}
-.drawer .sub-menu a:active{color:var(--teal-dark)}
+.drawer .sub-menu a{padding:9px 6px 9px 22px;min-height:42px;font-size:14.5px;color:#a9c3c8;text-transform:none;letter-spacing:.01em}
+.drawer .sub-menu a:active{color:#fff}
 
 /* ---------- hero ----------
    Full-bleed stadium image on every slide; copy sits directly on the
@@ -161,6 +240,12 @@ nav.main .chev{width:15px;height:15px;transition:transform .18s}
 .hero-in{
   max-width:var(--wrap);margin:0 auto;padding:clamp(56px,6.5vw,88px) var(--pad) clamp(64px,6.5vw,92px);
   min-height:clamp(540px,57vw,640px);display:flex;flex-direction:column;justify-content:center;
+}
+/* hero now runs under the transparent header: grow it by the bar
+   height and pad the copy clear of the logo/nav */
+html.hdr.home-view .hero-in{
+  padding-top:calc(var(--header-h) + clamp(34px,4vw,54px));
+  min-height:clamp(626px,calc(57vw + var(--header-h)),726px);
 }
 .hero-copy{max-width:620px;text-shadow:0 2px 18px rgba(2,18,22,.45),0 1px 4px rgba(2,18,22,.5)}
 .hero-copy>*{transition:opacity .5s var(--ease),transform .5s var(--ease)}
@@ -398,6 +483,7 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
   html{scroll-behavior:auto}
   .reveal,html.js .reveal{opacity:1;transform:none;transition:none}
   .hero-copy>*,.hero-slide,.hero-slide img,.card,.card img,.btn,.point .pic{transition:none}
+  .topbar,header.site,header.site::before,header.site::after,.site-head::after{transition:none}
   .hero-copy.enter>*,.drawer.open,.overlay.open .search-box,.overlay.open .film-box{animation:none}
   .film-stage img.on{animation:none}
 }
@@ -405,16 +491,30 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
 /* ---------- responsive ---------- */
 @media (max-width:1420px){
   .header-in{gap:18px}
-  nav.main>a,nav.main .drop-btn{padding:9px 10px;font-size:14.5px}
-  .logo img{height:52px}
-  .btn-quote{padding:11px 20px;font-size:14.5px}
+  nav.main>a,nav.main .drop-btn{padding:12px 10px;font-size:13px}
+  nav.main>a::after,nav.main .drop-btn::after{left:10px;right:10px}
+  .logo img{height:54px}
+  .btn-quote{padding:12px 28px}
+  .header-actions{padding-left:14px;gap:10px}
 }
 @media (max-width:1280px){
+  :root{--header-h:80px}
   .header-in{gap:12px}
-  nav.main>a,nav.main .drop-btn{padding:8px 7px;font-size:13.5px}
-  .logo img{height:48px}
-  .btn-quote{padding:10px 16px;font-size:13.5px}
+  nav.main>a,nav.main .drop-btn{padding:11px 8px;font-size:12.5px;letter-spacing:.04em}
+  nav.main>a::after,nav.main .drop-btn::after{left:8px;right:8px}
+  .logo img{height:50px}
+  .btn-quote{padding:11px 24px;font-size:12.5px}
+  .header-actions{padding-left:12px;gap:9px;margin-left:2px}
   .trust-item b{white-space:normal}
+}
+/* Nav collapses earlier than before: between 921-1080px the old bar
+   squeezed logo, six labels, search and quote into one line. Tablet
+   keeps search + quote + burger, which fits with room to spare. */
+@media (max-width:1080px){
+  :root{--header-h:76px}
+  nav.main{display:none}
+  .burger{display:grid}
+  .header-actions{margin-left:auto}
 }
 @media (max-width:1120px){
   .about-grid{grid-template-columns:1fr 1fr;min-height:0}
@@ -423,20 +523,19 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:920px){
-  nav.main,.btn-quote{display:none}
-  .burger{display:grid}
-  .header-in{min-height:68px}
-  .header-actions{margin-left:auto}
   .cards{grid-template-columns:repeat(3,1fr)}
   .trust-grid{grid-template-columns:1fr 1fr}
   .trust-item:nth-child(3){border-left:0}
   .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:680px){
+  :root{--topbar-h:34px;--header-h:72px}
   .topbar .hide-m{display:none}
-  .topbar{font-size:12px}
-  .logo img{height:46px}
-  .header-in{min-height:66px}
+  .topbar{font-size:10.5px;letter-spacing:.06em}
+  .logo img{height:48px}
+  .header-in{gap:10px}
+  .btn-quote{display:none}
+  .header-actions{border-left:0;padding-left:0;gap:9px}
   /* Mobile hero: same side-by-side balance as laptop — transparent copy
      on the left, players on the right, stadium behind everything.
      Portrait slide images keep faces and bodies clear of the text. */
@@ -451,6 +550,10 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
   .hero-in{
     min-height:clamp(500px,138vw,560px);width:100%;
     padding:36px 18px 58px;justify-content:center;
+  }
+  html.hdr.home-view .hero-in{
+    min-height:clamp(572px,calc(138vw + var(--header-h)),632px);
+    padding-top:calc(var(--header-h) + 30px);
   }
   .hero-copy{max-width:54%}
   .hero .eyebrow{letter-spacing:.12em;font-size:10.5px;line-height:1.5}
@@ -836,9 +939,10 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .map-head{padding:14px 16px}
 }
 @media (max-width:400px){
-  .topbar{font-size:11.5px}
+  .topbar{font-size:10px}
   .topbar .wrap{gap:10px}
-  .logo img{height:42px}
+  .logo img{height:44px}
+  .icon-btn{width:42px;height:42px;min-height:42px}
   .sec-head h2{font-size:26.5px}
   .card .cat{font-size:13.5px}
   .card .card-in{padding:12px}
@@ -847,6 +951,10 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .contact-card b{font-size:12.3px}
   .hero-sub{max-width:168px}
   .drawer a,.drawer .sub-toggle{padding-top:12px;padding-bottom:12px}
+}
+@media (max-width:340px){
+  .topbar .wrap{justify-content:center}
+  .topbar .left{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   #preloader,.pre-logo,.pre-tag{animation:none}
@@ -904,6 +1012,9 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   </defs>
 </svg>
 
+<!-- site head: teal top strip + dark header, one fixed stack.
+     Transparent over the homepage hero, solid everywhere else. -->
+<div class="site-head" id="siteHead">
 <!-- top bar -->
 <div class="topbar">
   <div class="wrap">
@@ -924,7 +1035,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 <header class="site">
   <div class="wrap header-in">
     <a class="logo" href="#top" aria-label="Amir Sport — home">
-      <img src="assets/logo.webp" alt="Amir Sport" width="938" height="320" />
+      <img src="assets/logo-white.webp" alt="Amir Sport" width="938" height="320" />
     </a>
     <nav class="main" aria-label="Main">
       <a href="#top" class="active">Home</a>
@@ -953,7 +1064,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <svg class="icon"><use href="#i-search"/></svg>
       </button>
       <a class="btn btn-quote" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20custom%20sportswear.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener">Get a Quote <svg class="icon"><use href="#i-arrow"/></svg></a>
-      <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
         <svg class="icon"><use href="#i-menu"/></svg>
       </button>
     </div>
@@ -978,6 +1089,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     <a class="btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20custom%20sportswear.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener">Get a Quote <svg class="icon"><use href="#i-arrow"/></svg></a>
   </div>
 </header>
+</div><!-- /site-head -->
 
 <main id="top">
   <!-- hero -->
@@ -1033,7 +1145,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
           <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-baseball"/></svg>Baseball</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
         </a>
         <a class="card card-basketball reveal" href="#basketball" aria-label="Basketball — view 6 designs">
-          <img src="assets/basketball-as-bsk-01.webp" alt="AS-BSK-01 Midnight Teal — Basketball design, black sleeveless basketball jersey with teal side panels, arched AMIR lettering and number 23, with matching black shorts with teal side panels" width="1200" height="1200" loading="lazy" decoding="async" />
+          <img src="assets/basketball-as-bsk-01-v2.webp" alt="AS-BSK-01 Midnight Teal — Basketball design, black sleeveless basketball jersey and matching shorts with teal brush-stroke side panels, arched AMIR lettering and number 23, front and back view" width="1200" height="1200" loading="lazy" decoding="async" />
           <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-basketball"/></svg>Basketball</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
         </a>
         <a class="card card-sportswear reveal" href="#sportswear" aria-label="Sportswear — view 6 designs">
@@ -1049,11 +1161,11 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
           <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-shorts"/></svg>Sports Shorts</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
         </a>
         <a class="card card-bags reveal" href="#bags" aria-label="Sports Bags — view 6 designs">
-          <img src="assets/bags-as-bag-01.webp" alt="AS-BAG-01 Midnight Teal — Sports Bags design, black duffle gym bag with teal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
+          <img src="assets/bags-as-bag-01-v2.webp" alt="AS-BAG-01 Midnight Black — Sports Bags design, muted black duffle gym bag with deep teal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
           <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-bag"/></svg>Sports Bags</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
         </a>
         <a class="card card-caps reveal" href="#caps" aria-label="Caps &amp; Hats — view 6 designs">
-          <img src="assets/caps-as-cap-01.webp" alt="AS-CAP-01 Midnight Teal — Caps &amp; Hats design, black six-panel baseball cap with teal brim piping and teal AS AMIR SPORT front embroidery" width="1200" height="1200" loading="lazy" decoding="async" />
+          <img src="assets/caps-as-cap-01-v4.webp" alt="AS-CAP-01 Beige Navy — Caps &amp; Hats design, beige premium dad cap with a large navy raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" />
           <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-cap"/></svg>Caps &amp; Hats</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
         </a>
       </div>
@@ -1310,7 +1422,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <b>Basketball</b>
       </nav>
       <h1>Basket<span class="teal">ball</span></h1>
-      <p>Custom basketball uniforms at wholesale prices, made in Sialkot. Six catalogue-style uniform sets — sleeveless jersey with matching shorts on a clean white frame — every colour, name, number and logo can be customised for your team or brand.</p>
+      <p>Custom basketball uniforms at wholesale prices, made in Sialkot. Six catalogue-style uniform sets — sleeveless jersey with matching shorts, shown front and back on a clean white frame — every colour, name, number and logo can be customised for your team or brand.</p>
       <span class="count-chip"><i></i>6 Designs</span>
     </div>
   </div>
@@ -1319,72 +1431,72 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <article class="design-card">
           <a class="design-media" href="#basketball/AS-BSK-01" aria-label="AS-BSK-01 Midnight Teal — view design">
             <span class="sku-tag">AS-BSK-01</span>
-            <img src="assets/basketball-as-bsk-01.webp" alt="AS-BSK-01 Midnight Teal — Basketball design, black sleeveless basketball jersey with teal side panels, white and teal double-stripe trim, arched AMIR lettering and number 23, with matching black shorts with teal side panels and small number 23" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/basketball-as-bsk-01-v2.webp" alt="AS-BSK-01 Midnight Teal — Basketball design, black sleeveless basketball jersey and matching shorts with teal and cyan brush-stroke side panels, white and teal double-stripe trim, arched AMIR lettering and number 23, front and back view" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BSK-01 &middot; Basketball</span>
             <h3><a href="#basketball/AS-BSK-01">Midnight Teal</a></h3>
-            <p>Black set, teal side panels and white-teal double-stripe trim. The signature Amir Sport colourway — sharp under arena lights.</p>
+            <p>Black set with teal brush-stroke side panels, shown front and back. The signature Amir Sport colourway — sharp under arena lights.</p>
             <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Basketball%20design%20AS-BSK-01%20%28Midnight%20Teal%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
           <a class="design-media" href="#basketball/AS-BSK-02" aria-label="AS-BSK-02 Arctic White — view design">
             <span class="sku-tag">AS-BSK-02</span>
-            <img src="assets/basketball-as-bsk-02.webp" alt="AS-BSK-02 Arctic White — Basketball design, white sleeveless basketball jersey with black side panels, teal and black double-stripe trim, arched AMIR lettering and number 34, with matching white shorts with black side panels and small number 34" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/basketball-as-bsk-02-v2.webp" alt="AS-BSK-02 Arctic White — Basketball design, white sleeveless basketball jersey and matching shorts with black and teal angular slash side panels, teal and black double-stripe trim, arched AMIR lettering and number 34, front and back view" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BSK-02 &middot; Basketball</span>
             <h3><a href="#basketball/AS-BSK-02">Arctic White</a></h3>
-            <p>Clean white set with black side panels and teal-black trim. A classic home-kit look for any team.</p>
+            <p>Clean white set with black-teal angular slash panels, shown front and back. A classic home-kit look for any team.</p>
             <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Basketball%20design%20AS-BSK-02%20%28Arctic%20White%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
           <a class="design-media" href="#basketball/AS-BSK-03" aria-label="AS-BSK-03 Teal Storm — view design">
             <span class="sku-tag">AS-BSK-03</span>
-            <img src="assets/basketball-as-bsk-03.webp" alt="AS-BSK-03 Teal Storm — Basketball design, teal sleeveless basketball jersey with black side panels, white and black double-stripe trim, arched AMIR lettering and number 12, with matching teal shorts with black side panels and small number 12" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/basketball-as-bsk-03-v2.webp" alt="AS-BSK-03 Teal Storm — Basketball design, teal sleeveless basketball jersey and matching shorts with black curved swoosh side panels edged in white, white and black double-stripe trim, arched AMIR lettering and number 12, front and back view" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BSK-03 &middot; Basketball</span>
             <h3><a href="#basketball/AS-BSK-03">Teal Storm</a></h3>
-            <p>Full teal set with black side panels and white-black trim. High-energy design that stands out on the court.</p>
+            <p>Full teal set with black curved swoosh panels, shown front and back. High-energy design that stands out on the court.</p>
             <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Basketball%20design%20AS-BSK-03%20%28Teal%20Storm%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
           <a class="design-media" href="#basketball/AS-BSK-04" aria-label="AS-BSK-04 Royal Classic — view design">
             <span class="sku-tag">AS-BSK-04</span>
-            <img src="assets/basketball-as-bsk-04.webp" alt="AS-BSK-04 Royal Classic — Basketball design, royal blue sleeveless basketball jersey with white side panels, red and white double-stripe trim, arched AMIR lettering and number 6, with matching royal blue shorts with white side panels and small number 6" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/basketball-as-bsk-04-v2.webp" alt="AS-BSK-04 Royal Classic — Basketball design, royal blue sleeveless basketball jersey and matching shorts with white and red angular lightning side panels, red and white double-stripe trim, arched AMIR lettering and number 6, front and back view" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BSK-04 &middot; Basketball</span>
             <h3><a href="#basketball/AS-BSK-04">Royal Classic</a></h3>
-            <p>Royal blue with white side panels and red-white trim — the timeless USA varsity style.</p>
+            <p>Royal blue with white-red lightning slash panels, shown front and back — the timeless USA varsity style.</p>
             <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Basketball%20design%20AS-BSK-04%20%28Royal%20Classic%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
           <a class="design-media" href="#basketball/AS-BSK-05" aria-label="AS-BSK-05 Crimson Strike — view design">
             <span class="sku-tag">AS-BSK-05</span>
-            <img src="assets/basketball-as-bsk-05.webp" alt="AS-BSK-05 Crimson Strike — Basketball design, crimson red sleeveless basketball jersey with black side panels, white and black double-stripe trim, arched AMIR lettering and number 3, with matching crimson red shorts with black side panels and small number 3" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/basketball-as-bsk-05-v2.webp" alt="AS-BSK-05 Crimson Strike — Basketball design, crimson red sleeveless basketball jersey and matching shorts with black and white brush-stroke side panels, white and black double-stripe trim, arched AMIR lettering and number 3, front and back view" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BSK-05 &middot; Basketball</span>
             <h3><a href="#basketball/AS-BSK-05">Crimson Strike</a></h3>
-            <p>Crimson red with black side panels and white-black trim. Aggressive, match-day ready look.</p>
+            <p>Crimson red with black-white brush-stroke panels, shown front and back. Aggressive, match-day ready look.</p>
             <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Basketball%20design%20AS-BSK-05%20%28Crimson%20Strike%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
           <a class="design-media" href="#basketball/AS-BSK-06" aria-label="AS-BSK-06 Charcoal Gold — view design">
             <span class="sku-tag">AS-BSK-06</span>
-            <img src="assets/basketball-as-bsk-06.webp" alt="AS-BSK-06 Charcoal Gold — Basketball design, charcoal sleeveless basketball jersey with black side panels, gold and white double-stripe trim, arched AMIR lettering and number 30, with matching charcoal shorts with black side panels and small number 30" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/basketball-as-bsk-06-v2.webp" alt="AS-BSK-06 Charcoal Gold — Basketball design, charcoal sleeveless basketball jersey and matching shorts with gold pinstripe side panels, gold and white double-stripe trim, arched AMIR lettering and number 30, front and back view" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BSK-06 &middot; Basketball</span>
             <h3><a href="#basketball/AS-BSK-06">Charcoal Gold</a></h3>
-            <p>Charcoal set with black side panels and gold-white trim. Premium finish for championship teams.</p>
+            <p>Charcoal set with gold pinstripe side panels, shown front and back. Premium finish for championship teams.</p>
             <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Basketball%20design%20AS-BSK-06%20%28Charcoal%20Gold%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
@@ -1713,75 +1825,75 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   <div class="wrap cat-body">
     <div class="design-grid">
         <article class="design-card">
-          <a class="design-media" href="#bags/AS-BAG-01" aria-label="AS-BAG-01 Midnight Teal — view design">
+          <a class="design-media" href="#bags/AS-BAG-01" aria-label="AS-BAG-01 Midnight Black — view design">
             <span class="sku-tag">AS-BAG-01</span>
-            <img src="assets/bags-as-bag-01.webp" alt="AS-BAG-01 Midnight Teal — Sports Bags design, black duffle gym bag with teal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/bags-as-bag-01-v2.webp" alt="AS-BAG-01 Midnight Black — Sports Bags design, muted black duffle gym bag with deep teal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BAG-01 &middot; Sports Bags</span>
-            <h3><a href="#bags/AS-BAG-01">Midnight Teal</a></h3>
-            <p>Black duffle bag with teal zip piping and white AMIR SPORT branding. The signature Amir Sport colourway — sharp for gym, team travel and match day.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-01%20%28Midnight%20Teal%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#bags/AS-BAG-01">Midnight Black</a></h3>
+            <p>Muted black duffle bag with deep teal zip piping and white AMIR SPORT branding. The signature Amir Sport colourway — sharp for gym, team travel and match day.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-01%20%28Midnight%20Black%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
-          <a class="design-media" href="#bags/AS-BAG-02" aria-label="AS-BAG-02 Arctic White — view design">
+          <a class="design-media" href="#bags/AS-BAG-02" aria-label="AS-BAG-02 Charcoal Grey — view design">
             <span class="sku-tag">AS-BAG-02</span>
-            <img src="assets/bags-as-bag-02.webp" alt="AS-BAG-02 Arctic White — Sports Bags design, white duffle gym bag with teal zip piping, reinforced carry handles, detachable shoulder strap and black AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/bags-as-bag-02-v2.webp" alt="AS-BAG-02 Charcoal Grey — Sports Bags design, charcoal grey duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BAG-02 &middot; Sports Bags</span>
-            <h3><a href="#bags/AS-BAG-02">Arctic White</a></h3>
-            <p>Clean white duffle bag with teal zip piping and black AMIR SPORT branding. A fresh, premium look for teams and brands.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-02%20%28Arctic%20White%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#bags/AS-BAG-02">Charcoal Grey</a></h3>
+            <p>Charcoal grey duffle bag with black zip piping and white AMIR SPORT branding. A natural, everyday tone for gym and team travel.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-02%20%28Charcoal%20Grey%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
-          <a class="design-media" href="#bags/AS-BAG-03" aria-label="AS-BAG-03 Teal Storm — view design">
+          <a class="design-media" href="#bags/AS-BAG-03" aria-label="AS-BAG-03 Deep Navy — view design">
             <span class="sku-tag">AS-BAG-03</span>
-            <img src="assets/bags-as-bag-03.webp" alt="AS-BAG-03 Teal Storm — Sports Bags design, teal duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/bags-as-bag-03-v2.webp" alt="AS-BAG-03 Deep Navy — Sports Bags design, deep navy duffle gym bag with charcoal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BAG-03 &middot; Sports Bags</span>
-            <h3><a href="#bags/AS-BAG-03">Teal Storm</a></h3>
-            <p>Full teal duffle bag with black zip piping and white AMIR SPORT branding. High-energy design that stands out anywhere.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-03%20%28Teal%20Storm%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#bags/AS-BAG-03">Deep Navy</a></h3>
+            <p>Deep navy duffle bag with charcoal zip piping and white AMIR SPORT branding — a classic, understated team colour.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-03%20%28Deep%20Navy%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
-          <a class="design-media" href="#bags/AS-BAG-04" aria-label="AS-BAG-04 Royal Classic — view design">
+          <a class="design-media" href="#bags/AS-BAG-04" aria-label="AS-BAG-04 Olive Drab — view design">
             <span class="sku-tag">AS-BAG-04</span>
-            <img src="assets/bags-as-bag-04.webp" alt="AS-BAG-04 Royal Classic — Sports Bags design, royal blue duffle gym bag with red zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/bags-as-bag-04-v2.webp" alt="AS-BAG-04 Olive Drab — Sports Bags design, olive drab duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and off-white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BAG-04 &middot; Sports Bags</span>
-            <h3><a href="#bags/AS-BAG-04">Royal Classic</a></h3>
-            <p>Royal blue duffle bag with red zip piping and white AMIR SPORT branding — the timeless USA varsity style.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-04%20%28Royal%20Classic%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#bags/AS-BAG-04">Olive Drab</a></h3>
+            <p>Olive drab duffle bag with black zip piping and off-white AMIR SPORT branding. A rugged, natural look for training and travel.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-04%20%28Olive%20Drab%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
-          <a class="design-media" href="#bags/AS-BAG-05" aria-label="AS-BAG-05 Crimson Strike — view design">
+          <a class="design-media" href="#bags/AS-BAG-05" aria-label="AS-BAG-05 Stone Grey — view design">
             <span class="sku-tag">AS-BAG-05</span>
-            <img src="assets/bags-as-bag-05.webp" alt="AS-BAG-05 Crimson Strike — Sports Bags design, crimson red duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/bags-as-bag-05-v2.webp" alt="AS-BAG-05 Stone Grey — Sports Bags design, stone grey duffle gym bag with charcoal zip piping, reinforced carry handles, detachable shoulder strap and black AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BAG-05 &middot; Sports Bags</span>
-            <h3><a href="#bags/AS-BAG-05">Crimson Strike</a></h3>
-            <p>Crimson red duffle bag with black zip piping and white AMIR SPORT branding. Aggressive, match-day ready look.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-05%20%28Crimson%20Strike%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#bags/AS-BAG-05">Stone Grey</a></h3>
+            <p>Stone grey duffle bag with charcoal zip piping and black AMIR SPORT branding. Clean and neutral — pairs with any team kit.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-05%20%28Stone%20Grey%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
-          <a class="design-media" href="#bags/AS-BAG-06" aria-label="AS-BAG-06 Charcoal Gold — view design">
+          <a class="design-media" href="#bags/AS-BAG-06" aria-label="AS-BAG-06 Deep Teal — view design">
             <span class="sku-tag">AS-BAG-06</span>
-            <img src="assets/bags-as-bag-06.webp" alt="AS-BAG-06 Charcoal Gold — Sports Bags design, charcoal duffle gym bag with gold zip piping, reinforced carry handles, detachable shoulder strap and gold AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/bags-as-bag-06-v2.webp" alt="AS-BAG-06 Deep Teal — Sports Bags design, deep teal duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-BAG-06 &middot; Sports Bags</span>
-            <h3><a href="#bags/AS-BAG-06">Charcoal Gold</a></h3>
-            <p>Charcoal duffle bag with gold zip piping and gold AMIR SPORT branding. Premium finish for championship teams.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-06%20%28Charcoal%20Gold%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#bags/AS-BAG-06">Deep Teal</a></h3>
+            <p>Deep teal duffle bag with black zip piping and white AMIR SPORT branding — the Amir Sport accent colour in a muted fabric tone.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Sports%20Bags%20design%20AS-BAG-06%20%28Deep%20Teal%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
     </div>
@@ -1805,81 +1917,81 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <b>Caps &amp; Hats</b>
       </nav>
       <h1>Caps <span class="teal">&amp; Hats</span></h1>
-      <p>Custom caps at wholesale prices, made in Sialkot. Six catalogue-style designs — structured six-panel caps with brim piping and front embroidery on a clean white frame — every colour and embroidered logo can be customised for your team or brand.</p>
+      <p>Custom caps at wholesale prices, made in Sialkot. Six premium dad-cap designs — clean solid and two-tone colourways with a large raised interlocked AS monogram embroidered on the front, on a clean light studio frame — every colour and embroidered monogram can be customised for your team or brand.</p>
       <span class="count-chip"><i></i>6 Designs</span>
     </div>
   </div>
   <div class="wrap cat-body">
     <div class="design-grid">
         <article class="design-card">
-          <a class="design-media" href="#caps/AS-CAP-01" aria-label="AS-CAP-01 Midnight Teal — view design">
+          <a class="design-media" href="#caps/AS-CAP-01" aria-label="AS-CAP-01 Beige Navy — view design">
             <span class="sku-tag">AS-CAP-01</span>
-            <img src="assets/caps-as-cap-01.webp" alt="AS-CAP-01 Midnight Teal — Caps &amp; Hats design, black six-panel baseball cap with teal brim piping and teal AS AMIR SPORT front embroidery" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/caps-as-cap-01-v4.webp" alt="AS-CAP-01 Beige Navy — Caps &amp; Hats design, beige premium dad cap with a large navy raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-CAP-01 &middot; Caps &amp; Hats</span>
-            <h3><a href="#caps/AS-CAP-01">Midnight Teal</a></h3>
-            <p>Black six-panel cap with teal brim piping and teal AS embroidery. The signature Amir Sport colourway.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-01%20%28Midnight%20Teal%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#caps/AS-CAP-01">Beige Navy</a></h3>
+            <p>Solid beige premium dad cap with a large navy raised interlocked AS monogram embroidered on the front. A clean, timeless colourway.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-01%20%28Beige%20Navy%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
-          <a class="design-media" href="#caps/AS-CAP-02" aria-label="AS-CAP-02 Arctic White — view design">
+          <a class="design-media" href="#caps/AS-CAP-02" aria-label="AS-CAP-02 Royal White — view design">
             <span class="sku-tag">AS-CAP-02</span>
-            <img src="assets/caps-as-cap-02.webp" alt="AS-CAP-02 Arctic White — Caps &amp; Hats design, white six-panel baseball cap with teal brim piping and teal AS AMIR SPORT front embroidery" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/caps-as-cap-02-v4.webp" alt="AS-CAP-02 Royal White — Caps &amp; Hats design, royal blue premium dad cap with a large white raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-CAP-02 &middot; Caps &amp; Hats</span>
-            <h3><a href="#caps/AS-CAP-02">Arctic White</a></h3>
-            <p>Clean white six-panel cap with teal brim piping and teal AS embroidery. A classic look for any team.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-02%20%28Arctic%20White%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#caps/AS-CAP-02">Royal White</a></h3>
+            <p>Solid royal blue premium dad cap with a large white raised interlocked AS monogram embroidered on the front. A classic varsity look.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-02%20%28Royal%20White%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
-          <a class="design-media" href="#caps/AS-CAP-03" aria-label="AS-CAP-03 Teal Storm — view design">
+          <a class="design-media" href="#caps/AS-CAP-03" aria-label="AS-CAP-03 Cream Brown — view design">
             <span class="sku-tag">AS-CAP-03</span>
-            <img src="assets/caps-as-cap-03.webp" alt="AS-CAP-03 Teal Storm — Caps &amp; Hats design, teal six-panel baseball cap with black brim piping and black AS AMIR SPORT front embroidery" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/caps-as-cap-03-v4.webp" alt="AS-CAP-03 Cream Brown — Caps &amp; Hats design, cream premium dad cap with a chocolate-brown brim and a large brown raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-CAP-03 &middot; Caps &amp; Hats</span>
-            <h3><a href="#caps/AS-CAP-03">Teal Storm</a></h3>
-            <p>Full teal six-panel cap with black brim piping and black AS embroidery. High-energy design that stands out.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-03%20%28Teal%20Storm%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#caps/AS-CAP-03">Cream Brown</a></h3>
+            <p>Two-tone cream premium dad cap with a chocolate-brown brim and a large brown raised interlocked AS monogram on the front. A premium retro finish.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-03%20%28Cream%20Brown%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
-          <a class="design-media" href="#caps/AS-CAP-04" aria-label="AS-CAP-04 Royal Classic — view design">
+          <a class="design-media" href="#caps/AS-CAP-04" aria-label="AS-CAP-04 Midnight Teal — view design">
             <span class="sku-tag">AS-CAP-04</span>
-            <img src="assets/caps-as-cap-04.webp" alt="AS-CAP-04 Royal Classic — Caps &amp; Hats design, royal blue six-panel baseball cap with red brim piping and red AS AMIR SPORT front embroidery" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/caps-as-cap-04-v4.webp" alt="AS-CAP-04 Midnight Teal — Caps &amp; Hats design, black premium dad cap with a teal brim and a large teal raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-CAP-04 &middot; Caps &amp; Hats</span>
-            <h3><a href="#caps/AS-CAP-04">Royal Classic</a></h3>
-            <p>Royal blue six-panel cap with red brim piping and red AS embroidery — the timeless USA varsity style.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-04%20%28Royal%20Classic%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#caps/AS-CAP-04">Midnight Teal</a></h3>
+            <p>Black premium dad cap with a teal brim and a large teal raised interlocked AS monogram embroidered on the front. The signature Amir Sport colourway.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-04%20%28Midnight%20Teal%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
-          <a class="design-media" href="#caps/AS-CAP-05" aria-label="AS-CAP-05 Crimson Strike — view design">
+          <a class="design-media" href="#caps/AS-CAP-05" aria-label="AS-CAP-05 Teal White — view design">
             <span class="sku-tag">AS-CAP-05</span>
-            <img src="assets/caps-as-cap-05.webp" alt="AS-CAP-05 Crimson Strike — Caps &amp; Hats design, crimson red six-panel baseball cap with black brim piping and black AS AMIR SPORT front embroidery" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/caps-as-cap-05-v4.webp" alt="AS-CAP-05 Teal White — Caps &amp; Hats design, deep teal premium dad cap with a large white raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-CAP-05 &middot; Caps &amp; Hats</span>
-            <h3><a href="#caps/AS-CAP-05">Crimson Strike</a></h3>
-            <p>Crimson red six-panel cap with black brim piping and black AS embroidery. Aggressive, match-day ready look.</p>
-            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-05%20%28Crimson%20Strike%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+            <h3><a href="#caps/AS-CAP-05">Teal White</a></h3>
+            <p>Solid deep teal premium dad cap with a large white raised interlocked AS monogram embroidered on the front. A bold design that stands out.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-05%20%28Teal%20White%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
         <article class="design-card">
           <a class="design-media" href="#caps/AS-CAP-06" aria-label="AS-CAP-06 Charcoal Gold — view design">
             <span class="sku-tag">AS-CAP-06</span>
-            <img src="assets/caps-as-cap-06.webp" alt="AS-CAP-06 Charcoal Gold — Caps &amp; Hats design, charcoal six-panel baseball cap with gold brim piping and gold AS AMIR SPORT front embroidery" width="1200" height="1200" loading="lazy" decoding="async" />
+            <img src="assets/caps-as-cap-06-v4.webp" alt="AS-CAP-06 Charcoal Gold — Caps &amp; Hats design, charcoal premium dad cap with a black brim and a large gold raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" />
           </a>
           <div class="design-info">
             <span class="sku">AS-CAP-06 &middot; Caps &amp; Hats</span>
             <h3><a href="#caps/AS-CAP-06">Charcoal Gold</a></h3>
-            <p>Charcoal six-panel cap with gold brim piping and gold AS embroidery. Premium finish for championship teams.</p>
+            <p>Charcoal premium dad cap with a black brim and a large gold raised interlocked AS monogram embroidered on the front. A premium finish for championship teams.</p>
             <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Caps%20%26%20Hats%20design%20AS-CAP-06%20%28Charcoal%20Gold%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
           </div>
         </article>
@@ -2181,11 +2293,32 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     })();
   }
 
-  /* header shadow once the page scrolls */
-  var siteHeader = document.querySelector("header.site");
-  function onScroll(){ siteHeader.classList.toggle("scrolled", window.scrollY > 8); }
-  window.addEventListener("scroll", onScroll, {passive:true});
-  onScroll();
+  /* Header state: transparent while the homepage hero is under it,
+     solid (teal strip + dark bar) once the hero has scrolled past,
+     and always solid on category / detail / contact views. The head
+     is fixed and body padding only changes with the view, never with
+     scroll, so content cannot jump during the transition. */
+  var heroEl = document.getElementById("hero");
+  var headerInEl = document.querySelector(".header-in");
+  var headerOnHome = document.documentElement.classList.contains("home-view");
+  function syncHeader(){
+    var root = document.documentElement;
+    root.classList.toggle("home-view", headerOnHome);
+    /* solid a touch before the hero bottom reaches the bar, so the
+       white section below never slides under a transparent header */
+    var overHero = headerOnHome &&
+      heroEl.getBoundingClientRect().bottom > headerInEl.offsetHeight + 28;
+    root.classList.toggle("over-hero", overHero);
+  }
+  var headerTick = false;
+  function queueHeader(){
+    if (headerTick) return;
+    headerTick = true;
+    requestAnimationFrame(function(){ headerTick = false; syncHeader(); });
+  }
+  window.addEventListener("scroll", queueHeader, {passive:true});
+  window.addEventListener("resize", queueHeader);
+  syncHeader();
 
   /* mobile drawer */
   var burger = document.getElementById("burger");
@@ -2221,6 +2354,33 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   });
   document.addEventListener("click", function(e){
     if (!drop.contains(e.target)) { drop.classList.remove("open"); dropBtn.setAttribute("aria-expanded","false"); }
+  });
+
+  /* keep the nav underline on the section actually being viewed
+     (category/design hashes light up Products) */
+  var navLinks = document.querySelectorAll("nav.main > a");
+  var productHashes = ["#products","#softball","#baseball","#basketball","#sportswear","#tracksuits","#shorts","#bags","#caps"];
+  function syncNav(){
+    var h = location.hash || "#top";
+    var isProduct = productHashes.indexOf(h) !== -1 || h.indexOf("/") !== -1;
+    navLinks.forEach(function(a){
+      var on = !isProduct && a.getAttribute("href") === h;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    dropBtn.classList.toggle("active", isProduct);
+  }
+  window.addEventListener("hashchange", syncNav);
+  syncNav();
+
+  /* Escape closes header menus; growing past tablet width closes drawer */
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (drawer.classList.contains("open")) { setDrawer(false); burger.focus(); }
+    if (drop.classList.contains("open")) { drop.classList.remove("open"); dropBtn.setAttribute("aria-expanded","false"); }
+  });
+  window.addEventListener("resize", function(){
+    if (window.innerWidth > 1080 && drawer.classList.contains("open")) setDrawer(false);
   });
 
   /* hero slider */
@@ -2359,12 +2519,12 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     { label:"AS-BSB-05 Crimson Strike", hint:"Baseball design 3", href:"#baseball/AS-BSB-05", design:true, keys:"baseball jersey pinstripe as-bsb-05 crimson strike 3" },
     { label:"AS-BSB-06 Charcoal Gold", hint:"Baseball design 30", href:"#baseball/AS-BSB-06", design:true, keys:"baseball jersey pinstripe as-bsb-06 charcoal gold 30" },
     { label:"Basketball", hint:"6 uniform set designs", href:"#basketball", keys:"basketball jersey shorts uniform set designs" },
-    { label:"AS-BSK-01 Midnight Teal", hint:"Basketball design 23", href:"#basketball/AS-BSK-01", design:true, keys:"basketball jersey shorts set as-bsk-01 midnight teal 23" },
-    { label:"AS-BSK-02 Arctic White", hint:"Basketball design 34", href:"#basketball/AS-BSK-02", design:true, keys:"basketball jersey shorts set as-bsk-02 arctic white 34" },
-    { label:"AS-BSK-03 Teal Storm", hint:"Basketball design 12", href:"#basketball/AS-BSK-03", design:true, keys:"basketball jersey shorts set as-bsk-03 teal storm 12" },
-    { label:"AS-BSK-04 Royal Classic", hint:"Basketball design 6", href:"#basketball/AS-BSK-04", design:true, keys:"basketball jersey shorts set as-bsk-04 royal classic 6" },
-    { label:"AS-BSK-05 Crimson Strike", hint:"Basketball design 3", href:"#basketball/AS-BSK-05", design:true, keys:"basketball jersey shorts set as-bsk-05 crimson strike 3" },
-    { label:"AS-BSK-06 Charcoal Gold", hint:"Basketball design 30", href:"#basketball/AS-BSK-06", design:true, keys:"basketball jersey shorts set as-bsk-06 charcoal gold 30" },
+    { label:"AS-BSK-01 Midnight Teal", hint:"Basketball design 23", href:"#basketball/AS-BSK-01", design:true, keys:"basketball jersey shorts set as-bsk-01 midnight teal 23 front back brush" },
+    { label:"AS-BSK-02 Arctic White", hint:"Basketball design 34", href:"#basketball/AS-BSK-02", design:true, keys:"basketball jersey shorts set as-bsk-02 arctic white 34 front back angular" },
+    { label:"AS-BSK-03 Teal Storm", hint:"Basketball design 12", href:"#basketball/AS-BSK-03", design:true, keys:"basketball jersey shorts set as-bsk-03 teal storm 12 front back swoosh" },
+    { label:"AS-BSK-04 Royal Classic", hint:"Basketball design 6", href:"#basketball/AS-BSK-04", design:true, keys:"basketball jersey shorts set as-bsk-04 royal classic 6 front back lightning" },
+    { label:"AS-BSK-05 Crimson Strike", hint:"Basketball design 3", href:"#basketball/AS-BSK-05", design:true, keys:"basketball jersey shorts set as-bsk-05 crimson strike 3 front back brush" },
+    { label:"AS-BSK-06 Charcoal Gold", hint:"Basketball design 30", href:"#basketball/AS-BSK-06", design:true, keys:"basketball jersey shorts set as-bsk-06 charcoal gold 30 front back pinstripe" },
     { label:"Sportswear", hint:"6 jersey designs", href:"#sportswear", keys:"sportswear jersey shirt kit uniform designs" },
     { label:"AS-SPW-01 Midnight Teal", hint:"Sportswear design 23", href:"#sportswear/AS-SPW-01", design:true, keys:"sportswear jersey as-spw-01 midnight teal 23" },
     { label:"AS-SPW-02 Arctic White", hint:"Sportswear design 34", href:"#sportswear/AS-SPW-02", design:true, keys:"sportswear jersey as-spw-02 arctic white 34" },
@@ -2387,19 +2547,19 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     { label:"AS-SHT-05 Crimson Strike", hint:"Sports Shorts design 3", href:"#shorts/AS-SHT-05", design:true, keys:"sports shorts mesh drawstring as-sht-05 crimson strike 3" },
     { label:"AS-SHT-06 Charcoal Gold", hint:"Sports Shorts design 30", href:"#shorts/AS-SHT-06", design:true, keys:"sports shorts mesh drawstring as-sht-06 charcoal gold 30" },
     { label:"Sports Bags", hint:"6 duffle & gym bag designs", href:"#bags", keys:"sports bags duffle gym backpack travel kit designs" },
-    { label:"AS-BAG-01 Midnight Teal", hint:"Black duffle bag", href:"#bags/AS-BAG-01", design:true, keys:"sports bag duffle gym as-bag-01 midnight teal black teal" },
-    { label:"AS-BAG-02 Arctic White", hint:"White duffle bag", href:"#bags/AS-BAG-02", design:true, keys:"sports bag duffle gym as-bag-02 arctic white white teal" },
-    { label:"AS-BAG-03 Teal Storm", hint:"Teal duffle bag", href:"#bags/AS-BAG-03", design:true, keys:"sports bag duffle gym as-bag-03 teal storm teal black" },
-    { label:"AS-BAG-04 Royal Classic", hint:"Royal blue duffle bag", href:"#bags/AS-BAG-04", design:true, keys:"sports bag duffle gym as-bag-04 royal classic royal blue red" },
-    { label:"AS-BAG-05 Crimson Strike", hint:"Crimson red duffle bag", href:"#bags/AS-BAG-05", design:true, keys:"sports bag duffle gym as-bag-05 crimson strike crimson red black" },
-    { label:"AS-BAG-06 Charcoal Gold", hint:"Charcoal duffle bag", href:"#bags/AS-BAG-06", design:true, keys:"sports bag duffle gym as-bag-06 charcoal gold charcoal gold" },
+    { label:"AS-BAG-01 Midnight Black", hint:"Black duffle bag", href:"#bags/AS-BAG-01", design:true, keys:"sports bag duffle gym as-bag-01 midnight black black teal" },
+    { label:"AS-BAG-02 Charcoal Grey", hint:"Charcoal duffle bag", href:"#bags/AS-BAG-02", design:true, keys:"sports bag duffle gym as-bag-02 charcoal grey charcoal black" },
+    { label:"AS-BAG-03 Deep Navy", hint:"Navy duffle bag", href:"#bags/AS-BAG-03", design:true, keys:"sports bag duffle gym as-bag-03 deep navy navy charcoal" },
+    { label:"AS-BAG-04 Olive Drab", hint:"Olive duffle bag", href:"#bags/AS-BAG-04", design:true, keys:"sports bag duffle gym as-bag-04 olive drab olive black" },
+    { label:"AS-BAG-05 Stone Grey", hint:"Grey duffle bag", href:"#bags/AS-BAG-05", design:true, keys:"sports bag duffle gym as-bag-05 stone grey grey charcoal" },
+    { label:"AS-BAG-06 Deep Teal", hint:"Teal duffle bag", href:"#bags/AS-BAG-06", design:true, keys:"sports bag duffle gym as-bag-06 deep teal teal black" },
     { label:"Caps & Hats", hint:"6 cap designs", href:"#caps", keys:"caps hats headwear baseball cap embroidery designs" },
-    { label:"AS-CAP-01 Midnight Teal", hint:"Black cap", href:"#caps/AS-CAP-01", design:true, keys:"cap hat headwear as-cap-01 midnight teal black teal" },
-    { label:"AS-CAP-02 Arctic White", hint:"White cap", href:"#caps/AS-CAP-02", design:true, keys:"cap hat headwear as-cap-02 arctic white white teal" },
-    { label:"AS-CAP-03 Teal Storm", hint:"Teal cap", href:"#caps/AS-CAP-03", design:true, keys:"cap hat headwear as-cap-03 teal storm teal black" },
-    { label:"AS-CAP-04 Royal Classic", hint:"Royal blue cap", href:"#caps/AS-CAP-04", design:true, keys:"cap hat headwear as-cap-04 royal classic royal blue red" },
-    { label:"AS-CAP-05 Crimson Strike", hint:"Crimson red cap", href:"#caps/AS-CAP-05", design:true, keys:"cap hat headwear as-cap-05 crimson strike crimson red black" },
-    { label:"AS-CAP-06 Charcoal Gold", hint:"Charcoal cap", href:"#caps/AS-CAP-06", design:true, keys:"cap hat headwear as-cap-06 charcoal gold charcoal gold" },
+    { label:"AS-CAP-01 Beige Navy", hint:"Beige cap", href:"#caps/AS-CAP-01", design:true, keys:"cap hat headwear dad cap as-cap-01 beige navy monogram" },
+    { label:"AS-CAP-02 Royal White", hint:"Royal blue cap", href:"#caps/AS-CAP-02", design:true, keys:"cap hat headwear dad cap as-cap-02 royal blue white monogram" },
+    { label:"AS-CAP-03 Cream Brown", hint:"Cream and brown cap", href:"#caps/AS-CAP-03", design:true, keys:"cap hat headwear dad cap as-cap-03 cream brown two tone monogram" },
+    { label:"AS-CAP-04 Midnight Teal", hint:"Black and teal cap", href:"#caps/AS-CAP-04", design:true, keys:"cap hat headwear dad cap as-cap-04 midnight teal black teal monogram" },
+    { label:"AS-CAP-05 Teal White", hint:"Teal cap", href:"#caps/AS-CAP-05", design:true, keys:"cap hat headwear dad cap as-cap-05 teal white monogram" },
+    { label:"AS-CAP-06 Charcoal Gold", hint:"Charcoal and gold cap", href:"#caps/AS-CAP-06", design:true, keys:"cap hat headwear dad cap as-cap-06 charcoal gold black monogram" },
     { label:"About Amir Sport", hint:"Your manufacturing partner", href:"#about", keys:"about company partner" },
     { label:"Manufacturing", hint:"Inside our factory", href:"#manufacturing", keys:"manufacturing factory production private label custom" },
     { label:"Quality Assurance", hint:"Standards you can trust", href:"#quality", keys:"quality assurance standards shipping support" },
@@ -2663,30 +2823,30 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       ]
     },
     basketball: {
-      label: "Basketball", imgPrefix: "assets/basketball-", imgSuffix: ".webp",
+      label: "Basketball", imgPrefix: "assets/basketball-", imgSuffix: "-v2.webp",
       imgW: 1200, imgH: 1200, square: true,
       catLine: "Basketball \u00b7 Sleeveless jersey + matching shorts set \u00b7 Made in Sialkot, Pakistan",
       fabric: "Breathable polyester basketball mesh (market-standard starting point \u2014 fabric options confirmed on quote)",
-      relatedSub: "Same catalogue frame \u2014 jersey and shorts set on clean white, six colourways \u2014 tap any design to view it.",
+      relatedSub: "Same catalogue frame \u2014 jersey and shorts set shown front and back on clean white, six colourways \u2014 tap any design to view it.",
       designs: [
         { sku:"AS-BSK-01", name:"Midnight Teal", num:"23",
-          alt:"AS-BSK-01 Midnight Teal — Basketball design, black sleeveless basketball jersey with teal side panels, white and teal double-stripe trim, arched AMIR lettering and number 23, with matching black shorts with teal side panels and small number 23",
-          desc:"Black sleeveless basketball jersey with teal side panels, white and teal double-stripe trim and arched white AMIR lettering with a teal outline above a bold 23, shown with matching black shorts with teal side panels — the signature Amir Sport colourway, sharp under arena lights. Name, number and colours fully customisable." },
+          alt:"AS-BSK-01 Midnight Teal — Basketball design, black sleeveless basketball jersey and matching shorts with teal and cyan brush-stroke side panels, white and teal double-stripe trim, arched AMIR lettering and number 23, front and back view",
+          desc:"Black sleeveless basketball jersey and matching shorts with teal and cyan brush-stroke panels sweeping down both sides, white and teal double-stripe trim and arched white AMIR lettering with a teal outline above a bold 23, shown front and back — the signature Amir Sport colourway, sharp under arena lights. Name, number and colours fully customisable." },
         { sku:"AS-BSK-02", name:"Arctic White", num:"34",
-          alt:"AS-BSK-02 Arctic White — Basketball design, white sleeveless basketball jersey with black side panels, teal and black double-stripe trim, arched AMIR lettering and number 34, with matching white shorts with black side panels and small number 34",
-          desc:"White sleeveless basketball jersey with black side panels, teal and black double-stripe trim and arched black AMIR lettering with a teal outline above a bold 34, shown with matching white shorts with black side panels — a classic home-kit look for any team. Name, number and colours fully customisable." },
+          alt:"AS-BSK-02 Arctic White — Basketball design, white sleeveless basketball jersey and matching shorts with black and teal angular slash side panels, teal and black double-stripe trim, arched AMIR lettering and number 34, front and back view",
+          desc:"White sleeveless basketball jersey and matching shorts with sharp black and teal angular slash panels down both sides, teal and black double-stripe trim and arched black AMIR lettering with a teal outline above a bold 34, shown front and back — a classic home-kit look for any team. Name, number and colours fully customisable." },
         { sku:"AS-BSK-03", name:"Teal Storm", num:"12",
-          alt:"AS-BSK-03 Teal Storm — Basketball design, teal sleeveless basketball jersey with black side panels, white and black double-stripe trim, arched AMIR lettering and number 12, with matching teal shorts with black side panels and small number 12",
-          desc:"Teal sleeveless basketball jersey with black side panels, white and black double-stripe trim and arched white AMIR lettering with a black outline above a bold 12, shown with matching teal shorts with black side panels — a high-energy design that stands out on the court. Name, number and colours fully customisable." },
+          alt:"AS-BSK-03 Teal Storm — Basketball design, teal sleeveless basketball jersey and matching shorts with black curved swoosh side panels edged in white, white and black double-stripe trim, arched AMIR lettering and number 12, front and back view",
+          desc:"Teal sleeveless basketball jersey and matching shorts with black curved swoosh panels edged in white sweeping down both sides, white and black double-stripe trim and arched white AMIR lettering with a black outline above a bold 12, shown front and back — a high-energy design that stands out on the court. Name, number and colours fully customisable." },
         { sku:"AS-BSK-04", name:"Royal Classic", num:"6",
-          alt:"AS-BSK-04 Royal Classic — Basketball design, royal blue sleeveless basketball jersey with white side panels, red and white double-stripe trim, arched AMIR lettering and number 6, with matching royal blue shorts with white side panels and small number 6",
-          desc:"Royal blue sleeveless basketball jersey with white side panels, red and white double-stripe trim and arched white AMIR lettering with a red outline above a bold 6, shown with matching royal blue shorts with white side panels — the timeless USA varsity style. Name, number and colours fully customisable." },
+          alt:"AS-BSK-04 Royal Classic — Basketball design, royal blue sleeveless basketball jersey and matching shorts with white and red angular lightning side panels, red and white double-stripe trim, arched AMIR lettering and number 6, front and back view",
+          desc:"Royal blue sleeveless basketball jersey and matching shorts with white and red angular lightning panels down both sides, red and white double-stripe trim and arched white AMIR lettering with a red outline above a bold 6, shown front and back — the timeless USA varsity style. Name, number and colours fully customisable." },
         { sku:"AS-BSK-05", name:"Crimson Strike", num:"3",
-          alt:"AS-BSK-05 Crimson Strike — Basketball design, crimson red sleeveless basketball jersey with black side panels, white and black double-stripe trim, arched AMIR lettering and number 3, with matching crimson red shorts with black side panels and small number 3",
-          desc:"Crimson red sleeveless basketball jersey with black side panels, white and black double-stripe trim and arched white AMIR lettering with a black outline above a bold 3, shown with matching crimson red shorts with black side panels — an aggressive, match-day ready look. Name, number and colours fully customisable." },
+          alt:"AS-BSK-05 Crimson Strike — Basketball design, crimson red sleeveless basketball jersey and matching shorts with black and white brush-stroke side panels, white and black double-stripe trim, arched AMIR lettering and number 3, front and back view",
+          desc:"Crimson red sleeveless basketball jersey and matching shorts with black and white brush-stroke panels sweeping down both sides, white and black double-stripe trim and arched white AMIR lettering with a black outline above a bold 3, shown front and back — an aggressive, match-day ready look. Name, number and colours fully customisable." },
         { sku:"AS-BSK-06", name:"Charcoal Gold", num:"30",
-          alt:"AS-BSK-06 Charcoal Gold — Basketball design, charcoal sleeveless basketball jersey with black side panels, gold and white double-stripe trim, arched AMIR lettering and number 30, with matching charcoal shorts with black side panels and small number 30",
-          desc:"Charcoal sleeveless basketball jersey with black side panels, gold and white double-stripe trim and arched white AMIR lettering with a gold outline above a bold 30, shown with matching charcoal shorts with black side panels — a premium finish for championship teams. Name, number and colours fully customisable." }
+          alt:"AS-BSK-06 Charcoal Gold — Basketball design, charcoal sleeveless basketball jersey and matching shorts with gold pinstripe side panels, gold and white double-stripe trim, arched AMIR lettering and number 30, front and back view",
+          desc:"Charcoal sleeveless basketball jersey and matching shorts with elegant gold pinstripe panels down both sides, gold and white double-stripe trim and arched white AMIR lettering with a gold outline above a bold 30, shown front and back — a premium finish for championship teams. Name, number and colours fully customisable." }
       ]
     },
     sportswear: {
@@ -2771,7 +2931,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       ]
     },
     bags: {
-      label: "Sports Bags", imgPrefix: "assets/bags-", imgSuffix: ".webp",
+      label: "Sports Bags", imgPrefix: "assets/bags-", imgSuffix: "-v2.webp",
       imgW: 1200, imgH: 1200, square: true,
       catLine: "Sports Bags \u00b7 Duffle / gym bag with shoulder strap \u00b7 Made in Sialkot, Pakistan",
       fabric: "Durable polyester with reinforced webbing straps and zips (market-standard starting point \u2014 material options confirmed on quote)",
@@ -2779,53 +2939,53 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       sizes: "Bag size and dimensions confirmed on WhatsApp for your order",
       relatedSub: "Same catalogue frame \u2014 duffle bag on clean white, six colourways \u2014 tap any design to view it.",
       designs: [
-        { sku:"AS-BAG-01", name:"Midnight Teal",
-          alt:"AS-BAG-01 Midnight Teal — Sports Bags design, black duffle gym bag with teal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding",
-          desc:"Black duffle gym bag with teal zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold white AMIR SPORT front branding — the signature Amir Sport colourway. Colours and logo fully customisable." },
-        { sku:"AS-BAG-02", name:"Arctic White",
-          alt:"AS-BAG-02 Arctic White — Sports Bags design, white duffle gym bag with teal zip piping, reinforced carry handles, detachable shoulder strap and black AMIR SPORT front branding",
-          desc:"White duffle gym bag with teal zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold black AMIR SPORT front branding — a clean, premium look. Colours and logo fully customisable." },
-        { sku:"AS-BAG-03", name:"Teal Storm",
-          alt:"AS-BAG-03 Teal Storm — Sports Bags design, teal duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding",
-          desc:"Teal duffle gym bag with black zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold white AMIR SPORT front branding — a high-energy design that stands out anywhere. Colours and logo fully customisable." },
-        { sku:"AS-BAG-04", name:"Royal Classic",
-          alt:"AS-BAG-04 Royal Classic — Sports Bags design, royal blue duffle gym bag with red zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding",
-          desc:"Royal blue duffle gym bag with red zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold white AMIR SPORT front branding — the timeless USA varsity style. Colours and logo fully customisable." },
-        { sku:"AS-BAG-05", name:"Crimson Strike",
-          alt:"AS-BAG-05 Crimson Strike — Sports Bags design, crimson red duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding",
-          desc:"Crimson red duffle gym bag with black zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold white AMIR SPORT front branding — an aggressive, match-day ready look. Colours and logo fully customisable." },
-        { sku:"AS-BAG-06", name:"Charcoal Gold",
-          alt:"AS-BAG-06 Charcoal Gold — Sports Bags design, charcoal duffle gym bag with gold zip piping, reinforced carry handles, detachable shoulder strap and gold AMIR SPORT front branding",
-          desc:"Charcoal duffle gym bag with gold zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold gold AMIR SPORT front branding — a premium finish for championship teams. Colours and logo fully customisable." }
+        { sku:"AS-BAG-01", name:"Midnight Black",
+          alt:"AS-BAG-01 Midnight Black — Sports Bags design, muted black duffle gym bag with deep teal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding",
+          desc:"Muted black duffle gym bag with deep teal zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold white AMIR SPORT front branding — the signature Amir Sport colourway. Colours and logo fully customisable." },
+        { sku:"AS-BAG-02", name:"Charcoal Grey",
+          alt:"AS-BAG-02 Charcoal Grey — Sports Bags design, charcoal grey duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding",
+          desc:"Charcoal grey duffle gym bag with black zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold white AMIR SPORT front branding — a natural, everyday tone. Colours and logo fully customisable." },
+        { sku:"AS-BAG-03", name:"Deep Navy",
+          alt:"AS-BAG-03 Deep Navy — Sports Bags design, deep navy duffle gym bag with charcoal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding",
+          desc:"Deep navy duffle gym bag with charcoal zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold white AMIR SPORT front branding — a classic, understated team colour. Colours and logo fully customisable." },
+        { sku:"AS-BAG-04", name:"Olive Drab",
+          alt:"AS-BAG-04 Olive Drab — Sports Bags design, olive drab duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and off-white AMIR SPORT front branding",
+          desc:"Olive drab duffle gym bag with black zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold off-white AMIR SPORT front branding — a rugged, natural look. Colours and logo fully customisable." },
+        { sku:"AS-BAG-05", name:"Stone Grey",
+          alt:"AS-BAG-05 Stone Grey — Sports Bags design, stone grey duffle gym bag with charcoal zip piping, reinforced carry handles, detachable shoulder strap and black AMIR SPORT front branding",
+          desc:"Stone grey duffle gym bag with charcoal zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold black AMIR SPORT front branding — clean and neutral. Colours and logo fully customisable." },
+        { sku:"AS-BAG-06", name:"Deep Teal",
+          alt:"AS-BAG-06 Deep Teal — Sports Bags design, deep teal duffle gym bag with black zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding",
+          desc:"Deep teal duffle gym bag with black zip piping and zipper pulls, reinforced webbing carry handles, a detachable shoulder strap and bold white AMIR SPORT front branding — the Amir Sport accent colour in a muted fabric tone. Colours and logo fully customisable." }
       ]
     },
     caps: {
-      label: "Caps & Hats", imgPrefix: "assets/caps-", imgSuffix: ".webp",
+      label: "Caps & Hats", imgPrefix: "assets/caps-", imgSuffix: "-v4.webp",
       imgW: 1200, imgH: 1200, square: true,
-      catLine: "Caps & Hats \u00b7 Six-panel cap with front embroidery \u00b7 Made in Sialkot, Pakistan",
-      fabric: "Structured twill-style panels with embroidered front logo (market-standard starting point \u2014 fabric options confirmed on quote)",
-      custom: "Your colours, embroidered logo and text \u2014 full custom design",
+      catLine: "Caps & Hats \u00b7 Premium dad cap with large raised AS monogram embroidery \u00b7 Made in Sialkot, Pakistan",
+      fabric: "Soft cotton-twill style panels with raised puff-embroidered front monogram (market-standard starting point \u2014 fabric options confirmed on quote)",
+      custom: "Your colours, embroidered monogram and text \u2014 full custom design",
       sizes: "Cap sizing confirmed on WhatsApp for your order",
-      relatedSub: "Same catalogue frame \u2014 cap on clean white, six colourways \u2014 tap any design to view it.",
+      relatedSub: "Same catalogue frame \u2014 premium cap on a clean light studio background, six colourways \u2014 tap any design to view it.",
       designs: [
-        { sku:"AS-CAP-01", name:"Midnight Teal",
-          alt:"AS-CAP-01 Midnight Teal — Caps & Hats design, black six-panel baseball cap with teal brim piping and teal AS AMIR SPORT front embroidery",
-          desc:"Black six-panel baseball cap with teal sandwich brim piping and teal AS emblem with AMIR SPORT front embroidery — the signature Amir Sport colourway. Colours and embroidered logo fully customisable." },
-        { sku:"AS-CAP-02", name:"Arctic White",
-          alt:"AS-CAP-02 Arctic White — Caps & Hats design, white six-panel baseball cap with teal brim piping and teal AS AMIR SPORT front embroidery",
-          desc:"White six-panel baseball cap with teal sandwich brim piping and teal AS emblem with AMIR SPORT front embroidery — a classic look for any team. Colours and embroidered logo fully customisable." },
-        { sku:"AS-CAP-03", name:"Teal Storm",
-          alt:"AS-CAP-03 Teal Storm — Caps & Hats design, teal six-panel baseball cap with black brim piping and black AS AMIR SPORT front embroidery",
-          desc:"Teal six-panel baseball cap with black sandwich brim piping and black AS emblem with AMIR SPORT front embroidery — a high-energy design that stands out. Colours and embroidered logo fully customisable." },
-        { sku:"AS-CAP-04", name:"Royal Classic",
-          alt:"AS-CAP-04 Royal Classic — Caps & Hats design, royal blue six-panel baseball cap with red brim piping and red AS AMIR SPORT front embroidery",
-          desc:"Royal blue six-panel baseball cap with red sandwich brim piping and red AS emblem with AMIR SPORT front embroidery — the timeless USA varsity style. Colours and embroidered logo fully customisable." },
-        { sku:"AS-CAP-05", name:"Crimson Strike",
-          alt:"AS-CAP-05 Crimson Strike — Caps & Hats design, crimson red six-panel baseball cap with black brim piping and black AS AMIR SPORT front embroidery",
-          desc:"Crimson red six-panel baseball cap with black sandwich brim piping and black AS emblem with AMIR SPORT front embroidery — an aggressive, match-day ready look. Colours and embroidered logo fully customisable." },
+        { sku:"AS-CAP-01", name:"Beige Navy",
+          alt:"AS-CAP-01 Beige Navy — Caps & Hats design, beige premium dad cap with a large navy raised interlocked AS monogram embroidered on the front",
+          desc:"Solid beige premium unstructured dad cap with a curved brim and a large navy raised interlocked AS monogram embroidered on the front — a clean, timeless colourway. Colours and embroidered monogram fully customisable." },
+        { sku:"AS-CAP-02", name:"Royal White",
+          alt:"AS-CAP-02 Royal White — Caps & Hats design, royal blue premium dad cap with a large white raised interlocked AS monogram embroidered on the front",
+          desc:"Solid royal blue premium unstructured dad cap with a curved brim and a large white raised interlocked AS monogram embroidered on the front — a classic varsity look. Colours and embroidered monogram fully customisable." },
+        { sku:"AS-CAP-03", name:"Cream Brown",
+          alt:"AS-CAP-03 Cream Brown — Caps & Hats design, cream premium dad cap with a chocolate-brown brim and a large brown raised interlocked AS monogram embroidered on the front",
+          desc:"Two-tone cream premium unstructured dad cap with a chocolate-brown curved brim and a large brown raised interlocked AS monogram embroidered on the front — a premium retro finish. Colours and embroidered monogram fully customisable." },
+        { sku:"AS-CAP-04", name:"Midnight Teal",
+          alt:"AS-CAP-04 Midnight Teal — Caps & Hats design, black premium dad cap with a teal brim and a large teal raised interlocked AS monogram embroidered on the front",
+          desc:"Black premium unstructured dad cap with a teal curved brim and a large teal raised interlocked AS monogram embroidered on the front — the signature Amir Sport colourway. Colours and embroidered monogram fully customisable." },
+        { sku:"AS-CAP-05", name:"Teal White",
+          alt:"AS-CAP-05 Teal White — Caps & Hats design, deep teal premium dad cap with a large white raised interlocked AS monogram embroidered on the front",
+          desc:"Solid deep teal premium unstructured dad cap with a curved brim and a large white raised interlocked AS monogram embroidered on the front — a bold design that stands out. Colours and embroidered monogram fully customisable." },
         { sku:"AS-CAP-06", name:"Charcoal Gold",
-          alt:"AS-CAP-06 Charcoal Gold — Caps & Hats design, charcoal six-panel baseball cap with gold brim piping and gold AS AMIR SPORT front embroidery",
-          desc:"Charcoal six-panel baseball cap with gold sandwich brim piping and gold AS emblem with AMIR SPORT front embroidery — a premium finish for championship teams. Colours and embroidered logo fully customisable." }
+          alt:"AS-CAP-06 Charcoal Gold — Caps & Hats design, charcoal premium dad cap with a black brim and a large gold raised interlocked AS monogram embroidered on the front",
+          desc:"Charcoal premium unstructured dad cap with a black curved brim and a large gold raised interlocked AS monogram embroidered on the front — a premium finish for championship teams. Colours and embroidered monogram fully customisable." }
       ]
     }
   };
@@ -2918,6 +3078,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   function showView(view, cat){
     currentView = view;
     if (cat) currentCat = cat;
+    headerOnHome = view === "home";
     homeMain.hidden = view !== "home";
     Object.keys(catViews).forEach(function(k){
       catViews[k].hidden = !(view === "category" && currentCat === k);
@@ -2930,10 +3091,12 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         (view === "home" && href === "#top") ||
         (view === "contact" && href === "#contact"));
     });
+    syncHeader();
     queueDock();
   }
   function scrollInstant(y){
     window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    syncHeader();
   }
   /* render from a hash; restoreY = saved scroll for Back/Forward, else top */
   function applyRoute(hash, restoreY){
@@ -2962,7 +3125,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     document.title = "Amir Sport — Premium Sportswear & Equipment";
     if (typeof restoreY === "number") { scrollInstant(restoreY); return; }
     var target = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
-    if (target && hash !== "#top") target.scrollIntoView({ behavior: "instant" });
+    if (target && hash !== "#top") { target.scrollIntoView({ behavior: "instant" }); syncHeader(); }
     else scrollInstant(0);
   }
   function saveScroll(){
