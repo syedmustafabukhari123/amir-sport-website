@@ -293,6 +293,100 @@ html.hdr.home-view .hero-in{
 .hero-dots button:hover{background:rgba(255,255,255,.85)}
 .hero-dots button.on{width:30px;background:var(--teal-bright)}
 
+/* ---------- model slider (hero -> categories) ----------
+   Full-body models wearing Amir pieces, auto-scrolling right-to-left
+   in a seamless loop (script at the end of the page): the track holds
+   the four cards twice inside a swipeable viewport and wraps by one
+   set width, so the loop is invisible and every card stays reachable
+   by swipe. Hover, keyboard focus or touch pauses it; tapping a card
+   opens that category. */
+.model-strip{
+  position:relative;overflow:hidden;isolation:isolate;color:#fff;
+  padding:clamp(52px,5.6vw,76px) 0 clamp(58px,6vw,82px);
+  background:
+    radial-gradient(720px 420px at 88% -10%,rgba(0,183,197,.28),rgba(0,183,197,0) 62%),
+    radial-gradient(620px 380px at -8% 112%,rgba(0,183,197,.20),rgba(0,183,197,0) 60%),
+    linear-gradient(160deg,#07181d 0%,var(--black) 46%,#04242b 100%);
+}
+.model-strip::before{
+  content:"AMIR SPORT";position:absolute;z-index:-1;left:50%;top:6px;transform:translateX(-50%);
+  font-weight:900;font-style:italic;font-size:clamp(84px,13.5vw,196px);line-height:1;letter-spacing:.01em;
+  white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(25,211,224,.13);pointer-events:none;
+}
+.model-strip::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--teal) 30%,var(--teal-bright) 50%,var(--teal) 70%,transparent);
+}
+.model-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.model-head h2{
+  margin-top:14px;font-weight:900;text-transform:uppercase;letter-spacing:-.012em;
+  font-size:clamp(32px,4vw,52px);line-height:1.04;
+}
+.model-head h2 .teal{color:var(--teal-bright)}
+.model-head p{margin-top:12px;max-width:520px;color:#c7dde1;font-size:clamp(15px,1.5vw,17px);font-weight:500}
+.model-hint{
+  display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;
+  border:1px solid rgba(25,211,224,.4);background:rgba(3,32,38,.55);color:#d9f4f7;
+  font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+}
+.model-hint i{width:8px;height:8px;border-radius:50%;background:var(--teal-bright);animation:modelPulse 1.8s ease-in-out infinite}
+@keyframes modelPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
+.model-viewport{
+  margin-top:clamp(30px,3.6vw,44px);overflow-x:auto;overflow-y:hidden;
+  overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
+.model-viewport::-webkit-scrollbar{display:none}
+.model-track{display:flex;gap:18px;width:max-content;padding:6px var(--pad) 34px}
+.model-group{display:flex;gap:18px}
+.model-card{
+  position:relative;flex:none;display:block;overflow:hidden;border-radius:20px;
+  width:clamp(216px,22vw,298px);aspect-ratio:9/16;background:#0a1e24;
+  border:1px solid rgba(25,211,224,.28);box-shadow:0 24px 48px rgba(0,0,0,.45);
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
+}
+.model-group .model-card:nth-child(even){transform:translateY(26px)}
+.model-card:hover,.model-card:focus-visible{border-color:rgba(25,211,224,.75);box-shadow:0 28px 56px rgba(0,0,0,.55),0 0 0 1px rgba(25,211,224,.35)}
+.model-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .7s var(--ease)}
+.model-card:hover img,.model-card:focus-visible img{transform:scale(1.045)}
+.model-card::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(3,20,24,.18) 0%,rgba(3,20,24,0) 30%,rgba(3,20,24,0) 58%,rgba(3,20,24,.82) 100%);
+}
+.model-num{
+  position:absolute;z-index:2;top:14px;left:14px;padding:6px 11px;border-radius:999px;
+  background:rgba(3,24,28,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:12px;font-weight:800;letter-spacing:.14em;color:#eafcff;
+}
+.model-label{
+  position:absolute;z-index:2;left:0;right:0;bottom:0;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px;
+}
+.model-label small{display:block;color:var(--teal-bright);font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.model-label b{display:block;margin-top:5px;font-size:clamp(17px,1.6vw,20px);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.model-label .go{
+  width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  transition:background .25s,transform .3s var(--ease);
+}
+.model-label .go .icon{width:16px;height:16px}
+.model-card:hover .go,.model-card:focus-visible .go{background:var(--teal);transform:translateX(2px)}
+@media (max-width:680px){
+  .model-strip{padding:46px 0 54px}
+  .model-head{gap:16px}
+  .model-hint{font-size:11.5px;padding:8px 13px}
+  .model-viewport{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
+  }
+  .model-track,.model-group{gap:14px}
+  .model-track{padding-bottom:26px}
+  .model-card{width:min(63vw,252px);border-radius:18px}
+  .model-group .model-card:nth-child(even){transform:translateY(16px)}
+  .model-label{padding:15px}
+}
+
 /* ---------- sections ---------- */
 section{padding:clamp(56px,6.2vw,84px) 0}
 #products{padding-bottom:clamp(60px,6.5vw,88px);background:linear-gradient(180deg,#fff 0%,#fbfdfe 100%)}
@@ -509,6 +603,10 @@ html.js .about-media.reveal.in img{animation:mediaSettle 1.3s var(--ease) both}
   html.js .view:not([hidden]) .detail-info,html.js .view:not([hidden]) .contact-card,
   html.js .view:not([hidden]) .contact-form-card,html.js .view:not([hidden]) .contact-map-card{animation:none}
   .film-stage img.on{animation:none}
+  .model-track{animation:none}
+  .model-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .model-hint i{animation:none}
+  .model-card img{transition:none}
 }
 
 /* ---------- responsive ---------- */
@@ -1181,6 +1279,66 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     <button class="hero-arrow next" id="heroNext" aria-label="Next slide"><svg class="icon"><use href="#i-chev-r"/></svg></button>
     <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero slides"></div>
   </div>
+
+  <!-- model slider -->
+  <section class="model-strip" id="models" aria-label="Amir Sport models">
+    <div class="wrap model-head reveal">
+      <div>
+        <div class="eyebrow">Worn Head to Toe</div>
+        <h2>See It <span class="teal">Worn</span></h2>
+        <p>Basketball kits, leather jackets, hoodies and tracksuits — styled on full-length models.</p>
+      </div>
+      <span class="model-hint"><i></i>Hover or touch to pause</span>
+    </div>
+    <div class="model-viewport">
+      <div class="model-track">
+        <div class="model-group">
+          <a class="model-card" href="#basketball" aria-label="Basketball — view 6 designs">
+            <img src="assets/model-basketball.webp" alt="Full-body male model wearing a black and teal Amir basketball kit with number 23" width="1152" height="2048" loading="lazy" decoding="async" />
+            <span class="model-num">01</span>
+            <span class="model-label"><span><small>Basketball</small><b>Midnight Teal Kit</b></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          </a>
+          <a class="model-card" href="#leather" aria-label="Leather Wear — view 6 designs">
+            <img src="assets/model-leather.webp" alt="Full-body male model wearing a black Amir leather biker jacket with black jeans and boots" width="1152" height="2048" loading="lazy" decoding="async" />
+            <span class="model-num">02</span>
+            <span class="model-label"><span><small>Leather Wear</small><b>Midnight Black Jacket</b></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          </a>
+          <a class="model-card" href="#hoodies" aria-label="Hoodies — view 6 designs">
+            <img src="assets/model-hoodie.webp" alt="Full-body male model wearing a sky-blue Amir Sport hoodie with black joggers and white sneakers" width="1152" height="2048" loading="lazy" decoding="async" />
+            <span class="model-num">03</span>
+            <span class="model-label"><span><small>Hoodies</small><b>Sky Blue Hoodie</b></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          </a>
+          <a class="model-card" href="#tracksuits" aria-label="Tracksuits — view 6 designs">
+            <img src="assets/model-tracksuit.webp" alt="Full-body female model wearing a black and teal Amir tracksuit set with white running shoes" width="1152" height="2048" loading="lazy" decoding="async" />
+            <span class="model-num">04</span>
+            <span class="model-label"><span><small>Tracksuits</small><b>Midnight Teal Set</b></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          </a>
+        </div>
+        <div class="model-group" aria-hidden="true">
+          <a class="model-card" href="#basketball" tabindex="-1">
+            <img src="assets/model-basketball.webp" alt="" width="1152" height="2048" loading="lazy" decoding="async" />
+            <span class="model-num">01</span>
+            <span class="model-label"><span><small>Basketball</small><b>Midnight Teal Kit</b></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          </a>
+          <a class="model-card" href="#leather" tabindex="-1">
+            <img src="assets/model-leather.webp" alt="" width="1152" height="2048" loading="lazy" decoding="async" />
+            <span class="model-num">02</span>
+            <span class="model-label"><span><small>Leather Wear</small><b>Midnight Black Jacket</b></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          </a>
+          <a class="model-card" href="#hoodies" tabindex="-1">
+            <img src="assets/model-hoodie.webp" alt="" width="1152" height="2048" loading="lazy" decoding="async" />
+            <span class="model-num">03</span>
+            <span class="model-label"><span><small>Hoodies</small><b>Sky Blue Hoodie</b></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          </a>
+          <a class="model-card" href="#tracksuits" tabindex="-1">
+            <img src="assets/model-tracksuit.webp" alt="" width="1152" height="2048" loading="lazy" decoding="async" />
+            <span class="model-num">04</span>
+            <span class="model-label"><span><small>Tracksuits</small><b>Midnight Teal Set</b></span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- products -->
   <section id="products">
@@ -3537,6 +3695,72 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     }, { threshold: 0.05, rootMargin: "0px 0px 48px 0px" });
     revealEls.forEach(function(el){ io.observe(el); });
   }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* model slider — gentle right-to-left auto-scroll over a duplicated
+     card set; wraps by exactly one set so the loop never jumps.
+     Pauses on hover, touch, swipe, wheel and keyboard focus, then
+     resumes on its own. Reduced motion = manual swipe only. */
+  var vp = document.querySelector(".model-viewport");
+  if (!vp) return;
+  var track = vp.querySelector(".model-track");
+  var group = vp.querySelector(".model-group");
+  if (!track || !group) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var paused = false, inView = true, resumeTimer = null, last = performance.now();
+  var cachedWidth = 0;
+
+  function loopWidth(){
+    if (!cachedWidth) {
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 18;
+      cachedWidth = group.getBoundingClientRect().width + gap;
+    }
+    return cachedWidth;
+  }
+  window.addEventListener("resize", function(){ cachedWidth = 0; });
+  function hold(){
+    paused = true;
+    if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+  }
+  function release(delay){
+    if (resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(function(){
+      var w = loopWidth();
+      if (w > 0 && vp.scrollLeft >= w) vp.scrollLeft -= w;
+      paused = false;
+      last = performance.now();
+    }, delay || 0);
+  }
+  vp.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") hold(); });
+  vp.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse") release(350); });
+  vp.addEventListener("pointerdown", hold);
+  vp.addEventListener("pointerup", function(){ release(1800); });
+  vp.addEventListener("pointercancel", function(){ release(1200); });
+  vp.addEventListener("wheel", function(){ hold(); release(1600); }, { passive: true });
+  vp.addEventListener("focusin", hold);
+  vp.addEventListener("focusout", function(){ release(600); });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(entries){
+      inView = entries[0].isIntersecting;
+      last = performance.now();
+    }, { threshold: 0.08 }).observe(vp);
+  }
+  function tick(now){
+    var dt = Math.min(now - last, 50);
+    last = now;
+    if (!reduced && !paused && inView && document.visibilityState === "visible" && vp.clientWidth > 0) {
+      var speed = vp.clientWidth < 680 ? 36 : 46; /* px per second */
+      vp.scrollLeft += speed * dt / 1000;
+      var w = loopWidth();
+      if (w > 0 && vp.scrollLeft >= w) vp.scrollLeft -= w;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
