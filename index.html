@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#05090b" />
 <link rel="icon" type="image/png" sizes="384x384" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/favicon.png" />
-<link rel="preload" as="image" href="assets/hero-1.webp" media="(min-width:681px)" fetchpriority="high" />
-<link rel="preload" as="image" href="assets/hero-1m.webp" media="(max-width:680px)" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/hero-1-v2.webp" media="(min-width:681px)" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/hero-1m-v2.webp" media="(max-width:680px)" fetchpriority="high" />
 <script>(function(){var d=document.documentElement;var h=location.hash;var nonHome=h==="#contact"||/^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(h);d.classList.add("hdr");if(!nonHome){d.classList.add("home-view");if(!h||h==="#top")d.classList.add("over-hero");}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");if(h&&h!=="#top")return;try{if(sessionStorage.getItem("amir-preloader-seen"))return;sessionStorage.setItem("amir-preloader-seen","1");}catch(e){}d.classList.add("preloading");})();</script>
 <title>Amir Sport — Premium Sportswear &amp; Equipment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -229,14 +229,14 @@ html.hdr.over-hero .icon-btn:hover{background:var(--teal-bright);border-color:va
 .hero-slide.on{opacity:1}
 .hero-slide img{
   width:100%;height:100%;object-fit:cover;object-position:center right;
-  transform:scale(1.04);transition:transform 7.5s linear;
+  transform:scale(1.055) translateX(1.1%);transition:transform 7.5s linear;will-change:transform;
 }
-.hero-slide.on img{transform:scale(1.005)}
+.hero-slide.on img{transform:scale(1.005) translateX(0)}
 .hero::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
-    linear-gradient(0deg,rgba(2,18,22,.34) 0%,rgba(2,18,22,0) 26%),
-    linear-gradient(90deg,rgba(2,22,27,.60) 0%,rgba(2,22,27,.42) 34%,rgba(2,22,27,.14) 54%,rgba(2,22,27,0) 68%);
+    linear-gradient(0deg,rgba(2,18,22,.30) 0%,rgba(2,18,22,0) 24%),
+    linear-gradient(90deg,rgba(2,22,27,.52) 0%,rgba(2,22,27,.34) 34%,rgba(2,22,27,.10) 54%,rgba(2,22,27,0) 68%);
 }
 .hero-in{
   max-width:var(--wrap);margin:0 auto;padding:clamp(56px,6.5vw,88px) var(--pad) clamp(64px,6.5vw,92px);
@@ -256,6 +256,8 @@ html.hdr.home-view .hero-in{
 .hero-copy.enter>*:nth-child(3){animation-delay:.14s}
 .hero-copy.enter>*:nth-child(4){animation-delay:.21s}
 @keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-copy.enter .eyebrow::after{animation:ruleGrow .8s var(--ease) .18s both;transform-origin:left}
+@keyframes ruleGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .eyebrow{
   display:flex;align-items:center;gap:14px;color:var(--teal-bright);
   font-weight:800;font-size:clamp(11.5px,1.35vw,14.5px);letter-spacing:.18em;text-transform:uppercase;
@@ -273,7 +275,7 @@ html.hdr.home-view .hero-in{
 .watch{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px;color:#fff;padding:6px 2px;min-height:48px}
 .watch .play{
   width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.85);
-  display:grid;place-items:center;transition:.18s;background:rgba(255,255,255,.06);
+  display:grid;place-items:center;background:rgba(255,255,255,.06);
 }
 .watch:hover .play{background:var(--teal);border-color:var(--teal)}
 .watch .play .icon{width:16px;height:16px;margin-left:2px}
@@ -332,12 +334,19 @@ section{padding:clamp(56px,6.2vw,84px) 0}
   display:grid;place-items:center;transition:background .25s,transform .3s var(--ease);backdrop-filter:blur(3px);
 }
 .card:hover .go,.card:focus-visible .go{background:var(--teal);transform:translateX(2px)}
+.card:active{transform:translateY(-2px) scale(.985)}
+.design-card:active{transform:translateY(-2px) scale(.99)}
+.thumb:active{transform:scale(.96)}
+.quote-btn:active{transform:scale(.97)}
+.msg-btn:active{transform:scale(.94)}
+.watch:active .play{transform:scale(.92)}
+.watch .play{transition:background .18s,border-color .18s,transform .18s var(--ease)}
 .card .go .icon{width:16px;height:16px}
 
 /* ---------- about ---------- */
 .about{padding:0;background:#fff}
 .about-grid{display:grid;grid-template-columns:.98fr 1.08fr .84fr;align-items:stretch;min-height:500px}
-.about-media{position:relative;min-height:500px}
+.about-media{position:relative;min-height:500px;overflow:hidden}
 .about-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}
 .about-media::after{
   content:"";position:absolute;top:0;bottom:0;right:6.5%;width:34px;
@@ -478,14 +487,27 @@ footer h3{color:#fff;font-size:17px;font-weight:800;letter-spacing:-.01em;margin
    section scrolls into view it simply settles up into place (transform
    only). No JS, no observer, or reduced motion = plain visible content. */
 .reveal{opacity:1;transform:none}
-html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--d,0s)}
-@keyframes riseIn{from{transform:translateY(18px)}to{transform:none}}
+html.js .reveal.in{animation:riseIn .8s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes riseIn{from{transform:translateY(26px) scale(.99)}to{transform:none}}
+/* section heading rules draw outward as the heading settles in */
+html.js .sec-head.reveal.in .lines::before{animation:ruleGrowL .9s var(--ease) .1s both;transform-origin:right}
+html.js .sec-head.reveal.in .lines::after{animation:ruleGrow .9s var(--ease) .1s both;transform-origin:left}
+@keyframes ruleGrowL{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* about photo eases from a slight zoom as it enters */
+html.js .about-media.reveal.in img{animation:mediaSettle 1.3s var(--ease) both}
+@keyframes mediaSettle{from{transform:scale(1.07)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal,html.js .reveal{opacity:1;transform:none;transition:none}
   .hero-copy>*,.hero-slide,.hero-slide img,.card,.card img,.btn,.point .pic{transition:none}
   .topbar,header.site,header.site::before,header.site::after,.site-head::after{transition:none}
-  .hero-copy.enter>*,.drawer.open,.overlay.open .search-box,.overlay.open .film-box{animation:none}
+  .hero-copy.enter>*,.hero-copy.enter .eyebrow::after,.drawer.open,.overlay.open .search-box,.overlay.open .film-box{animation:none}
+  html.js .sec-head.reveal.in .lines::before,html.js .sec-head.reveal.in .lines::after,
+  html.js .about-media.reveal.in img{animation:none}
+  html.js .view:not([hidden]) .view-band-in>*,html.js .view:not([hidden]) .design-card,
+  html.js .view:not([hidden]) .cat-note,html.js .view:not([hidden]) .detail-media,
+  html.js .view:not([hidden]) .detail-info,html.js .view:not([hidden]) .contact-card,
+  html.js .view:not([hidden]) .contact-form-card,html.js .view:not([hidden]) .contact-map-card{animation:none}
   .film-stage img.on{animation:none}
 }
 
@@ -542,11 +564,12 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
      Portrait slide images keep faces and bodies clear of the text. */
   .hero::before{
     background:
-      linear-gradient(0deg,rgba(2,18,22,.38) 0%,rgba(2,18,22,0) 30%),
-      linear-gradient(90deg,rgba(2,22,27,.62) 0%,rgba(2,22,27,.40) 42%,rgba(2,22,27,.10) 64%,rgba(2,22,27,0) 78%);
+      linear-gradient(0deg,rgba(2,18,22,.32) 0%,rgba(2,18,22,0) 28%),
+      linear-gradient(90deg,rgba(2,22,27,.50) 0%,rgba(2,22,27,.30) 42%,rgba(2,22,27,.06) 64%,rgba(2,22,27,0) 78%);
   }
   .hero-slide img{object-position:center}
-  .hero-slide-3 img{object-position:64% center}
+  .hero-slide-1 img{object-position:66% center}
+  .hero-slide-3 img{object-position:82% center}
   .hero-slide-4 img{object-position:78% center}
   .hero-in{
     min-height:clamp(500px,138vw,560px);width:100%;
@@ -643,7 +666,7 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
   transition:transform .35s var(--ease),box-shadow .35s var(--ease);
 }
 .design-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift)}
-.design-media{display:block;position:relative;background:#eae5df}
+.design-media{display:block;position:relative;background:#eae5df;overflow:hidden}
 .design-media img{width:100%;height:auto;aspect-ratio:1152/1456;object-fit:cover;transition:transform .6s var(--ease)}
 .design-card:hover .design-media img{transform:scale(1.035)}
 .design-media .sku-tag{
@@ -783,6 +806,28 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
 @media (prefers-reduced-motion:reduce){
   .design-card,.design-media img,.quote-btn,.thumb,.prev-next a{transition:none}
 }
+
+/* ---------- view entrance: band copy, then cards stagger up ---------- */
+@keyframes viewUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+html.js .view:not([hidden]) .view-band-in>*{animation:viewUp .6s var(--ease) both}
+html.js .view:not([hidden]) .view-band-in>*:nth-child(2){animation-delay:.06s}
+html.js .view:not([hidden]) .view-band-in>*:nth-child(3){animation-delay:.12s}
+html.js .view:not([hidden]) .view-band-in>*:nth-child(4){animation-delay:.18s}
+html.js .view:not([hidden]) .design-card{animation:viewUp .55s var(--ease) both}
+html.js .view:not([hidden]) .design-card:nth-child(2){animation-delay:.05s}
+html.js .view:not([hidden]) .design-card:nth-child(3){animation-delay:.10s}
+html.js .view:not([hidden]) .design-card:nth-child(4){animation-delay:.15s}
+html.js .view:not([hidden]) .design-card:nth-child(5){animation-delay:.20s}
+html.js .view:not([hidden]) .design-card:nth-child(6){animation-delay:.25s}
+html.js .view:not([hidden]) .cat-note{animation:viewUp .55s var(--ease) .28s both}
+html.js .view:not([hidden]) .detail-media{animation:viewUp .6s var(--ease) both}
+html.js .view:not([hidden]) .detail-info{animation:viewUp .6s var(--ease) .08s both}
+html.js .view:not([hidden]) .contact-card{animation:viewUp .55s var(--ease) both}
+html.js .view:not([hidden]) .contact-card:nth-child(2){animation-delay:.05s}
+html.js .view:not([hidden]) .contact-card:nth-child(3){animation-delay:.10s}
+html.js .view:not([hidden]) .contact-card:nth-child(4){animation-delay:.15s}
+html.js .view:not([hidden]) .contact-form-card{animation:viewUp .6s var(--ease) .1s both}
+html.js .view:not([hidden]) .contact-map-card{animation:viewUp .6s var(--ease) .18s both}
 
 /* ---------- preloader (first homepage landing only) ---------- */
 #preloader{display:none}
@@ -1103,9 +1148,9 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 <main id="top">
   <!-- hero -->
   <div class="hero" id="hero">
-    <picture class="hero-slide on">
-      <source media="(max-width:680px)" srcset="assets/hero-1m.webp" />
-      <img src="assets/hero-1.webp" alt="Two footballers in black and teal Amir Sport kits walking onto a floodlit stadium pitch" width="2240" height="960" fetchpriority="high" decoding="async" />
+    <picture class="hero-slide hero-slide-1 on">
+      <source media="(max-width:680px)" srcset="assets/hero-1m-v2.webp" />
+      <img src="assets/hero-1-v2.webp" alt="Two footballers in black and teal Amir Sport kits walking onto a floodlit stadium pitch" width="2240" height="960" fetchpriority="high" decoding="async" />
     </picture>
     <picture class="hero-slide">
       <source media="(max-width:680px)" srcset="assets/hero-2m.webp" />
@@ -2462,7 +2507,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   <button class="overlay-close" data-close aria-label="Close video"><svg class="icon"><use href="#i-close"/></svg></button>
   <div class="film-box">
     <div class="film-stage" id="filmStage">
-      <img src="assets/hero-1.webp" alt="" loading="lazy" decoding="async" />
+      <img src="assets/hero-1-v2.webp" alt="" loading="lazy" decoding="async" />
       <img src="assets/factory.webp" alt="" loading="lazy" decoding="async" />
       <img src="assets/cta.webp" alt="" loading="lazy" decoding="async" />
       <div class="film-caption" id="filmCaption"></div>
@@ -2670,7 +2715,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       copy.classList.remove("fading");
       if (!reduced) enterCopy();
       animating = false;
-    }, reduced ? 0 : 420);
+    }, reduced ? 0 : 300);
   }
   function restart(){
     if (timer) clearInterval(timer);
@@ -2681,6 +2726,16 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   var hero = document.getElementById("hero");
   hero.addEventListener("mouseenter", function(){ if (timer) clearInterval(timer); });
   hero.addEventListener("mouseleave", restart);
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { if (timer) clearInterval(timer); }
+    else restart();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) restart();
+      else if (timer) clearInterval(timer);
+    }, { threshold: 0.05 }).observe(hero);
+  }
   var touchX = null;
   hero.addEventListener("touchstart", function(e){ touchX = e.touches[0].clientX; }, {passive:true});
   hero.addEventListener("touchend", function(e){
