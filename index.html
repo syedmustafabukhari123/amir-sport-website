@@ -1018,45 +1018,112 @@ html.preloading #preloader{
 .msg-dock.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 .msg-btn{
-  position:relative;display:inline-flex;align-items:center;gap:10px;
+  position:relative;display:inline-flex;align-items:center;gap:11px;
   background:linear-gradient(180deg,#0a1c21,var(--black));color:#fff;
   border:1.5px solid rgba(25,211,224,.55);border-radius:999px;
-  padding:13px 22px 13px 18px;min-height:54px;font-weight:800;font-size:15px;letter-spacing:.01em;
-  box-shadow:0 16px 36px rgba(3,24,28,.34),inset 0 1px 0 rgba(255,255,255,.14);
+  padding:6px 22px 6px 7px;min-height:58px;font-weight:800;font-size:15px;letter-spacing:.01em;
+  box-shadow:0 16px 36px rgba(3,24,28,.34),0 0 22px rgba(0,183,197,.22),inset 0 1px 0 rgba(255,255,255,.14);
   transition:transform .25s var(--ease),border-color .2s,background .2s;
 }
 .msg-btn:hover{transform:translateY(-2px);border-color:var(--teal-bright)}
-.msg-btn .icon{width:21px;height:21px;color:var(--teal-bright)}
-.msg-btn .dot{position:absolute;top:9px;right:12px;width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2.5px var(--black)}
+.msg-btn .dot{position:absolute;top:7px;right:12px;width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2.5px var(--black)}
 .msg-dock.open .msg-btn .dot{display:none}
+/* Ace — the Amir Sport mascot: black kit, teal headband, drawn in SVG
+   and animated with CSS (gentle bob, blinking eyes, periodic wave) */
+.mascot-wrap{
+  position:relative;flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 30%,#19d3e0,#00a5b3 68%,#04555f);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);
+}
+.mascot-wrap .mascot{position:absolute;left:50%;bottom:-7px;width:56px;height:56px;transform:translateX(-50%)}
+.mascot{animation:mascotBob 2.8s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{margin-bottom:0}50%{margin-bottom:3px}}
+.mascot .m-eye{transform-box:fill-box;transform-origin:center;animation:mascotBlink 4.4s ease-in-out infinite}
+@keyframes mascotBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
+.mascot .m-wave{transform-box:fill-box;transform-origin:8% 96%;animation:mascotWave 3.6s ease-in-out infinite}
+@keyframes mascotWave{0%,52%,100%{transform:rotate(0deg)}62%{transform:rotate(-17deg)}72%{transform:rotate(9deg)}82%{transform:rotate(-15deg)}92%{transform:rotate(0deg)}}
+.mascot .m-head{transform-box:fill-box;transform-origin:50% 88%;animation:mascotTilt 5.6s ease-in-out infinite}
+@keyframes mascotTilt{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-2.4deg)}65%{transform:rotate(2.2deg)}}
+/* chat panel (replaces the old two-option message panel) */
 .msg-panel{
-  width:min(322px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);
-  border-radius:20px;overflow:hidden;box-shadow:0 28px 60px rgba(3,24,28,.28);
-  transform-origin:bottom right;
+  width:min(366px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;box-shadow:0 28px 60px rgba(3,24,28,.30);
+  transform-origin:bottom right;display:flex;flex-direction:column;
+  height:min(580px,calc(100dvh - 118px));
 }
 .msg-dock.open .msg-panel{animation:msgPanelIn .28s var(--ease) both}
 @keyframes msgPanelIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-.msg-head{
-  padding:18px 20px 16px;color:#fff;position:relative;overflow:hidden;
+.chat-head{
+  display:flex;align-items:center;gap:13px;padding:14px 16px;color:#fff;position:relative;overflow:hidden;flex:none;
   background:linear-gradient(105deg,var(--teal-deep),#043a42 60%,var(--teal-dark));
 }
-.msg-head::after{content:"";position:absolute;top:-60%;right:26px;width:56px;height:230%;background:rgba(25,211,224,.22);transform:skewX(-18deg)}
-.msg-head b{display:block;font-size:17.5px;letter-spacing:-.01em;position:relative;z-index:1}
-.msg-head span{display:block;margin-top:3px;font-size:13.5px;font-weight:500;color:#c9e8eb;position:relative;z-index:1}
-.msg-opt{
-  display:flex;align-items:center;gap:14px;padding:16px 20px;min-height:72px;
-  transition:background .18s;
+.chat-head::after{content:"";position:absolute;top:-60%;right:52px;width:52px;height:230%;background:rgba(25,211,224,.20);transform:skewX(-18deg);pointer-events:none}
+.chat-head .mascot-wrap{width:50px;height:50px}
+.chat-head .mascot-wrap .mascot{width:61px;height:61px;bottom:-8px}
+.chat-head .tx{flex:1;min-width:0;position:relative;z-index:1}
+.chat-head b{display:block;font-size:17.5px;letter-spacing:-.01em;line-height:1.2}
+.chat-head span{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;font-weight:600;color:#c9e8eb}
+.chat-head span i{width:8px;height:8px;border-radius:50%;background:#25d366;flex:none;box-shadow:0 0 0 2px rgba(37,211,102,.3)}
+.chat-close{
+  position:relative;z-index:1;width:38px;height:38px;min-height:38px;flex:none;border-radius:50%;
+  display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.3);transition:background .18s;
 }
-.msg-opt + .msg-opt{border-top:1px solid var(--line)}
-.msg-opt:hover{background:var(--soft)}
-.msg-opt .pic{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff}
-.msg-opt .pic .icon{width:23px;height:23px}
-.msg-opt .pic.wa{background:#25d366}
-.msg-opt .pic.fb{background:#1877f2}
-.msg-opt .tx{flex:1;min-width:0}
-.msg-opt .tx b{display:block;font-size:15.5px;letter-spacing:-.01em}
-.msg-opt .tx span{display:block;margin-top:1px;font-size:13.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msg-opt>.icon{width:16px;height:16px;color:var(--teal);flex:none}
+.chat-close:hover{background:var(--teal)}
+.chat-close .icon{width:17px;height:17px}
+.chat-log{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;
+  background:linear-gradient(180deg,#f4fafb,#ffffff 55%);
+  scrollbar-width:thin;scrollbar-color:#bcd6da transparent;
+}
+.bubble{
+  max-width:86%;padding:11px 14px;font-size:14.5px;line-height:1.55;font-weight:500;
+  border-radius:16px;animation:bubbleIn .3s var(--ease) both;overflow-wrap:anywhere;
+}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bubble.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;box-shadow:0 4px 14px rgba(3,40,46,.07);color:var(--ink)}
+.bubble.user{align-self:flex-end;background:linear-gradient(160deg,#0cc9d8,var(--teal) 60%,#009dab);color:#fff;border-bottom-right-radius:5px;font-weight:600}
+.bubble b{font-weight:800}
+.bubble .chat-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.chat-link{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+  font-size:13.5px;font-weight:800;min-height:38px;transition:transform .18s var(--ease),background .18s,color .18s;
+}
+.chat-link .icon{width:15px;height:15px}
+.chat-link.teal{background:rgba(0,183,197,.12);color:var(--teal-dark);border:1.5px solid rgba(0,183,197,.5)}
+.chat-link.teal:hover{background:var(--teal);color:#fff;transform:translateY(-1px)}
+.chat-link.wa{background:#25d366;color:#fff}
+.chat-link.wa:hover{background:#1eb856;transform:translateY(-1px)}
+.chat-link.fb{background:#1877f2;color:#fff}
+.chat-link.fb:hover{background:#0f65d8;transform:translateY(-1px)}
+.bubble.typing{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+.bubble.typing i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:typingDot 1s ease-in-out infinite}
+.bubble.typing i:nth-child(2){animation-delay:.15s}
+.bubble.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typingDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chat-chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px 4px;flex:none;background:#fff}
+.chat-chip{
+  padding:8px 13px;border-radius:999px;border:1.5px solid rgba(0,183,197,.45);
+  color:var(--teal-dark);font-size:13px;font-weight:800;min-height:36px;background:#f4fafb;
+  transition:background .18s,color .18s,transform .18s var(--ease);
+}
+.chat-chip:hover{background:var(--teal);color:#fff;transform:translateY(-1px)}
+.chat-form{display:flex;gap:9px;padding:10px 14px 14px;flex:none;background:#fff}
+.chat-form input{
+  flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink);
+  border:2px solid var(--line);border-radius:999px;padding:11px 17px;min-height:48px;background:var(--soft);
+  transition:border-color .18s,background .18s;
+}
+.chat-form input:focus{outline:none;border-color:var(--teal);background:#fff}
+.chat-send{
+  flex:none;width:48px;height:48px;min-height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(160deg,#0cc9d8,var(--teal) 60%,#009dab);
+  box-shadow:0 8px 20px rgba(0,183,197,.35);transition:transform .18s var(--ease),background .18s;
+}
+.chat-send:hover{transform:translateY(-2px)}
+.chat-send:active{transform:scale(.94)}
+.chat-send .icon{width:19px;height:19px;margin-left:2px}
 
 /* ---------- contact view ---------- */
 .contact-body{padding-top:clamp(32px,4vw,50px);padding-bottom:clamp(64px,7vw,92px)}
@@ -1123,10 +1190,12 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 }
 @media (max-width:680px){
   .msg-dock{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .msg-btn{width:54px;height:54px;min-height:54px;padding:0;justify-content:center;border-radius:50%}
+  .msg-btn{width:62px;height:62px;min-height:62px;padding:5px;justify-content:center;border-radius:50%}
   .msg-btn .lbl{display:none}
-  .msg-btn .icon{width:24px;height:24px}
+  .msg-btn .mascot-wrap{width:50px;height:50px}
+  .msg-btn .mascot-wrap .mascot{width:61px;height:61px;bottom:-8px}
   .msg-btn .dot{top:3px;right:3px}
+  .msg-panel{width:calc(100vw - 28px);height:min(560px,calc(100dvh - 112px))}
   .contact-body{padding-bottom:104px}
   .contact-info{gap:12px}
   .contact-card{padding:16px 15px;min-height:128px}
@@ -1161,6 +1230,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .pre-rule{transform:none}
   .msg-dock,.msg-btn,.contact-card{transition:none}
   .msg-dock.open .msg-panel{animation:none}
+  .mascot,.mascot .m-eye,.mascot .m-wave,.mascot .m-head,.bubble,.bubble.typing i{animation:none}
 }
 </style>
 </head>
@@ -2692,26 +2762,74 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 </footer>
 
 
-<!-- floating message dock: hidden over the hero and footer, shown mid-page -->
+<!-- Ace, the Amir Sport mascot — cloned into the chat button and panel
+     header by the script below; bob / blink / wave are pure CSS -->
+<template id="mascotTpl">
+  <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <g class="m-wave">
+      <path d="M85 84 Q99 70 101 52" fill="none" stroke="#0b161a" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="102" cy="45" r="8.5" fill="#f2c29b"/>
+      <path d="M97 38l-2.5-5M103 37l.5-6M108.5 39l3.5-4.5" fill="none" stroke="#f2c29b" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+    <path d="M35 86 Q24 98 26 112" fill="none" stroke="#0b161a" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="27" cy="114" r="7" fill="#f2c29b"/>
+    <path d="M27 120 C27 94 40 81 60 81 C80 81 93 94 93 120 Z" fill="#0b161a"/>
+    <path d="M46 82 Q60 91 74 82 L74 89 Q60 98 46 89 Z" fill="#00b7c5"/>
+    <path d="M60 90 L60 120" stroke="#19d3e0" stroke-width="3.4"/>
+    <text x="43" y="109" font-family="Archivo,sans-serif" font-size="14" font-weight="900" font-style="italic" fill="#19d3e0" text-anchor="middle">AS</text>
+    <rect x="53" y="72" width="14" height="12" rx="5" fill="#eab086"/>
+    <g class="m-head">
+      <circle cx="30" cy="56" r="6" fill="#f2c29b"/>
+      <circle cx="90" cy="56" r="6" fill="#f2c29b"/>
+      <circle cx="60" cy="54" r="30" fill="#f2c29b"/>
+      <path d="M31 50 Q28 26 46 21 L42 12 L54 18 L59 8 L65 18 L77 11 L75 21 Q91 26 89 50 Q76 39 60 39 Q43 39 31 50 Z" fill="#0b161a"/>
+      <path d="M30.5 47 Q60 36.5 89.5 47 L89.5 56.5 Q60 46 30.5 56.5 Z" fill="#00b7c5"/>
+      <path d="M30.5 51.5 Q60 41 89.5 51.5" fill="none" stroke="#eafcff" stroke-width="2.6"/>
+      <path d="M88 52 q9 2 11 10 q-7 1 -11 -3 Z" fill="#009dab"/>
+      <path d="M42.5 57.5 Q48 54.8 53.5 57.5M66.5 57.5 Q72 54.8 77.5 57.5" fill="none" stroke="#0b161a" stroke-width="2.8" stroke-linecap="round"/>
+      <g class="m-eye"><ellipse cx="48" cy="63" rx="3.7" ry="4.8" fill="#12262c"/><circle cx="49.4" cy="61.2" r="1.3" fill="#fff"/></g>
+      <g class="m-eye"><ellipse cx="72" cy="63" rx="3.7" ry="4.8" fill="#12262c"/><circle cx="73.4" cy="61.2" r="1.3" fill="#fff"/></g>
+      <path d="M60 66 q2.2 3 .4 5" fill="none" stroke="#d99a68" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M50 74.5 Q60 82.5 70 74.5" fill="none" stroke="#8a4b2a" stroke-width="3.2" stroke-linecap="round"/>
+      <ellipse cx="41" cy="71" rx="5.2" ry="3.4" fill="#f09a7a" opacity=".45"/>
+      <ellipse cx="79" cy="71" rx="5.2" ry="3.4" fill="#f09a7a" opacity=".45"/>
+    </g>
+  </svg>
+</template>
+
+<!-- floating chat dock: Ace the mascot opens the Amir Sport chatbot.
+     Hidden over the hero and footer, shown mid-page on every view. -->
 <div class="msg-dock" id="msgDock">
-  <div class="msg-panel" id="msgPanel" role="dialog" aria-label="Message Amir Sport" hidden>
-    <div class="msg-head">
-      <b>Message Amir Sport</b>
-      <span>Chat on WhatsApp or Facebook — whichever is easier.</span>
+  <div class="msg-panel" id="msgPanel" role="dialog" aria-label="Chat with Ace, the Amir Sport assistant" hidden>
+    <div class="chat-head">
+      <span class="mascot-wrap" data-mascot aria-hidden="true"></span>
+      <span class="tx">
+        <b>Ace</b>
+        <span><i aria-hidden="true"></i>Amir Sport Assistant &middot; Online</span>
+      </span>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
     </div>
-    <a class="msg-opt" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20information%20about%20your%20custom%20sportswear." target="_blank" rel="noopener" aria-label="Chat with Amir Sport on WhatsApp, +92 319 3466806">
-      <span class="pic wa"><svg class="icon"><use href="#i-wa"/></svg></span>
-      <span class="tx"><b>WhatsApp</b><span>+92 319 3466806</span></span>
-      <svg class="icon"><use href="#i-chev-r"/></svg>
-    </a>
-    <a class="msg-opt" href="https://m.me/61577608780052" target="_blank" rel="noopener" aria-label="Message Amir Sport on Facebook Messenger">
-      <span class="pic fb"><svg class="icon"><use href="#i-fb"/></svg></span>
-      <span class="tx"><b>Facebook</b><span>Message on Messenger</span></span>
-      <svg class="icon"><use href="#i-chev-r"/></svg>
-    </a>
+    <div class="chat-log" id="chatLog" aria-live="polite">
+      <div class="bubble bot">Assalam-o-Alaikum! I&rsquo;m <b>Ace</b> from Amir Sport, Sialkot. Ask me about our categories, custom designs, ordering or shipping &mdash; or tap a topic below.</div>
+    </div>
+    <div class="chat-chips" id="chatChips">
+      <button class="chat-chip" type="button" data-topic="categories">Categories</button>
+      <button class="chat-chip" type="button" data-topic="order">How to Order</button>
+      <button class="chat-chip" type="button" data-topic="custom">Custom Design</button>
+      <button class="chat-chip" type="button" data-topic="shipping">Shipping</button>
+      <button class="chat-chip" type="button" data-topic="contact">Contact</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ask Ace anything&hellip;" aria-label="Ask Ace a question" autocomplete="off" maxlength="300" />
+      <button class="chat-send" type="submit" aria-label="Send message">
+        <svg class="icon"><use href="#i-plane"/></svg>
+      </button>
+    </form>
   </div>
-  <button class="msg-btn" id="msgBtn" type="button" aria-expanded="false" aria-controls="msgPanel" aria-label="Message Amir Sport on WhatsApp or Facebook">
-    <svg class="icon"><use href="#i-chat"/></svg><span class="lbl">Message Us</span><span class="dot" aria-hidden="true"></span>
+  <button class="msg-btn" id="msgBtn" type="button" aria-expanded="false" aria-controls="msgPanel" aria-label="Chat with Ace, the Amir Sport assistant">
+    <span class="mascot-wrap" data-mascot aria-hidden="true"></span><span class="lbl" id="msgBtnLbl">Chat with Ace</span><span class="dot" aria-hidden="true"></span>
   </button>
 </div>
 
@@ -3147,26 +3265,39 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 
 
 
-  /* floating message dock — hidden over hero/footer (and the inquiry
-     submit button), visible mid-page on every view */
+  /* floating chat dock — Ace the mascot + chatbot, hidden over
+     hero/footer (and the inquiry submit button), visible mid-page
+     on every view. Answers come from the fixed topic set below;
+     anything else hands over to WhatsApp — no invented prices/MOQ. */
   var msgDock = document.getElementById("msgDock");
   var msgBtn = document.getElementById("msgBtn");
-  var msgBtnIcon = msgBtn.querySelector("use");
+  var msgBtnLbl = document.getElementById("msgBtnLbl");
   var msgPanel = document.getElementById("msgPanel");
+  var chatLog = document.getElementById("chatLog");
+  var chatInput = document.getElementById("chatInput");
+  var mascotTpl = document.getElementById("mascotTpl");
+  document.querySelectorAll("[data-mascot]").forEach(function(slot){
+    slot.appendChild(mascotTpl.content.firstElementChild.cloneNode(true));
+  });
   function setMsgOpen(open){
     msgDock.classList.toggle("open", open);
     msgPanel.hidden = !open;
     msgBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    msgBtn.setAttribute("aria-label", open ? "Close message options" :
-      "Message Amir Sport on WhatsApp or Facebook");
-    msgBtnIcon.setAttribute("href", open ? "#i-close" : "#i-chat");
+    msgBtn.setAttribute("aria-label", open ? "Close chat" :
+      "Chat with Ace, the Amir Sport assistant");
+    msgBtnLbl.textContent = open ? "Close chat" : "Chat with Ace";
+    if (open) {
+      chatLog.scrollTop = chatLog.scrollHeight;
+      if (window.innerWidth > 680) chatInput.focus();
+    }
   }
   msgBtn.addEventListener("click", function(e){
     e.stopPropagation();
     setMsgOpen(!msgDock.classList.contains("open"));
   });
-  msgDock.addEventListener("click", function(e){
-    if (e.target.closest(".msg-opt")) setMsgOpen(false);
+  document.getElementById("chatClose").addEventListener("click", function(){
+    setMsgOpen(false);
+    msgBtn.focus();
   });
   document.addEventListener("click", function(e){
     if (msgDock.classList.contains("open") && !msgDock.contains(e.target)) setMsgOpen(false);
@@ -3176,6 +3307,142 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       setMsgOpen(false);
       msgBtn.focus();
     }
+  });
+
+  var WA_NUMBER = "923193466806";
+  function waLink(text, label){
+    return '<a class="chat-link wa" href="https://wa.me/' + WA_NUMBER +
+      "?text=" + encodeURIComponent(text) +
+      '" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>' +
+      label + "</a>";
+  }
+  var FB_LINK = '<a class="chat-link fb" href="https://m.me/61577608780052" ' +
+    'target="_blank" rel="noopener"><svg class="icon"><use href="#i-fb"/></svg>Facebook</a>';
+  function catLink(hash, label){
+    return '<a class="chat-link teal" href="#' + hash + '" data-chat-nav>' + label + "</a>";
+  }
+  var CHAT_TOPICS = {
+    categories: {
+      label: "What categories do you have?",
+      reply: "We have <b>10 categories with 60 designs</b> &mdash; 6 designs in each. " +
+        "<b>Hoodies</b> and <b>Tracksuits</b> are on top, plus Softball, Baseball, " +
+        "Basketball, Sportswear, Sports Shorts, Sports Bags, Caps &amp; Hats and Leather Wear." +
+        '<span class="chat-links">' + catLink("hoodies", "Hoodies") +
+        catLink("tracksuits", "Tracksuits") + catLink("products", "View all") + "</span>"
+    },
+    order: {
+      label: "How do I order?",
+      reply: "Easy &mdash; <b>1)</b> Pick a design you like (note its code, like AS-HOD-01). " +
+        "<b>2)</b> Message us on WhatsApp with the design code and your quantity. " +
+        "<b>3)</b> Our team confirms the price, MOQ and delivery time. " +
+        "<b>4)</b> Share your logo and colours, and we prepare your custom order." +
+        '<span class="chat-links">' +
+        waLink("Assalam-o-Alaikum Amir Sport, I want to place an order. Please share price, MOQ and delivery time.", "Order on WhatsApp") +
+        "</span>"
+    },
+    custom: {
+      label: "Can I get a custom design?",
+      reply: "Yes &mdash; every design can be made in <b>your colours</b> with your " +
+        "<b>team name, numbers and logo</b>. Already have a design of your own? " +
+        "Send it to us on WhatsApp and we will make it for you." +
+        '<span class="chat-links">' +
+        waLink("Assalam-o-Alaikum Amir Sport, I want a custom design. I will share my logo and colours.", "Send my design") +
+        "</span>"
+    },
+    shipping: {
+      label: "Do you ship worldwide?",
+      reply: "Yes &mdash; we manufacture in <b>Sialkot, Pakistan</b> and ship <b>worldwide</b>. " +
+        "Delivery time and shipping cost depend on your country and quantity, " +
+        "so our team confirms them with your quote on WhatsApp." +
+        '<span class="chat-links">' +
+        waLink("Assalam-o-Alaikum Amir Sport, please share shipping details for my country.", "Ask about shipping") +
+        "</span>"
+    },
+    contact: {
+      label: "How can I contact you?",
+      reply: "The fastest way is <b>WhatsApp: +92 319 3466806</b>. " +
+        "You can also message us on Facebook &mdash; whichever is easier for you." +
+        '<span class="chat-links">' +
+        waLink("Assalam-o-Alaikum Amir Sport, I want information about your custom sportswear.", "WhatsApp") +
+        FB_LINK + "</span>"
+    },
+    price: {
+      reply: "Prices and MOQ depend on the design, fabric and quantity, so I don&rsquo;t " +
+        "want to guess. Message us on WhatsApp with the design code and quantity " +
+        "and our team will give you the exact quote." +
+        '<span class="chat-links">' +
+        waLink("Assalam-o-Alaikum Amir Sport, please share price and MOQ for your designs.", "Get a quote") +
+        "</span>"
+    },
+    greeting: {
+      reply: "Wa-alaikum assalam! Great to see you. Ask me about our " +
+        "<b>categories, custom designs, ordering or shipping</b> &mdash; or tap a topic below."
+    },
+    thanks: {
+      reply: "You&rsquo;re welcome! Anything else &mdash; categories, custom design, " +
+        "shipping &mdash; just ask. For a quote, WhatsApp is fastest: <b>+92 319 3466806</b>."
+    }
+  };
+  var CHAT_CATS = [
+    ["hoodie", "hoodies", "Hoodies"], ["tracksuit", "tracksuits", "Tracksuits"],
+    ["softball", "softball", "Softball"], ["baseball", "baseball", "Baseball"],
+    ["basketball", "basketball", "Basketball"], ["leather", "leather", "Leather Wear"],
+    ["cap", "caps", "Caps &amp; Hats"], ["bag", "bags", "Sports Bags"],
+    ["short", "shorts", "Sports Shorts"], ["sportswear", "sportswear", "Sportswear"]
+  ];
+  function chatAnswer(raw){
+    var q = " " + raw.toLowerCase() + " ";
+    if (/\b(hi|hello|hey|salam|assalam|aoa)\b/.test(q)) return CHAT_TOPICS.greeting.reply;
+    if (/thank|shukriya/.test(q)) return CHAT_TOPICS.thanks.reply;
+    if (/price|cost|moq|quote|rate|discount|wholesale/.test(q)) return CHAT_TOPICS.price.reply;
+    if (/ship|deliver|worldwide|export|country|freight/.test(q)) return CHAT_TOPICS.shipping.reply;
+    if (/custom|logo|design|colou?r|name|number|print|sublimat|embroider/.test(q)) return CHAT_TOPICS.custom.reply;
+    if (/order|buy|purchase|how to|process|payment|pay/.test(q)) return CHAT_TOPICS.order.reply;
+    if (/contact|whatsapp|facebook|messenger|phone|number|email|call|talk|human|agent/.test(q)) return CHAT_TOPICS.contact.reply;
+    for (var i = 0; i < CHAT_CATS.length; i++) {
+      if (q.indexOf(CHAT_CATS[i][0]) !== -1) {
+        return "Yes &mdash; our <b>" + CHAT_CATS[i][2] + "</b> category has <b>6 designs</b>, " +
+          "all customisable in your colours with your logo. Take a look:" +
+          '<span class="chat-links">' + catLink(CHAT_CATS[i][1], "View " + CHAT_CATS[i][2]) + "</span>";
+      }
+    }
+    if (/categor|product|collection|catalog|what do you|range|item/.test(q)) return CHAT_TOPICS.categories.reply;
+    return "I don&rsquo;t have that detail here, but our team can help right away on " +
+      "WhatsApp &mdash; tap below and your question goes with you." +
+      '<span class="chat-links">' +
+      waLink("Assalam-o-Alaikum Amir Sport, " + raw, "Ask on WhatsApp") + "</span>";
+  }
+  function chatBubble(cls, html, isText){
+    var div = document.createElement("div");
+    div.className = "bubble " + cls;
+    if (isText) div.textContent = html; else div.innerHTML = html;
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return div;
+  }
+  function chatAsk(question, replyHtml){
+    chatBubble("user", question, true);
+    var typing = chatBubble("bot typing", "<i></i><i></i><i></i>");
+    setTimeout(function(){
+      typing.remove();
+      chatBubble("bot", replyHtml);
+    }, reduced ? 60 : 650);
+  }
+  document.getElementById("chatChips").addEventListener("click", function(e){
+    var chip = e.target.closest("[data-topic]");
+    if (!chip) return;
+    var topic = CHAT_TOPICS[chip.getAttribute("data-topic")];
+    chatAsk(topic.label, topic.reply);
+  });
+  document.getElementById("chatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = chatInput.value.trim();
+    if (!q) return;
+    chatInput.value = "";
+    chatAsk(q, chatAnswer(q));
+  });
+  chatLog.addEventListener("click", function(e){
+    if (e.target.closest("[data-chat-nav]")) setMsgOpen(false);
   });
   var dockHideEls = [document.getElementById("hero"), document.querySelector("footer")];
   document.querySelectorAll("[data-dock-hide]").forEach(function(el){ dockHideEls.push(el); });
