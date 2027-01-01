@@ -1524,9 +1524,11 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 .pg-split{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,4.5vw,64px);align-items:center}
 .pg-split.rev{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)}
 .pg-media{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lift);border:1px solid var(--line)}
-.pg-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
-.pg-media.tall img{aspect-ratio:4/4.4}
-.pg-media figcaption{position:absolute;left:16px;bottom:16px;background:rgba(3,24,28,.78);color:#d9f4f7;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+.pg-media img{width:100%;height:auto;max-width:100%;object-fit:cover;object-position:center;aspect-ratio:4/3}
+.pg-media.product{background:#fff}
+.pg-media.product img{object-fit:contain}
+.pg-media.tall img{aspect-ratio:4/4.4;object-position:center 18%}
+.pg-media figcaption{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);background:rgba(3,24,28,.78);color:#d9f4f7;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px;backdrop-filter:blur(4px)}
 .pg-copy p{margin-top:16px;color:var(--muted);font-size:16px;line-height:1.72}
 .pg-copy p b{color:var(--ink)}
 .pg-ticks{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
@@ -1597,8 +1599,9 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 .pg-check li{display:flex;gap:9px;font-size:14px;line-height:1.55;color:var(--muted)}
 .pg-check li .icon{width:15px;height:15px;flex:none;margin-top:3px;color:var(--teal);stroke-width:2.6}
 .pg-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,20px);margin-top:30px}
-.pg-gallery figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-card);background:#fff}
-.pg-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .6s var(--ease)}
+.pg-gallery figure{margin:0;min-width:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-card);background:#fff}
+.pg-gallery img{width:100%;height:auto;max-width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;transition:transform .6s var(--ease)}
+.pg-gallery figure.portrait img{object-position:center 16%}
 .pg-gallery figure:hover img{transform:scale(1.04)}
 .pg-gallery figcaption{padding:13px 16px;font-size:13.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-dark)}
 /* FAQ */
@@ -1632,7 +1635,8 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-width:920px){
   .pg-split,.pg-split.rev{grid-template-columns:1fr}
   .pg-media img{aspect-ratio:16/10}
-  .pg-media.tall img{aspect-ratio:16/11}
+  .pg-media.product img{aspect-ratio:4/3}
+  .pg-media.tall img{aspect-ratio:16/11;object-position:center 16%}
   .pg-stage{grid-template-columns:48px minmax(0,1fr)}
   .pg-stage ul{grid-column:2}
   .pg-flow::before{left:23px}
@@ -1645,11 +1649,13 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .pg-pillars{grid-template-columns:1fr;gap:22px}
   .pg-steps{grid-template-columns:1fr}
   .pg-board{grid-template-columns:1fr}
-  .pg-gallery{grid-template-columns:1fr 1fr}
-  .pg-gallery figure:last-child{grid-column:span 2}
-  .pg-gallery figure:last-child img{aspect-ratio:16/9}
+  .pg-media.product img{aspect-ratio:1/1}
+  .pg-media.tall img{aspect-ratio:4/5;object-position:center 18%}
+  .pg-gallery{grid-template-columns:1fr;gap:16px}
+  .pg-gallery img{aspect-ratio:1/1}
+  .pg-gallery figure.portrait img{aspect-ratio:4/5;object-position:center 18%}
   .pg-btns .btn,.pg-btns .btn-ghost{width:100%}
-  .pg-cta img{object-position:center}
+  .pg-cta img{object-position:72% center}
   .pg-cta::before{background:linear-gradient(180deg,rgba(2,20,25,.62),rgba(2,20,25,.9) 72%)}
   .pg-cap{padding:18px}
   .pg-stage{gap:14px;padding:22px 0}
@@ -3180,7 +3186,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     </div></div>
   <div class="wrap pg-body">
     <section class="pg-sec pg-split">
-      <figure class="pg-media"><img src="assets/hoodies-as-hod-01-v2.webp" alt="AS-HOD-01 Sky Blue — sky-blue pullover hoodie with kangaroo pocket, black drawstrings and bold navy AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" /><figcaption>Finished &amp; checked</figcaption></figure>
+      <figure class="pg-media product"><img src="assets/hoodies-as-hod-01-v2.webp" alt="AS-HOD-01 Sky Blue — sky-blue pullover hoodie with kangaroo pocket, black drawstrings and bold navy AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" /><figcaption>Finished &amp; checked</figcaption></figure>
       <div class="pg-copy">
         <span class="pg-kicker">Our standard</span>
         <h2>Checked before it <span class="teal">ever leaves</span></h2>
@@ -3218,7 +3224,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       <div class="pg-gallery">
         <figure><img src="assets/tracksuits-as-trk-01-v2.webp" alt="Amir Sport tracksuit design AS-TRK-01, full-zip jacket and matching pants" width="1200" height="1200" loading="lazy" decoding="async" /><figcaption>Tracksuits</figcaption></figure>
         <figure><img src="assets/caps-as-cap-01-v4.webp" alt="AS-CAP-01 Beige Navy — beige premium dad cap with a large navy raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" /><figcaption>Caps &amp; Hats</figcaption></figure>
-        <figure><img src="assets/model-hoodie.webp" alt="Full-body male model wearing a sky-blue Amir Sport hoodie with black joggers and white sneakers" width="1152" height="2048" loading="lazy" decoding="async" /><figcaption>Hoodies</figcaption></figure>
+        <figure class="portrait"><img src="assets/model-hoodie.webp" alt="Full-body male model wearing a sky-blue Amir Sport hoodie with black joggers and white sneakers" width="1152" height="2048" loading="lazy" decoding="async" /><figcaption>Hoodies</figcaption></figure>
       </div>
     </section>
 
