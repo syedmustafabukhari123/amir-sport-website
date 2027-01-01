@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <link rel="preload" as="image" href="assets/hero-1-v2.webp" media="(min-width:681px)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-1m-v2.webp" media="(max-width:680px)" fetchpriority="high" />
-<script>(function(){var d=document.documentElement;var h=location.hash;var nonHome=h==="#contact"||/^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(h);d.classList.add("hdr");if(!nonHome){d.classList.add("home-view");if(!h||h==="#top")d.classList.add("over-hero");}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");if(h&&h!=="#top")return;try{if(sessionStorage.getItem("amir-preloader-seen"))return;sessionStorage.setItem("amir-preloader-seen","1");}catch(e){}d.classList.add("preloading");})();</script>
+<script>(function(){var d=document.documentElement;var h=location.hash;var nonHome=h==="#contact"||h==="#about"||h==="#manufacturing"||h==="#quality"||/^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(h);d.classList.add("hdr");if(!nonHome){d.classList.add("home-view");if(!h||h==="#top")d.classList.add("over-hero");}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");if(h&&h!=="#top")return;try{if(sessionStorage.getItem("amir-preloader-seen"))return;sessionStorage.setItem("amir-preloader-seen","1");}catch(e){}d.classList.add("preloading");})();</script>
 <title>Amir Sport — Premium Sportswear &amp; Equipment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1510,6 +1510,153 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .mascot-figure img,.mascot-figure::after,.mascot-wrap img,.ace-note,.bubble,.bubble.typing i{animation:none}
   .msg-dock.show:not(.open):not(.fab-open) .ace-note.on{opacity:1;transform:none}
 }
+
+/* ---------- info pages: About / Manufacturing / Quality ---------- */
+.pg-body{padding-top:clamp(36px,4.5vw,58px);padding-bottom:clamp(64px,7vw,96px)}
+.pg-sec{margin-top:clamp(48px,6vw,84px)}
+.pg-sec:first-child{margin-top:0}
+.pg-kicker{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-dark)}
+.pg-kicker::before{content:"";width:34px;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-bright));transform:skewX(-18deg)}
+.pg-sec h2,.pg-split h2{margin-top:14px;font-size:clamp(28px,3.4vw,44px);font-weight:900;text-transform:uppercase;line-height:1.04}
+.pg-sec h2 .teal,.pg-split h2 .teal{color:var(--teal-dark)}
+.pg-lead{margin-top:16px;color:var(--muted);font-size:16.5px;line-height:1.72;max-width:680px}
+.pg-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pg-split{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.pg-split.rev{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)}
+.pg-media{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lift);border:1px solid var(--line)}
+.pg-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.pg-media.tall img{aspect-ratio:4/4.4}
+.pg-media figcaption{position:absolute;left:16px;bottom:16px;background:rgba(3,24,28,.78);color:#d9f4f7;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+.pg-copy p{margin-top:16px;color:var(--muted);font-size:16px;line-height:1.72}
+.pg-copy p b{color:var(--ink)}
+.pg-ticks{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.pg-ticks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.pg-ticks li b{color:var(--ink)}
+.pg-ticks .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#0cc9d8,var(--teal));color:#fff;margin-top:1px}
+.pg-ticks .ic .icon{width:14px;height:14px;stroke-width:2.6}
+.pg-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid var(--teal);color:var(--teal-dark);font-weight:800;font-size:15px;padding:12px 26px;border-radius:999px;min-height:50px;transition:background .2s,color .2s,transform .2s var(--ease)}
+.btn-ghost:hover{background:var(--teal);color:#fff;transform:translateY(-2px)}
+.btn-ghost .icon{width:17px;height:17px}
+/* about: numbered category index */
+.pg-index{margin-top:30px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,64px)}
+.pg-index a{display:flex;align-items:center;gap:16px;padding:17px 4px;border-bottom:1px solid var(--line);min-height:58px;transition:padding-left .25s var(--ease),color .2s}
+.pg-index a:hover{padding-left:12px;color:var(--teal-dark)}
+.pg-index .no{font-size:13px;font-weight:900;letter-spacing:.1em;color:var(--teal)}
+.pg-index b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.pg-index span{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
+.pg-index .icon{width:16px;height:16px;color:var(--teal);flex:none}
+/* dark pillar band */
+.pg-dark{position:relative;overflow:hidden;border-radius:24px;color:#e8f4f6;background:linear-gradient(115deg,#04090b 0%,#06323b 58%,#04161b 100%);padding:clamp(30px,4.5vw,54px);box-shadow:var(--shadow-lift)}
+.pg-dark::after{content:"";position:absolute;top:-30%;right:8%;width:130px;height:170%;background:linear-gradient(180deg,rgba(25,211,224,.28),rgba(0,183,197,.03));transform:skewX(-18deg);pointer-events:none}
+.pg-dark h2{color:#fff}
+.pg-dark h2 .teal{color:var(--teal-bright)}
+.pg-dark .pg-kicker{color:#9fe6ee}
+.pg-pillars{position:relative;z-index:1;margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,34px)}
+.pg-pillars-3{grid-template-columns:repeat(3,1fr)}
+.pg-pillar{border-top:3px solid rgba(25,211,224,.55);padding-top:18px}
+.pg-pillar .icon{width:28px;height:28px;color:var(--teal-bright)}
+.pg-pillar b{display:block;margin-top:12px;font-size:17px;color:#fff;letter-spacing:-.01em}
+.pg-pillar p{margin-top:8px;font-size:14.5px;line-height:1.62;color:#b9d3d8}
+/* steps row */
+.pg-steps{margin-top:32px;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2vw,24px);counter-reset:pgstep}
+.pg-step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;box-shadow:var(--shadow-card)}
+.pg-step::before{counter-increment:pgstep;content:counter(pgstep,decimal-leading-zero);display:block;font-size:30px;font-weight:900;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.6px var(--teal)}
+.pg-step b{display:block;margin-top:10px;font-size:16px;letter-spacing:-.01em}
+.pg-step p{margin-top:7px;font-size:14px;line-height:1.6;color:var(--muted)}
+.pg-step:not(:last-child)::after{content:"";position:absolute;top:38px;right:-18px;width:14px;height:14px;border-top:3px solid var(--teal);border-right:3px solid var(--teal);transform:rotate(45deg);z-index:1}
+/* manufacturing timeline */
+.pg-flow{margin-top:38px;position:relative}
+.pg-flow::before{content:"";position:absolute;top:8px;bottom:8px;left:27px;width:3px;background:linear-gradient(180deg,var(--teal-bright),var(--teal) 60%,rgba(0,183,197,.15));border-radius:3px}
+.pg-stage{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,.9fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.pg-stage:last-child{border-bottom:0}
+.pg-stage .dot{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#04161b;color:var(--teal-bright);font-weight:900;font-size:16px;border:2px solid rgba(25,211,224,.6);box-shadow:0 10px 24px rgba(3,40,46,.25)}
+.pg-stage h3{font-size:clamp(19px,2.2vw,24px);font-weight:800;letter-spacing:-.015em}
+.pg-stage h3 .teal{color:var(--teal-dark)}
+.pg-stage p{margin-top:9px;color:var(--muted);font-size:15.5px;line-height:1.68;max-width:560px}
+.pg-stage ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.pg-stage ul li{display:flex;gap:10px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.pg-stage ul li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;background:var(--teal);transform:rotate(45deg)}
+.pg-stage ul b{color:var(--ink)}
+/* capability rows */
+.pg-caps{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
+.pg-cap{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-card);transition:transform .3s var(--ease),border-color .2s}
+.pg-cap:hover{transform:translateY(-4px);border-color:rgba(0,183,197,.5)}
+.pg-cap .pic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#0a2e36,#04161b);color:var(--teal-bright)}
+.pg-cap .pic .icon{width:25px;height:25px}
+.pg-cap b{font-size:16.5px;letter-spacing:-.01em}
+.pg-cap p{margin-top:6px;font-size:14.5px;line-height:1.62;color:var(--muted)}
+/* quality checklist board */
+.pg-board{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+.pg-check{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-card)}
+.pg-check .head{display:flex;align-items:center;gap:12px}
+.pg-check .head .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(0,183,197,.12);color:var(--teal-dark)}
+.pg-check .head .ic .icon{width:20px;height:20px}
+.pg-check b{font-size:16px;letter-spacing:-.01em}
+.pg-check ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.pg-check li{display:flex;gap:9px;font-size:14px;line-height:1.55;color:var(--muted)}
+.pg-check li .icon{width:15px;height:15px;flex:none;margin-top:3px;color:var(--teal);stroke-width:2.6}
+.pg-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,20px);margin-top:30px}
+.pg-gallery figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-card);background:#fff}
+.pg-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .6s var(--ease)}
+.pg-gallery figure:hover img{transform:scale(1.04)}
+.pg-gallery figcaption{padding:13px 16px;font-size:13.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-dark)}
+/* FAQ */
+.pg-faq{margin-top:28px;display:grid;gap:12px;max-width:880px}
+.pg-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden}
+.pg-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:18px 20px;font-weight:800;font-size:16px;letter-spacing:-.01em;min-height:56px}
+.pg-faq summary::-webkit-details-marker{display:none}
+.pg-faq summary .icon{width:18px;height:18px;color:var(--teal);flex:none;transition:transform .25s var(--ease)}
+.pg-faq details[open] summary .icon{transform:rotate(180deg)}
+.pg-faq details p{padding:0 20px 20px;color:var(--muted);font-size:15px;line-height:1.7;max-width:760px}
+.pg-faq details p a{color:var(--teal-dark);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+/* CTA band */
+.pg-cta{position:relative;overflow:hidden;border-radius:24px;color:#fff;box-shadow:var(--shadow-lift);isolation:isolate}
+.pg-cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right;z-index:-2}
+.pg-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,20,25,.88) 0%,rgba(2,20,25,.72) 46%,rgba(2,20,25,.18) 78%)}
+.pg-cta-in{padding:clamp(34px,5vw,60px);max-width:640px}
+.pg-cta h2{font-size:clamp(28px,3.6vw,44px);font-weight:900;text-transform:uppercase;line-height:1.04}
+.pg-cta h2 .teal{color:var(--teal-bright)}
+.pg-cta p{margin-top:14px;color:#dceef0;font-size:16px;line-height:1.68}
+.pg-cta .pg-btns{margin-top:26px}
+.pg-cta .btn-ghost{border-color:rgba(255,255,255,.65);color:#fff}
+.pg-cta .btn-ghost:hover{background:#fff;color:var(--teal-deep)}
+/* contact extras */
+.pg-contact-extra{margin-top:clamp(44px,5.5vw,72px)}
+@media (max-width:1080px){
+  .pg-pillars{grid-template-columns:1fr 1fr}
+  .pg-steps{grid-template-columns:repeat(3,1fr)}
+  .pg-step::after{display:none}
+  .pg-board{grid-template-columns:1fr 1fr}
+}
+@media (max-width:920px){
+  .pg-split,.pg-split.rev{grid-template-columns:1fr}
+  .pg-media img{aspect-ratio:16/10}
+  .pg-media.tall img{aspect-ratio:16/11}
+  .pg-stage{grid-template-columns:48px minmax(0,1fr)}
+  .pg-stage ul{grid-column:2}
+  .pg-flow::before{left:23px}
+  .pg-stage .dot{width:48px;height:48px;font-size:14px}
+  .pg-caps{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .pg-body{padding-bottom:104px}
+  .pg-index{grid-template-columns:1fr}
+  .pg-pillars{grid-template-columns:1fr;gap:22px}
+  .pg-steps{grid-template-columns:1fr}
+  .pg-board{grid-template-columns:1fr}
+  .pg-gallery{grid-template-columns:1fr 1fr}
+  .pg-gallery figure:last-child{grid-column:span 2}
+  .pg-gallery figure:last-child img{aspect-ratio:16/9}
+  .pg-btns .btn,.pg-btns .btn-ghost{width:100%}
+  .pg-cta img{object-position:center}
+  .pg-cta::before{background:linear-gradient(180deg,rgba(2,20,25,.62),rgba(2,20,25,.9) 72%)}
+  .pg-cap{padding:18px}
+  .pg-stage{gap:14px;padding:22px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .pg-index a,.pg-cap,.pg-gallery img,.pg-faq summary .icon,.btn-ghost{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1811,8 +1958,8 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   </section>
 
   <!-- about / manufacturing -->
-  <section class="about" id="about">
-    <div class="about-grid" id="manufacturing">
+  <section class="about" id="home-about">
+    <div class="about-grid">
       <div class="about-media reveal">
         <img src="assets/factory.webp" width="1792" height="1344" alt="Amir Sport factory floor with workers in teal shirts stitching sportswear" loading="lazy" decoding="async" />
       </div>
@@ -1832,7 +1979,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   </section>
 
   <!-- trust strip -->
-  <section class="trust" id="quality">
+  <section class="trust" id="home-quality">
     <div class="wrap trust-grid">
       <div class="trust-item reveal"><svg class="icon"><use href="#i-shield"/></svg><div><b>Quality Assurance</b><span>You Can Trust</span></div></div>
       <div class="trust-item reveal"><svg class="icon"><use href="#i-globe"/></svg><div><b>Worldwide Shipping</b><span>(Global Support)</span></div></div>
@@ -2880,6 +3027,215 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 </section>
 
 
+
+<!-- about view -->
+<section class="view" id="view-about" hidden aria-label="About Amir Sport">
+  <div class="view-band"><div class="wrap view-band-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Home</a><svg class="icon"><use href="#i-chev-r"/></svg><b>About Us</b></nav>
+      <h1>About <span class="teal">Amir Sport</span></h1><p>A Sialkot-based manufacturer of custom sportswear, equipment and accessories — made for teams, clubs, brands and retailers who want their own colours, names and logos, produced under one roof and shipped worldwide.</p><div class="pg-chips"><span class="count-chip"><i></i>Sialkot, Punjab, Pakistan</span><span class="count-chip"><i></i>10 categories</span><span class="count-chip"><i></i>60 designs</span></div>
+    </div></div>
+  <div class="wrap pg-body">
+    <section class="pg-sec pg-split">
+      <figure class="pg-media"><img src="assets/factory.webp" alt="Amir Sport factory floor with workers in teal shirts stitching sportswear" width="1792" height="1344" loading="lazy" decoding="async" /><figcaption>Made in Sialkot</figcaption></figure>
+      <div class="pg-copy">
+        <span class="pg-kicker">Who we are</span>
+        <h2>Your manufacturing partner <span class="teal">for success</span></h2>
+        <p>At Amir Sport, we specialise in <b>high-quality sportswear, equipment and accessories</b> — from hoodies and tracksuits to softball, baseball and basketball uniforms, sports bags, caps and leather wear.</p>
+        <p>Sialkot is Pakistan&rsquo;s sporting-goods city, and we build on that craft: advanced manufacturing, strict quality control and on-time delivery, so the kit your players wear and the stock your shop sells both carry your identity with pride.</p>
+        <ul class="pg-ticks">
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Custom first</b> — your colours, team name, player numbers and logo on every design.</span></li>
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Private label</b> — your brand on the product, ready for your market.</span></li>
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Wholesale quotes</b> — price, MOQ and delivery time confirmed on WhatsApp before you commit.</span></li>
+        </ul>
+        <div class="pg-btns"><a class="btn" href="#manufacturing">See How We Make It<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn-ghost" href="#quality">Our Quality Checks</a></div>
+      </div>
+    </section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">What we make</span>
+      <h2>Ten categories, <span class="teal">sixty designs</span></h2>
+      <p class="pg-lead">Every category carries six ready designs as a starting point — pick one as it is, recolour it to your team, or send your own artwork and we produce it your way. Tap a category to see its designs.</p>
+      <nav class="pg-index" aria-label="Amir Sport categories"><a href="#hoodies"><span class="no">01</span><b>Hoodies</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a><a href="#tracksuits"><span class="no">02</span><b>Tracksuits</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a><a href="#softball"><span class="no">03</span><b>Softball</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a><a href="#baseball"><span class="no">04</span><b>Baseball</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a><a href="#basketball"><span class="no">05</span><b>Basketball</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a><a href="#sportswear"><span class="no">06</span><b>Sportswear</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a><a href="#shorts"><span class="no">07</span><b>Sports Shorts</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a><a href="#bags"><span class="no">08</span><b>Sports Bags</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a><a href="#caps"><span class="no">09</span><b>Caps &amp; Hats</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a><a href="#leather"><span class="no">10</span><b>Leather Wear</b><span>6 designs</span><svg class="icon"><use href="#i-arrow"/></svg></a></nav>
+    </section>
+
+    <section class="pg-sec"><div class="pg-dark">
+      <span class="pg-kicker">Why Amir Sport</span>
+      <h2>Built on four <span class="teal">promises</span></h2>
+      <div class="pg-pillars">
+        <div class="pg-pillar"><svg class="icon"><use href="#i-trophy"/></svg><b>Premium Quality Standards</b><p>Fabric, stitching, print and finishing checked before anything is packed — see exactly what we inspect on our Quality page.</p></div>
+        <div class="pg-pillar"><svg class="icon"><use href="#i-gear"/></svg><b>Custom Manufacturing &amp; Private Label</b><p>Your design, your label, your sizes. One partner from first mockup to final carton.</p></div>
+        <div class="pg-pillar"><svg class="icon"><use href="#i-plane"/></svg><b>On-Time Global Delivery</b><p>Export orders packed for worldwide shipping from Sialkot, with the delivery time agreed in your quote.</p></div>
+        <div class="pg-pillar"><svg class="icon"><use href="#i-users"/></svg><b>Long-Term Partnership</b><p>Direct factory communication on WhatsApp — the same people who make your order answer your messages.</p></div>
+      </div>
+    </div></section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">Ordering with us</span>
+      <h2>From idea to <span class="teal">your doorstep</span></h2>
+      <div class="pg-steps">
+        <div class="pg-step"><b>Share your design</b><p>Send a design code from this site, a photo, or your own artwork on WhatsApp.</p></div>
+        <div class="pg-step"><b>Get your quote</b><p>We confirm price, MOQ, sizes and delivery time for your quantity.</p></div>
+        <div class="pg-step"><b>Approve the mockup</b><p>Colours, names, numbers and logo placement are finalised with you before production.</p></div>
+        <div class="pg-step"><b>Production &amp; QC</b><p>Your order is made in Sialkot and checked piece by piece before packing.</p></div>
+        <div class="pg-step"><b>Packed &amp; shipped</b><p>Cartons are counted, sealed and dispatched for delivery to your city.</p></div>
+      </div>
+    </section>
+
+    <section class="pg-sec pg-split rev">
+      <div class="pg-copy">
+        <span class="pg-kicker">Who we serve</span>
+        <h2>Teams, clubs, brands <span class="teal">&amp; retailers</span></h2>
+        <p>Whether it is a full squad kit for the season, a private-label range for your store, or matching hoodies and tracksuits for your club, the process is the same: <b>your identity, made properly</b>.</p>
+        <ul class="pg-ticks">
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Teams &amp; clubs</b> — uniforms with names and numbers, youth and adult sizes.</span></li>
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Brands &amp; retailers</b> — private-label sportswear and accessories for resale.</span></li>
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Events &amp; academies</b> — matching kits, caps and bags in your colours.</span></li>
+        </ul>
+      </div>
+      <figure class="pg-media tall"><img src="assets/model-tracksuit.webp" alt="Full-body female model wearing a black and teal Amir tracksuit set with white running shoes" width="1152" height="2048" loading="lazy" decoding="async" /><figcaption>Tracksuits — 6 designs</figcaption></figure>
+    </section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">Good to know</span>
+      <h2>About us, <span class="teal">answered</span></h2>
+      <div class="pg-faq"><details><summary>Where is Amir Sport based?<svg class="icon"><use href="#i-chev"/></svg></summary><p>We manufacture in Sialkot, Punjab, Pakistan — the city known worldwide for sporting goods — and ship export orders globally. Message us on WhatsApp at +92 319 3466806 for a quote to your city.</p></details><details><summary>Can I order my own design instead of a catalogue design?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Yes. The 60 designs on this site are starting points. Share your artwork, colours, team name and logo, and we produce it as a fully custom order — any colour, any design.</p></details><details><summary>Do you offer private label?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Yes, custom manufacturing and private label are core to what we do. Your brand name and logo go on the product; label and packaging details are confirmed with your quote.</p></details><details><summary>How do I get prices?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Prices depend on the category, fabric, customisation and quantity, so we quote per order. Send the design code and quantity on WhatsApp and we reply with price, MOQ and delivery time.</p></details></div>
+    </section>
+    <section class="pg-sec"><div class="pg-cta">
+      <img src="assets/cta.webp" alt="Amir Sport duffle bag with basketball, football and water bottle" width="2288" height="1088" loading="lazy" decoding="async" />
+      <div class="pg-cta-in"><h2>Let&rsquo;s make <span class="teal">your kit</span></h2><p>Share your design, colours and quantity — we reply with a wholesale quote, MOQ and delivery time.</p>
+      <div class="pg-btns"><a class="btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20custom%20sportswear.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get a Quote on WhatsApp</a>
+      <a class="btn-ghost" href="#contact">Contact Us<svg class="icon"><use href="#i-arrow"/></svg></a></div></div>
+    </div></section>
+  </div>
+</section>
+
+<!-- manufacturing view -->
+<section class="view" id="view-manufacturing" hidden aria-label="Amir Sport manufacturing">
+  <div class="view-band"><div class="wrap view-band-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Home</a><svg class="icon"><use href="#i-chev-r"/></svg><b>Manufacturing</b></nav>
+      <h1>Inside our <span class="teal">manufacturing</span></h1><p>From your first message to a sealed export carton — how a custom Amir Sport order is designed, cut, printed, stitched, checked and shipped from Sialkot.</p><div class="pg-chips"><span class="count-chip"><i></i>Custom design</span><span class="count-chip"><i></i>Private label</span><span class="count-chip"><i></i>Worldwide shipping</span></div>
+    </div></div>
+  <div class="wrap pg-body">
+    <section class="pg-sec pg-split">
+      <div class="pg-copy">
+        <span class="pg-kicker">The factory floor</span>
+        <h2>One roof, <span class="teal">start to finish</span></h2>
+        <p>Keeping design, cutting, printing, stitching, quality control and packing connected means <b>one team answers for your whole order</b> — and you talk to that team directly on WhatsApp, not through a middleman.</p>
+        <p>That is how colours stay true to your mockup, names and numbers land on the right sizes, and faults are caught before the carton is sealed — not after it reaches you.</p>
+        <ul class="pg-ticks">
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Direct factory communication</b> — quotes and updates from the makers.</span></li>
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Approval before production</b> — nothing is cut until you sign off the design.</span></li>
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Checked before packing</b> — every order inspected piece by piece.</span></li>
+        </ul>
+      </div>
+      <figure class="pg-media"><img src="assets/factory.webp" alt="Amir Sport factory floor with workers in teal shirts stitching sportswear" width="1792" height="1344" loading="lazy" decoding="async" /><figcaption>Stitching floor — Sialkot</figcaption></figure>
+    </section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">Step by step</span>
+      <h2>How your order <span class="teal">is made</span></h2>
+      <p class="pg-lead">Seven stages, in order, for every custom order — whether it is a team kit, a private-label range or matching accessories.</p>
+      <div class="pg-flow"><div class="pg-stage"><span class="dot">01</span><div><h3>Design &amp; mockup</h3><p>Your order starts as artwork. Pick a design code from this site or send your own reference — colours, team name, player numbers and logo are laid out and approved by you before anything is cut.</p></div><ul><li><span><b>Catalogue or custom</b> — start from 60 ready designs or your own artwork</span></li><li><span><b>Names &amp; numbers</b> — player list matched to sizes</span></li><li><span><b>Approval first</b> — production begins only after you sign off</span></li></ul></div><div class="pg-stage"><span class="dot">02</span><div><h3>Fabric &amp; materials</h3><p>Fabric is selected for the product — breathable sports mesh for uniforms, fleece for hoodies, durable polyester for bags, leather for jackets — and checked for shade and defects before cutting.</p></div><ul><li><span><b>Right fabric per product</b> — options confirmed on your quote</span></li><li><span><b>Shade matching</b> — colours checked against your approved mockup</span></li><li><span><b>Trims ready</b> — zips, drawstrings, elastic and webbing prepared</span></li></ul></div><div class="pg-stage"><span class="dot">03</span><div><h3>Pattern &amp; cutting</h3><p>Panels are cut to the approved size chart so every piece in the order fits the same way — youth and adult sizes, with a custom size chart shared on request.</p></div><ul><li><span><b>Size-chart cutting</b> — consistent fit across the order</span></li><li><span><b>Panel accuracy</b> — stripes and colour blocks line up at the seams</span></li><li><span><b>Counted bundles</b> — pieces tracked by size from the start</span></li></ul></div><div class="pg-stage"><span class="dot">04</span><div><h3>Printing &amp; embroidery</h3><p>Your identity goes on the garment: printed names, numbers and graphics on uniforms, chest lettering on hoodies and tracksuits, and raised embroidered monograms on caps.</p></div><ul><li><span><b>Placement checked</b> — logo position matched to the mockup</span></li><li><span><b>Colour checked</b> — print and thread shades against approval</span></li><li><span><b>Names verified</b> — spelling and numbers read back before stitching</span></li></ul></div><div class="pg-stage"><span class="dot">05</span><div><h3>Stitching &amp; assembly</h3><p>Panels are stitched into the finished product — seams, collars, cuffs, pockets, waistbands and straps assembled and reinforced where the garment takes stress.</p></div><ul><li><span><b>Clean seams</b> — even stitching inside and out</span></li><li><span><b>Reinforced stress points</b> — pockets, straps and waistbands</span></li><li><span><b>Hardware fitted</b> — zips, buttons and drawstrings tested</span></li></ul></div><div class="pg-stage"><span class="dot">06</span><div><h3>Quality control</h3><p>Every order passes inspection before packing: measurements, stitching, print, logo placement and finishing are checked piece by piece. The full checklist is on our Quality page.</p></div><ul><li><span><b>Piece-by-piece check</b> — not a quick glance</span></li><li><span><b>Faults fixed or remade</b> — before the carton is sealed</span></li><li><span><b>Size &amp; count verified</b> — against your order list</span></li></ul></div><div class="pg-stage"><span class="dot">07</span><div><h3>Packing &amp; dispatch</h3><p>Finished pieces are folded, packed and counted into cartons for export, then dispatched from Sialkot for worldwide delivery with the timeline agreed in your quote.</p></div><ul><li><span><b>Counted cartons</b> — sizes and quantities matched to the order</span></li><li><span><b>Export packing</b> — sealed and labelled for transit</span></li><li><span><b>Dispatch update</b> — shared with you on WhatsApp</span></li></ul></div></div>
+    </section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">Capabilities</span>
+      <h2>What we can <span class="teal">produce for you</span></h2>
+      <div class="pg-caps"><div class="pg-cap"><span class="pic"><svg class="icon"><use href="#i-shirt"/></svg></span><div><b>Custom uniforms</b><p>Softball, baseball and basketball kits with your colours, team name, player names and numbers — youth and adult sizes.</p></div></div><div class="pg-cap"><span class="pic"><svg class="icon"><use href="#i-hoodie"/></svg></span><div><b>Hoodies &amp; tracksuits</b><p>Pullover and full-zip hoodies and matching tracksuit sets with your chest lettering and logo.</p></div></div><div class="pg-cap"><span class="pic"><svg class="icon"><use href="#i-cap"/></svg></span><div><b>Caps &amp; accessories</b><p>Caps with raised embroidered monograms, sports bags and shorts to complete the kit.</p></div></div><div class="pg-cap"><span class="pic"><svg class="icon"><use href="#i-leather"/></svg></span><div><b>Leather wear</b><p>Leather jackets with your colour, lining, hardware finish and logo options confirmed on quote.</p></div></div><div class="pg-cap"><span class="pic"><svg class="icon"><use href="#i-gear"/></svg></span><div><b>Private label</b><p>Your brand on the product — labels and packaging details agreed before production starts.</p></div></div><div class="pg-cap"><span class="pic"><svg class="icon"><use href="#i-globe"/></svg></span><div><b>Export packing &amp; shipping</b><p>Orders counted, sealed and dispatched from Sialkot for worldwide delivery.</p></div></div></div>
+    </section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">Before production</span>
+      <h2>What we need <span class="teal">from you</span></h2>
+      <p class="pg-lead">The clearer the brief, the faster and more accurate your quote. Send what you have — we will ask for the rest.</p>
+      <div class="pg-steps">
+        <div class="pg-step"><b>Design reference</b><p>A design code from this site, a photo, or your own artwork file.</p></div>
+        <div class="pg-step"><b>Colours &amp; logo</b><p>Team colours and your logo, plus where it should sit on the garment.</p></div>
+        <div class="pg-step"><b>Names &amp; numbers</b><p>The player list matched to sizes, for uniforms and kits.</p></div>
+        <div class="pg-step"><b>Quantity &amp; sizes</b><p>How many pieces, and the youth/adult size breakdown if you have it.</p></div>
+        <div class="pg-step"><b>Delivery city</b><p>Where the order is going, so shipping is quoted correctly.</p></div>
+      </div>
+    </section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">Good to know</span>
+      <h2>Manufacturing, <span class="teal">answered</span></h2>
+      <div class="pg-faq"><details><summary>Can you make a design that is not on this website?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Yes — share your design, any colour, any design. The catalogue is a starting point; custom artwork is produced after you approve the mockup.</p></details><details><summary>What is the minimum order quantity?<svg class="icon"><use href="#i-chev"/></svg></summary><p>MOQ depends on the category and customisation, so it is confirmed with your quote. Send the design and quantity on WhatsApp at +92 319 3466806 and we will confirm price, MOQ and delivery time together.</p></details><details><summary>How long does production take?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Delivery time depends on the product, quantity and customisation, and is agreed in your quote before production starts — so you know the timeline before you commit.</p></details><details><summary>Can I see a sample before a full order?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Ask us on WhatsApp with your design and quantity. Sample options and terms are confirmed for your specific product before production.</p></details></div>
+    </section>
+    <section class="pg-sec"><div class="pg-cta">
+      <img src="assets/hero-3-v2.webp" alt="Male and female athletes in black and teal Amir Sport tracksuits sprint training on a bright stadium pitch" width="2288" height="1088" loading="lazy" decoding="async" />
+      <div class="pg-cta-in"><h2>Start your <span class="teal">custom order</span></h2><p>Send your design reference, colours and quantity — we confirm the mockup, price, MOQ and delivery time on WhatsApp.</p>
+      <div class="pg-btns"><a class="btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20to%20start%20a%20custom%20order.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get a Quote on WhatsApp</a>
+      <a class="btn-ghost" href="#contact">Contact Us<svg class="icon"><use href="#i-arrow"/></svg></a></div></div>
+    </div></section>
+  </div>
+</section>
+
+<!-- quality view -->
+<section class="view" id="view-quality" hidden aria-label="Amir Sport quality assurance">
+  <div class="view-band"><div class="wrap view-band-in">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Home</a><svg class="icon"><use href="#i-chev-r"/></svg><b>Quality</b></nav>
+      <h1>Quality you <span class="teal">can trust</span></h1><p>Strict quality control is part of every Amir Sport order — fabric, print, stitching, sizing, finishing and packing are checked before your carton is sealed.</p><div class="pg-chips"><span class="count-chip"><i></i>Piece-by-piece inspection</span><span class="count-chip"><i></i>Checked before packing</span><span class="count-chip"><i></i>Made in Sialkot</span></div>
+    </div></div>
+  <div class="wrap pg-body">
+    <section class="pg-sec pg-split">
+      <figure class="pg-media"><img src="assets/hoodies-as-hod-01-v2.webp" alt="AS-HOD-01 Sky Blue — sky-blue pullover hoodie with kangaroo pocket, black drawstrings and bold navy AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" /><figcaption>Finished &amp; checked</figcaption></figure>
+      <div class="pg-copy">
+        <span class="pg-kicker">Our standard</span>
+        <h2>Checked before it <span class="teal">ever leaves</span></h2>
+        <p>A custom kit carries your name — literally. A misspelled player name, a crooked logo or a wrong size is not a small fault, so <b>inspection is built into production</b>, not added at the end.</p>
+        <p>Faults found at inspection are fixed or remade before packing. What reaches you should match what you approved: the design, the colours, the names, the sizes and the count.</p>
+        <ul class="pg-ticks">
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Approved mockup is the reference</b> — production is checked against it.</span></li>
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Faults fixed before dispatch</b> — not explained after delivery.</span></li>
+          <li><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><b>Count verified</b> — sizes and quantities matched to your order list.</span></li>
+        </ul>
+        <div class="pg-btns"><a class="btn" href="#manufacturing">See The Full Process<svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">The checklist</span>
+      <h2>What we <span class="teal">inspect</span></h2>
+      <p class="pg-lead">Six checks on every order, from the fabric roll to the sealed carton.</p>
+      <div class="pg-board"><div class="pg-check"><div class="head"><span class="ic"><svg class="icon"><use href="#i-shirt"/></svg></span><b>Fabric &amp; materials</b></div><ul><li><svg class="icon"><use href="#i-shield"/></svg><span>Shade matched to your approved colours</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Surface checked for stains, holes and weaving faults</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Stretch and weight right for the product</span></li></ul></div><div class="pg-check"><div class="head"><span class="ic"><svg class="icon"><use href="#i-zap"/></svg></span><b>Print &amp; embroidery</b></div><ul><li><svg class="icon"><use href="#i-shield"/></svg><span>Logo placement matched to the mockup</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Names and numbers spelled and sized correctly</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Print and thread colours true to approval</span></li></ul></div><div class="pg-check"><div class="head"><span class="ic"><svg class="icon"><use href="#i-gear"/></svg></span><b>Stitching &amp; seams</b></div><ul><li><svg class="icon"><use href="#i-shield"/></svg><span>Even, clean stitching inside and out</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>No loose threads or skipped stitches</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Stress points reinforced — pockets, straps, waistbands</span></li></ul></div><div class="pg-check"><div class="head"><span class="ic"><svg class="icon"><use href="#i-users"/></svg></span><b>Sizing &amp; fit</b></div><ul><li><svg class="icon"><use href="#i-shield"/></svg><span>Measurements checked against the size chart</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Youth and adult sizes separated and labelled</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Names matched to the correct sizes</span></li></ul></div><div class="pg-check"><div class="head"><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><b>Finishing</b></div><ul><li><svg class="icon"><use href="#i-shield"/></svg><span>Zips, buttons and drawstrings tested</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Collars, cuffs and hems sitting flat</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Final press and fold before packing</span></li></ul></div><div class="pg-check"><div class="head"><span class="ic"><svg class="icon"><use href="#i-bag"/></svg></span><b>Packing &amp; count</b></div><ul><li><svg class="icon"><use href="#i-shield"/></svg><span>Every piece counted against the order list</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Sizes and colours grouped correctly</span></li><li><svg class="icon"><use href="#i-shield"/></svg><span>Cartons sealed and labelled for export</span></li></ul></div></div>
+    </section>
+
+    <section class="pg-sec"><div class="pg-dark">
+      <span class="pg-kicker">Before dispatch</span>
+      <h2>Three gates, <span class="teal">no shortcuts</span></h2>
+      <div class="pg-pillars pg-pillars-3">
+        <div class="pg-pillar"><svg class="icon"><use href="#i-search"/></svg><b>1 · In production</b><p>Colours, print placement and stitching are watched while the order is being made, so faults are caught early.</p></div>
+        <div class="pg-pillar"><svg class="icon"><use href="#i-shield"/></svg><b>2 · Final inspection</b><p>Finished pieces are checked one by one against the approved design, size chart and player list.</p></div>
+        <div class="pg-pillar"><svg class="icon"><use href="#i-bag"/></svg><b>3 · Packing count</b><p>Sizes, colours and quantities are counted into the carton and matched to your order before sealing.</p></div>
+      </div>
+    </div></section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">The result</span>
+      <h2>Finished pieces, <span class="teal">ready to wear</span></h2>
+      <div class="pg-gallery">
+        <figure><img src="assets/tracksuits-as-trk-01-v2.webp" alt="Amir Sport tracksuit design AS-TRK-01, full-zip jacket and matching pants" width="1200" height="1200" loading="lazy" decoding="async" /><figcaption>Tracksuits</figcaption></figure>
+        <figure><img src="assets/caps-as-cap-01-v4.webp" alt="AS-CAP-01 Beige Navy — beige premium dad cap with a large navy raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" /><figcaption>Caps &amp; Hats</figcaption></figure>
+        <figure><img src="assets/model-hoodie.webp" alt="Full-body male model wearing a sky-blue Amir Sport hoodie with black joggers and white sneakers" width="1152" height="2048" loading="lazy" decoding="async" /><figcaption>Hoodies</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="pg-sec">
+      <span class="pg-kicker">Good to know</span>
+      <h2>Quality, <span class="teal">answered</span></h2>
+      <div class="pg-faq"><details><summary>What happens if a fault is found during inspection?<svg class="icon"><use href="#i-chev"/></svg></summary><p>It is fixed or the piece is remade before packing. Inspection happens before dispatch precisely so faults are corrected in Sialkot, not discovered by your team.</p></details><details><summary>How do you make sure names and numbers are correct?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Your player list is matched to sizes at the design stage, read back before printing, and checked again at final inspection against the approved mockup.</p></details><details><summary>Are fabric options confirmed before I order?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Yes. Fabric and material options for your product are confirmed with your quote, so you know exactly what your order will be made from before production.</p></details><details><summary>Can I ask about quality for a specific design?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Of course — send the design code on WhatsApp at +92 319 3466806 and ask anything about fabric, stitching, print or sizing before you order.</p></details></div>
+    </section>
+    <section class="pg-sec"><div class="pg-cta">
+      <img src="assets/cta.webp" alt="Amir Sport duffle bag with basketball, football and water bottle" width="2288" height="1088" loading="lazy" decoding="async" />
+      <div class="pg-cta-in"><h2>Order with <span class="teal">confidence</span></h2><p>Share your design and quantity — every piece is inspected before packing, and your quote confirms price, MOQ and delivery time.</p>
+      <div class="pg-btns"><a class="btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20custom%20sportswear.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get a Quote on WhatsApp</a>
+      <a class="btn-ghost" href="#contact">Contact Us<svg class="icon"><use href="#i-arrow"/></svg></a></div></div>
+    </div></section>
+  </div>
+</section>
+
 <!-- contact view -->
 <section class="view contact-view" id="view-contact" hidden aria-label="Contact Amir Sport">
   <div class="view-band">
@@ -2976,6 +3332,23 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <p class="map-credit"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">&copy; OpenStreetMap contributors, Map Data Legal Notices</a></p>
       </div>
     </div>
+    <section class="pg-contact-extra">
+      <span class="pg-kicker">Faster quotes</span>
+      <h2 style="margin-top:14px;font-size:clamp(28px,3.4vw,44px);font-weight:900;text-transform:uppercase;line-height:1.04">Send these, <span style="color:var(--teal-dark)">get quoted faster</span></h2>
+      <p class="pg-lead">A complete first message means a complete first reply — price, MOQ and delivery time in one go.</p>
+      <div class="pg-steps">
+        <div class="pg-step"><b>Design</b><p>A design code (e.g. AS-BSB-01), a photo, or your own artwork.</p></div>
+        <div class="pg-step"><b>Colours &amp; logo</b><p>Your team colours and logo, and where it should be placed.</p></div>
+        <div class="pg-step"><b>Quantity &amp; sizes</b><p>How many pieces, with youth/adult size breakdown if known.</p></div>
+        <div class="pg-step"><b>Names &amp; numbers</b><p>Player list for uniforms, matched to sizes.</p></div>
+        <div class="pg-step"><b>Delivery city</b><p>Your city and country, so shipping is quoted correctly.</p></div>
+      </div>
+    </section>
+    <section class="pg-sec">
+      <span class="pg-kicker">Good to know</span>
+      <h2>Before you <span class="teal">message us</span></h2>
+      <div class="pg-faq"><details><summary>What is the fastest way to reach Amir Sport?<svg class="icon"><use href="#i-chev"/></svg></summary><p>WhatsApp at +92 319 3466806 — send your design, colours and quantity and we reply with price, MOQ and delivery time. You can also message us on Facebook Messenger or email info@amirsport.com.</p></details><details><summary>Do you ship outside Pakistan?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Yes, we take export orders and ship worldwide from Sialkot, Punjab, Pakistan. Tell us your delivery city and shipping is included in your quote.</p></details><details><summary>Can I send my own design files?<svg class="icon"><use href="#i-chev"/></svg></summary><p>Yes — send artwork, photos or references on WhatsApp, or design files by email to info@amirsport.com. We confirm the mockup with you before production.</p></details><details><summary>What if I only have an idea, not a design?<svg class="icon"><use href="#i-chev"/></svg></summary><p>That is fine. Tell us the product, colours and any names or logos, or start from one of the 60 designs on this site and we adapt it to your team.</p></details></div>
+    </section>
   </div>
 </section>
 
@@ -2999,6 +3372,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <li><a href="#top">Home <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><a href="#products">Products <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><a href="#about">About Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#manufacturing">Manufacturing <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><a href="#quality">Quality <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><a href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><a class="foot-quote" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20custom%20sportswear.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener">Get a Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
@@ -4203,6 +4577,16 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   };
   var detailView = document.getElementById("view-detail");
   var contactView = document.getElementById("view-contact");
+  var pageViews = {
+    about: document.getElementById("view-about"),
+    manufacturing: document.getElementById("view-manufacturing"),
+    quality: document.getElementById("view-quality")
+  };
+  var pageTitles = {
+    about: "About Us | Amir Sport",
+    manufacturing: "Manufacturing | Amir Sport",
+    quality: "Quality Assurance | Amir Sport"
+  };
   var currentView = "home";
   var currentCat = "sportswear";
   var detailIdx = 0;
@@ -4286,12 +4670,17 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     });
     detailView.hidden = view !== "detail";
     contactView.hidden = view !== "contact";
+    Object.keys(pageViews).forEach(function(k){
+      pageViews[k].hidden = view !== k;
+    });
     document.querySelectorAll("nav.main > a").forEach(function(a){
       var href = a.getAttribute("href");
-      a.classList.toggle("active",
-        (view === "home" && href === "#top") ||
-        (view === "contact" && href === "#contact"));
+      var on = (view === "home" && href === "#top") || href === "#" + view;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    var dropBtnEl = document.getElementById("productsBtn");
+    if (dropBtnEl && view !== "category" && view !== "detail") dropBtnEl.classList.remove("active");
     syncHeader();
     queueDock();
   }
@@ -4312,6 +4701,14 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       showView("category", m[1]);
       document.title = CATS[m[1]].label + " — 6 Designs | Amir Sport";
       scrollInstant(typeof restoreY === "number" ? restoreY : 0);
+      return;
+    }
+    var pageKey = (hash || "").slice(1);
+    if (pageViews[pageKey]) {
+      showView(pageKey);
+      document.title = pageTitles[pageKey];
+      scrollInstant(typeof restoreY === "number" ? restoreY : 0);
+      queueDock();
       return;
     }
     if (hash === "#contact") {
@@ -4350,7 +4747,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       history.back(); /* returns to the grid at its saved scroll */
       return;
     }
-    if (hash === "#contact" || /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(hash)) {
+    if (hash === "#contact" || hash === "#about" || hash === "#manufacturing" || hash === "#quality" || /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(hash)) {
       e.preventDefault();
       var was = currentView;
       if (was === "detail" && hash.indexOf("#" + currentCat + "/") === 0) {
@@ -4372,7 +4769,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     var y = e.state && typeof e.state.scrollY === "number" ? e.state.scrollY : null;
     applyRoute(location.hash, y === null ? undefined : y);
   });
-  if (location.hash === "#contact" || /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(location.hash)) applyRoute(location.hash);
+  if (location.hash === "#contact" || location.hash === "#about" || location.hash === "#manufacturing" || location.hash === "#quality" || /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(location.hash)) applyRoute(location.hash);
 
   /* scroll reveal — gentle rise, staggered within each row */
   var revealEls = document.querySelectorAll(".reveal");
