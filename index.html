@@ -389,7 +389,13 @@ html.hdr.home-view .hero-in{
 
 /* ---------- sections ---------- */
 section{padding:clamp(56px,6.2vw,84px) 0}
-#products{padding-bottom:clamp(60px,6.5vw,88px);background:linear-gradient(180deg,#fff 0%,#fbfdfe 100%)}
+#products{
+  padding-bottom:clamp(60px,6.5vw,88px);
+  background:
+    radial-gradient(880px 460px at 12% 0%,rgba(0,183,197,.10),rgba(0,183,197,0) 62%),
+    radial-gradient(820px 440px at 88% 100%,rgba(0,183,197,.09),rgba(0,183,197,0) 62%),
+    linear-gradient(180deg,#f4fafb 0%,#ffffff 46%,#f7fbfc 100%);
+}
 .sec-head{text-align:center;max-width:780px;margin:0 auto clamp(36px,4vw,50px)}
 .sec-head .lines{display:flex;align-items:center;justify-content:center;gap:24px}
 .sec-head .lines::before,.sec-head .lines::after{content:"";height:2px;flex:1;max-width:190px;background:linear-gradient(90deg,transparent,var(--teal))}
@@ -397,38 +403,64 @@ section{padding:clamp(56px,6.2vw,84px) 0}
 .sec-head h2{font-size:clamp(30px,3.8vw,44px);font-weight:800;letter-spacing:-.025em}
 .sec-head p{margin-top:12px;color:var(--muted);font-size:clamp(15px,1.55vw,17.5px);font-weight:500}
 
-/* product cards */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,24px)}
+/* product cards — dark premium tiles with a teal glow: a black frame
+   around a clean white product stage (the full square design, AS chip
+   included, is shown uncropped), the category name in bold below it,
+   then the design count and arrow on one aligned row. Hover, keyboard
+   focus and tap all lift the tile, brighten the glow and zoom the
+   product inside its stage padding, so the chip is never clipped. */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.8vw,24px)}
 .card{
-  position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:1/1;
-  background:#fff;display:block;box-shadow:var(--shadow-card);
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+  padding:10px 10px 0;border-radius:20px;color:#fff;
+  background:
+    radial-gradient(340px 220px at 88% -12%,rgba(25,211,224,.24),rgba(25,211,224,0) 62%),
+    radial-gradient(300px 200px at -12% 112%,rgba(0,183,197,.16),rgba(0,183,197,0) 60%),
+    linear-gradient(160deg,#0a1e24 0%,var(--black) 54%,#04242b 118%);
+  border:1px solid rgba(25,211,224,.55);
+  box-shadow:0 18px 38px rgba(3,24,28,.30),0 0 26px rgba(0,183,197,.24),inset 0 1px 0 rgba(255,255,255,.09);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
 }
 .card::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:3;
-  background:linear-gradient(90deg,var(--teal),var(--teal-bright));
-  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);
+  content:"";position:absolute;top:0;left:14%;right:14%;height:3px;z-index:3;border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,rgba(25,211,224,0),var(--teal-bright) 50%,rgba(25,211,224,0));
+  opacity:.92;transition:opacity .35s var(--ease),left .35s var(--ease),right .35s var(--ease);
 }
-.card:hover,.card:focus-visible{transform:translateY(-7px);box-shadow:var(--shadow-lift)}
-.card:hover::before,.card:focus-visible::before{transform:scaleX(1)}
-.card img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s var(--ease)}
-.card:hover img{transform:scale(1.03)}
-.card::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(3,24,28,0) 54%,rgba(3,24,28,.52) 76%,rgba(3,24,28,.88) 100%);
+.card:hover,.card:focus-visible{
+  transform:translateY(-7px);border-color:rgba(25,211,224,.85);
+  box-shadow:0 28px 52px rgba(3,24,28,.38),0 0 0 1px rgba(25,211,224,.35),0 14px 38px rgba(0,183,197,.42),inset 0 1px 0 rgba(255,255,255,.12);
 }
-.card .card-in{
-  position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:17px;
+.card:hover::before,.card:focus-visible::before{opacity:1;left:4%;right:4%}
+.card-media{
+  position:relative;display:block;aspect-ratio:1/1;overflow:hidden;
+  padding:6px;border-radius:14px;background:#fff;
+  box-shadow:inset 0 0 0 1px rgba(0,183,197,.20),0 12px 26px rgba(0,0,0,.38);
 }
-.card .cat{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;white-space:nowrap;font-weight:800;font-size:clamp(15px,1.45vw,18px);line-height:1.15;letter-spacing:-.01em}
-.card .cat .icon{width:24px;height:24px;color:var(--teal-bright)}
+.card img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .6s var(--ease)}
+.card:hover img,.card:focus-visible img{transform:scale(1.055)}
+.card .card-in{display:flex;flex-direction:column;gap:7px;padding:14px 2px 14px}
+.card .cat-name{font-weight:800;font-size:clamp(15.5px,1.35vw,17.5px);line-height:1.12;letter-spacing:-.01em;white-space:nowrap}
+.card .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card .cat-count{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  color:var(--teal-bright);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+}
+.card .cat-count .icon{width:15px;height:15px;flex:none}
 .card .go{
-  width:37px;height:37px;flex:none;border-radius:50%;background:rgba(255,255,255,.2);
-  display:grid;place-items:center;transition:background .25s,transform .3s var(--ease);backdrop-filter:blur(3px);
+  width:37px;height:37px;flex:none;border-radius:50%;display:grid;place-items:center;
+  color:var(--teal-bright);background:rgba(0,183,197,.13);border:1px solid rgba(25,211,224,.52);
+  transition:background .25s,color .25s,transform .3s var(--ease),box-shadow .3s var(--ease);
 }
-.card:hover .go,.card:focus-visible .go{background:var(--teal);transform:translateX(2px)}
-.card:active{transform:translateY(-2px) scale(.985)}
+.card:hover .go,.card:focus-visible .go{
+  background:var(--teal-bright);color:#03282e;transform:translateX(2px);
+  box-shadow:0 0 18px rgba(25,211,224,.55);
+}
+.card:active{
+  transform:translateY(-2px) scale(.985);border-color:rgba(25,211,224,.9);
+  box-shadow:0 20px 42px rgba(3,24,28,.36),0 0 0 1px rgba(25,211,224,.4),0 12px 34px rgba(0,183,197,.48),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.card:active img{transform:scale(1.055)}
+.card:active .go{background:var(--teal-bright);color:#03282e;box-shadow:0 0 18px rgba(25,211,224,.55)}
 .design-card:active{transform:translateY(-2px) scale(.99)}
 .thumb:active{transform:scale(.96)}
 .quote-btn:active{transform:scale(.97)}
@@ -593,7 +625,7 @@ html.js .about-media.reveal.in img{animation:mediaSettle 1.3s var(--ease) both}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal,html.js .reveal{opacity:1;transform:none;transition:none}
-  .hero-copy>*,.hero-slide,.hero-slide img,.card,.card img,.btn,.point .pic{transition:none}
+  .hero-copy>*,.hero-slide,.hero-slide img,.card,.card::before,.card img,.card .go,.btn,.point .pic{transition:none}
   .topbar,header.site,header.site::before,header.site::after,.site-head::after{transition:none}
   .hero-copy.enter>*,.hero-copy.enter .eyebrow::after,.drawer.open,.overlay.open .search-box,.overlay.open .film-box{animation:none}
   html.js .sec-head.reveal.in .lines::before,html.js .sec-head.reveal.in .lines::after,
@@ -644,7 +676,6 @@ html.js .about-media.reveal.in img{animation:mediaSettle 1.3s var(--ease) both}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:920px){
-  .cards{grid-template-columns:repeat(3,1fr)}
   .trust-grid{grid-template-columns:1fr 1fr}
   .trust-item:nth-child(3){border-left:0}
   .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
@@ -698,9 +729,13 @@ html.js .about-media.reveal.in img{animation:mediaSettle 1.3s var(--ease) both}
   .sec-head .lines::before,.sec-head .lines::after{max-width:34px}
   .sec-head h2{font-size:29px;white-space:nowrap}
   .cards{grid-template-columns:1fr 1fr;gap:12px}
-  .card{aspect-ratio:1/1}
-  .card .card-in{padding:14px}
-  .card .cat{font-size:14.5px}
+  .card{padding:8px 8px 0;border-radius:17px}
+  .card-media{padding:5px;border-radius:12px}
+  .card .card-in{gap:6px;padding:12px 2px 12px}
+  .card .cat-name{font-size:15px}
+  .card .cat-count{font-size:10px;letter-spacing:.12em}
+  .card .cat-count .icon{width:13px;height:13px}
+  .card .go{width:33px;height:33px}
   .about-grid{grid-template-columns:1fr}
   .about-media{min-height:272px;grid-row:auto}
   .about-media img{clip-path:none}
@@ -848,27 +883,21 @@ html.js .about-media.reveal.in img{animation:mediaSettle 1.3s var(--ease) both}
   padding:8px 6px;text-align:center;text-transform:uppercase;
 }
 .thumb.on span{color:var(--teal-dark)}
-.card-softball img{object-position:center}
-.card-baseball img{object-position:center}
-.card-basketball img{object-position:center}
-/* 10 homepage categories, all square tiles in one frame:
-   laptop 5 cols x 2 rows, tablet 4 cols with the last two
-   tiles spanning half the row each, phone 2 cols x 5 rows */
-@media (min-width:681px){
-  .cards{grid-template-columns:repeat(5,1fr)}
-}
+/* 10 homepage categories in one aligned grid: laptop 5 cols x 2 rows,
+   smaller laptop / tablet 4 cols with the last two tiles centred on
+   their own row at the same size, phone 2 cols x 5 rows (below).
+   Every tile is the same height — square product stage, then the
+   name / count / arrow footer — so rows line up exactly. */
 @media (min-width:681px) and (max-width:1150px){
   .cards{grid-template-columns:repeat(4,1fr)}
-  .cards .card:nth-child(9),.cards .card:nth-child(10){grid-column:span 2;aspect-ratio:2/1}
-  .cards .card:nth-child(9) img,.cards .card:nth-child(10) img{object-position:center 36%}
+  .cards .card:nth-child(9){grid-column:2}
+  .card{padding:9px 9px 0;border-radius:18px}
+  .card-media{padding:6px;border-radius:12px}
+  .card .cat-name{font-size:15px}
+  .card .cat-count{font-size:10px;letter-spacing:.12em}
+  .card .cat-count .icon{width:13px;height:13px}
+  .card .go{width:33px;height:33px}
 }
-.card-sportswear img{object-position:center}
-.card-tracksuits img{object-position:center}
-.card-shorts img{object-position:center}
-.card-bags img{object-position:center}
-.card-caps img{object-position:center}
-.card-hoodies img{object-position:center}
-.card-leather img{object-position:center}
 .view-square .design-grid{max-width:1120px;margin-left:auto;margin-right:auto}
 .view-square .design-media{background:#fff}
 .view-square .design-media .sku-tag{left:auto;right:14px}
@@ -1090,9 +1119,9 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .logo img{height:44px}
   .icon-btn{width:42px;height:42px;min-height:42px}
   .sec-head h2{font-size:26.5px}
-  .card .cat{font-size:13.5px}
-  .card .card-in{padding:12px}
-  .card .go{width:33px;height:33px}
+  .card .cat-name{font-size:14px}
+  .card .card-in{padding:11px 2px 11px}
+  .card .go{width:31px;height:31px}
   .contact-card{padding:14px 12px}
   .contact-card b{font-size:12.3px}
   .hero-sub{max-width:168px}
@@ -1349,44 +1378,44 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       </div>
       <div class="cards">
         <a class="card card-softball reveal" href="#softball" aria-label="Softball — view 6 designs">
-          <img src="assets/softball-as-sfb-01.webp" alt="AS-SFB-01 Midnight Teal — Softball design, black full-button jersey with teal sleeves, Amir script and number 23, front and back view" width="1200" height="1200" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-softball"/></svg>Softball</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/softball-as-sfb-01.webp" alt="AS-SFB-01 Midnight Teal — Softball design, black full-button jersey with teal sleeves, Amir script and number 23, front and back view" width="1200" height="1200" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Softball</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-softball"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
         <a class="card card-baseball reveal" href="#baseball" aria-label="Baseball — view 6 designs">
-          <img src="assets/baseball-as-bsb-01-v3.webp" alt="AS-BSB-01 White Royal — Baseball design, white to royal blue gradient full-button baseball jersey with royal blue Amir script across the chest, royal cuff stripes and number 34, front and back view" width="2048" height="2048" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-baseball"/></svg>Baseball</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/baseball-as-bsb-01-v3.webp" alt="AS-BSB-01 White Royal — Baseball design, white to royal blue gradient full-button baseball jersey with royal blue Amir script across the chest, royal cuff stripes and number 34, front and back view" width="2048" height="2048" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Baseball</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-baseball"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
         <a class="card card-basketball reveal" href="#basketball" aria-label="Basketball — view 6 designs">
-          <img src="assets/basketball-as-bsk-01-v2.webp" alt="AS-BSK-01 Midnight Teal — Basketball design, black sleeveless basketball jersey and matching shorts with teal brush-stroke side panels, arched AMIR lettering and number 23, front and back view" width="1200" height="1200" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-basketball"/></svg>Basketball</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/basketball-as-bsk-01-v2.webp" alt="AS-BSK-01 Midnight Teal — Basketball design, black sleeveless basketball jersey and matching shorts with teal brush-stroke side panels, arched AMIR lettering and number 23, front and back view" width="1200" height="1200" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Basketball</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-basketball"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
         <a class="card card-sportswear reveal" href="#sportswear" aria-label="Sportswear — view 6 designs">
-          <img src="assets/sportswear-as-spw-01-v3.webp" alt="AS-SPW-01 Midnight Teal — Sportswear design, black jersey with teal panels and number 23" width="1200" height="1200" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-shirt"/></svg>Sportswear</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/sportswear-as-spw-01-v3.webp" alt="AS-SPW-01 Midnight Teal — Sportswear design, black jersey with teal panels and number 23" width="1200" height="1200" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Sportswear</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-shirt"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
         <a class="card card-tracksuits reveal" href="#tracksuits" aria-label="Tracksuits — view 6 designs">
-          <img src="assets/tracksuits-as-trk-01-v2.webp" alt="AS-TRK-01 Midnight Teal — Tracksuits design, black full-zip jacket with teal diagonal panels and twin teal sleeve stripes beside matching black pants with twin teal leg stripes, small AMIR SPORT chest text" width="1200" height="1200" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-zap"/></svg>Tracksuits</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/tracksuits-as-trk-01-v2.webp" alt="AS-TRK-01 Midnight Teal — Tracksuits design, black full-zip jacket with teal diagonal panels and twin teal sleeve stripes beside matching black pants with twin teal leg stripes, small AMIR SPORT chest text" width="1200" height="1200" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Tracksuits</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-zap"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
         <a class="card card-shorts reveal" href="#shorts" aria-label="Sports Shorts — view 6 designs">
-          <img src="assets/shorts-as-sht-01.webp" alt="AS-SHT-01 Midnight Teal — Sports Shorts design, black mesh sports shorts with teal side panels, white and teal double-stripe hem trim, drawstring waistband, small AMIR text on the left leg and number 23 on the right leg" width="1200" height="1200" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-shorts"/></svg>Sports Shorts</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/shorts-as-sht-01.webp" alt="AS-SHT-01 Midnight Teal — Sports Shorts design, black mesh sports shorts with teal side panels, white and teal double-stripe hem trim, drawstring waistband, small AMIR text on the left leg and number 23 on the right leg" width="1200" height="1200" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Sports Shorts</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-shorts"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
         <a class="card card-bags reveal" href="#bags" aria-label="Sports Bags — view 6 designs">
-          <img src="assets/bags-as-bag-01-v2.webp" alt="AS-BAG-01 Midnight Black — Sports Bags design, muted black duffle gym bag with deep teal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-bag"/></svg>Sports Bags</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/bags-as-bag-01-v2.webp" alt="AS-BAG-01 Midnight Black — Sports Bags design, muted black duffle gym bag with deep teal zip piping, reinforced carry handles, detachable shoulder strap and white AMIR SPORT front branding" width="1200" height="1200" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Sports Bags</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-bag"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
         <a class="card card-caps reveal" href="#caps" aria-label="Caps &amp; Hats — view 6 designs">
-          <img src="assets/caps-as-cap-01-v4.webp" alt="AS-CAP-01 Beige Navy — Caps &amp; Hats design, beige premium dad cap with a large navy raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-cap"/></svg>Caps &amp; Hats</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/caps-as-cap-01-v4.webp" alt="AS-CAP-01 Beige Navy — Caps &amp; Hats design, beige premium dad cap with a large navy raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Caps &amp; Hats</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-cap"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
         <a class="card card-hoodies reveal" href="#hoodies" aria-label="Hoodies — view 6 designs">
-          <img src="assets/hoodies-as-hod-01-v2.webp" alt="AS-HOD-01 Sky Blue — Hoodies design, sky-blue pullover hoodie with kangaroo pocket, black drawstrings and bold navy AMIR SPORT chest lettering over a teal angled underline bar" width="2048" height="2048" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-hoodie"/></svg>Hoodies</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/hoodies-as-hod-01-v2.webp" alt="AS-HOD-01 Sky Blue — Hoodies design, sky-blue pullover hoodie with kangaroo pocket, black drawstrings and bold navy AMIR SPORT chest lettering over a teal angled underline bar" width="2048" height="2048" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Hoodies</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-hoodie"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
         <a class="card card-leather reveal" href="#leather" aria-label="Leather Wear — view 6 designs">
-          <img src="assets/leather-as-lth-01.webp" alt="AS-LTH-01 Midnight Black — Leather Wear design, black leather biker jacket with asymmetric brushed silver zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding" width="2048" height="2048" loading="lazy" decoding="async" />
-          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-leather"/></svg>Leather Wear</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+          <span class="card-media"><img src="assets/leather-as-lth-01.webp" alt="AS-LTH-01 Midnight Black — Leather Wear design, black leather biker jacket with asymmetric brushed silver zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding" width="2048" height="2048" loading="lazy" decoding="async" /></span>
+          <span class="card-in"><span class="cat-name">Leather Wear</span><span class="card-meta"><span class="cat-count"><svg class="icon"><use href="#i-leather"/></svg>6 Designs</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span></span>
         </a>
       </div>
     </div>
