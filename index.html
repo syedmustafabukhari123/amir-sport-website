@@ -1212,6 +1212,40 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 .msg-btn:hover .lbl{border-color:var(--teal-bright)}
 .msg-btn .dot{position:absolute;right:10px;bottom:44px;width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2.5px var(--black)}
 .msg-dock.open .msg-btn .dot{display:none}
+/* "Message Us" button directly under Ace — opens WhatsApp /
+   Messenger options above it; hidden while the chat panel is open
+   so the panel keeps its full height */
+.msg-us{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+.msg-dock.open .msg-us{display:none}
+.msg-us-btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:46px;
+  padding:11px 18px;border-radius:999px;color:#fff;
+  font-weight:800;font-size:14.5px;letter-spacing:.01em;white-space:nowrap;
+  background:linear-gradient(160deg,#0cc9d8,var(--teal) 60%,#009dab);
+  border:1.5px solid rgba(25,211,224,.65);
+  box-shadow:0 16px 36px rgba(3,24,28,.30),0 0 22px rgba(0,183,197,.25),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .25s var(--ease),background .2s;
+}
+.msg-us-btn:hover{transform:translateY(-2px)}
+.msg-us-btn:active{transform:scale(.97)}
+.msg-us-btn .icon{width:17px;height:17px;flex:none}
+.msg-us-btn .chev{width:13px;height:13px;transform:rotate(180deg);transition:transform .25s var(--ease)}
+.msg-us.open .msg-us-btn .chev{transform:none}
+.msg-us-options{display:flex;gap:8px}
+.msg-us-options[hidden]{display:none}
+.msg-us.open .msg-us-options{animation:msgUsIn .25s var(--ease) both}
+@keyframes msgUsIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.msg-us-opt{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 16px;
+  border-radius:999px;color:#fff;font-weight:800;font-size:13.5px;white-space:nowrap;
+  box-shadow:0 14px 30px rgba(3,24,28,.28);
+  transition:transform .18s var(--ease),background .18s;
+}
+.msg-us-opt .icon{width:16px;height:16px;flex:none}
+.msg-us-opt.wa{background:#25d366}
+.msg-us-opt.wa:hover{background:#1eb856;transform:translateY(-1px)}
+.msg-us-opt.fb{background:#1877f2}
+.msg-us-opt.fb:hover{background:#0f65d8;transform:translateY(-1px)}
 /* speech-bubble note beside Ace — pops in when the dock appears
    mid-page, hides while the chat is open, dismissible via its x */
 .ace-note{
@@ -1402,6 +1436,8 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .msg-btn .dot{right:0;bottom:auto;top:8px;box-shadow:0 0 0 2.5px #fff}
   .ace-note{right:38px;bottom:calc(100% + 10px);max-width:176px;padding:9px 28px 9px 12px;font-size:12.5px}
   .ace-note::after{right:24px}
+  .msg-us-btn{min-height:44px;padding:10px 16px;font-size:14px}
+  .msg-us-opt{min-height:42px;padding:9px 14px;font-size:13px}
   .msg-panel{width:calc(100vw - 28px);height:min(560px,calc(100dvh - 112px))}
   .contact-body{padding-bottom:104px}
   .contact-info{gap:12px}
@@ -1435,8 +1471,8 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .pre-a,.pre-cross,.pre-s{stroke-dashoffset:0}
   .pre-flame,.pre-name,.pre-tag{opacity:1}
   .pre-rule{transform:none}
-  .msg-dock,.msg-btn,.contact-card{transition:none}
-  .msg-dock.open .msg-panel{animation:none}
+  .msg-dock,.msg-btn,.contact-card,.msg-us-btn,.msg-us-opt,.msg-us-btn .chev{transition:none}
+  .msg-dock.open .msg-panel,.msg-us.open .msg-us-options{animation:none}
   .mascot-figure img,.mascot-figure::after,.mascot-wrap img,.ace-note,.bubble,.bubble.typing i{animation:none}
   .msg-dock.show:not(.open) .ace-note.on{opacity:1;transform:none}
 }
@@ -3001,8 +3037,10 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 
 
 <!-- floating chat dock: Ace, the robot mascot, opens the Amir Sport
-     chatbot. Hidden over the hero and footer, shown mid-page on
-     every view, with a dismissible "How can I help you?" note. -->
+     chatbot, with a "Message Us" button under him opening WhatsApp /
+     Messenger options. Hidden over the hero and footer, shown
+     mid-page on every view, with a dismissible "How can I help
+     you?" note. -->
 <div class="msg-dock" id="msgDock">
   <div class="msg-panel" id="msgPanel" role="dialog" aria-label="Chat with Ace, the Amir Sport assistant" hidden>
     <div class="chat-head">
@@ -3039,6 +3077,15 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     </div>
     <button class="msg-btn" id="msgBtn" type="button" aria-expanded="false" aria-controls="msgPanel" aria-label="Chat with Ace, the Amir Sport assistant">
       <span class="mascot-figure" aria-hidden="true"><img src="assets/ace-mascot.webp" alt="" width="460" height="771" /></span><span class="lbl" id="msgBtnLbl">Chat with Ace</span><span class="dot" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="msg-us" id="msgUs">
+    <div class="msg-us-options" id="msgUsOptions" hidden>
+      <a class="msg-us-opt wa" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20to%20ask%20about%20your%20custom%20sportswear.%20Please%20share%20details." target="_blank" rel="noopener" aria-label="Message Amir Sport on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="msg-us-opt fb" href="https://m.me/61577608780052" target="_blank" rel="noopener" aria-label="Message Amir Sport on Facebook Messenger"><svg class="icon" aria-hidden="true"><use href="#i-fb"/></svg>Messenger</a>
+    </div>
+    <button class="msg-us-btn" id="msgUsBtn" type="button" aria-expanded="false" aria-controls="msgUsOptions">
+      <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Message Us</span><svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
     </button>
   </div>
 </div>
@@ -3505,6 +3552,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     msgBtn.setAttribute("aria-label", open ? "Close chat" :
       "Chat with Ace, the Amir Sport assistant");
     msgBtnLbl.textContent = open ? "Close chat" : "Chat with Ace";
+    if (open) closeMsgUs();
     if (open) {
       chatLog.scrollTop = chatLog.scrollHeight;
       if (window.innerWidth > 680) chatInput.focus();
@@ -3537,6 +3585,35 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     if (e.key === "Escape" && msgDock.classList.contains("open")) {
       setMsgOpen(false);
       msgBtn.focus();
+    }
+  });
+
+  /* "Message Us" button under Ace — toggles WhatsApp / Messenger
+     options; closes on outside tap, Escape, picking an option,
+     opening the chat, or the dock hiding over hero/footer */
+  var msgUs = document.getElementById("msgUs");
+  var msgUsBtn = document.getElementById("msgUsBtn");
+  var msgUsOptions = document.getElementById("msgUsOptions");
+  function closeMsgUs(){
+    msgUs.classList.remove("open");
+    msgUsOptions.hidden = true;
+    msgUsBtn.setAttribute("aria-expanded", "false");
+  }
+  msgUsBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = !msgUs.classList.contains("open");
+    msgUs.classList.toggle("open", open);
+    msgUsOptions.hidden = !open;
+    msgUsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  msgUsOptions.addEventListener("click", function(){ closeMsgUs(); });
+  document.addEventListener("click", function(e){
+    if (msgUs.classList.contains("open") && !msgUs.contains(e.target)) closeMsgUs();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && msgUs.classList.contains("open")) {
+      closeMsgUs();
+      msgUsBtn.focus();
     }
   });
 
@@ -3692,6 +3769,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     msgDock.classList.toggle("show", !hide);
     if ("inert" in msgDock) msgDock.inert = hide;
     if (hide && msgDock.classList.contains("open")) setMsgOpen(false);
+    if (hide) closeMsgUs();
   }
   function queueDock(){
     if (!dockTicking) { dockTicking = true; requestAnimationFrame(updateDock); }

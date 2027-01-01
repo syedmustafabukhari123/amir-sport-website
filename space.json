@@ -1,0 +1,8 @@
+{
+  "description": "Amir Sport sportswear manufacturer website homepage matching the supplied black and teal reference design.",
+  "entry": "index.html",
+  "name": "Amir Sport Website",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "amir-sport-website"
+}
