@@ -464,7 +464,7 @@ section{padding:clamp(56px,6.2vw,84px) 0}
 .design-card:active{transform:translateY(-2px) scale(.99)}
 .thumb:active{transform:scale(.96)}
 .quote-btn:active{transform:scale(.97)}
-.msg-btn:active{transform:scale(.94)}
+.ace-btn:active{transform:scale(.94)}
 .watch:active .play{transform:scale(.92)}
 .watch .play{transition:background .18s,border-color .18s,transform .18s var(--ease)}
 .card .go .icon{width:16px;height:16px}
@@ -1177,20 +1177,30 @@ html.preloading #preloader{
 }
 .msg-dock.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
-.ace-launcher{position:relative;display:flex;justify-content:flex-end}
-.msg-btn{
-  position:relative;display:inline-flex;align-items:flex-end;padding:0;color:#fff;
-  font-weight:800;font-size:15px;letter-spacing:.01em;
+.fab-wrap{position:relative;display:flex;flex-direction:column;align-items:flex-end}
+/* Ace floats above the Message Us button, PaceNexa-style: when the
+   options expand (or the chat opens) he shrinks away so the stack
+   never overlaps him */
+.ace-launcher{
+  position:absolute;right:2px;bottom:calc(100% + 4px);z-index:2;
+  display:flex;justify-content:flex-end;transform-origin:bottom right;
+  transition:opacity .38s var(--ease),transform .38s var(--ease),visibility .38s;
+}
+.msg-dock.fab-open .ace-launcher,.msg-dock.open .ace-launcher{
+  opacity:0;visibility:hidden;transform:translateY(10px) scale(.55);pointer-events:none;
+}
+.ace-btn{
+  position:relative;display:inline-flex;padding:0;color:#fff;
   transition:transform .25s var(--ease);
 }
-.msg-btn:hover{transform:translateY(-2px)}
-.msg-btn:active{transform:scale(.97)}
+.ace-btn:hover{transform:translateY(-2px)}
+.ace-btn:active{transform:scale(.97)}
 /* Ace — the Amir Sport robot mascot (user-supplied transparent cutout,
    assets/ace-mascot.webp): full figure floats/bobs/tilts over a soft
-   ground shadow; the label pill tucks in at his feet */
-.mascot-figure{position:relative;flex:none;width:78px;pointer-events:none}
+   ground shadow, standing over the Message Us button */
+.mascot-figure{position:relative;flex:none;width:92px;pointer-events:none}
 .mascot-figure::after{
-  content:"";position:absolute;left:50%;bottom:0;width:64px;height:11px;border-radius:50%;
+  content:"";position:absolute;left:50%;bottom:0;width:72px;height:12px;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(0,55,64,.45),rgba(0,55,64,0) 68%);
   animation:mascotShadow 3.2s ease-in-out infinite;
 }
@@ -1201,55 +1211,83 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 }
 @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-7px) rotate(1.6deg)}}
 @keyframes mascotShadow{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.9}50%{transform:translateX(-50%) scaleX(.78);opacity:.5}}
-.msg-btn .lbl{
-  position:relative;white-space:nowrap;margin-left:-16px;margin-bottom:9px;
-  padding:11px 18px 11px 23px;border-radius:999px;
-  background:linear-gradient(180deg,#0a1c21,var(--black));
-  border:1.5px solid rgba(25,211,224,.55);
-  box-shadow:0 16px 36px rgba(3,24,28,.34),0 0 22px rgba(0,183,197,.22),inset 0 1px 0 rgba(255,255,255,.14);
-  transition:border-color .2s;
+/* "Message Us" universal button, PaceNexa fab pattern in Amir
+   black/teal: a circular main button with a label pill beside it
+   expands upward into labelled circular icon options, staggered
+   from the bottom option up */
+.fab-options{display:none;flex-direction:column;align-items:flex-end;gap:10px;margin-bottom:12px}
+.msg-dock.fab-open .fab-options{display:flex}
+.fab-opt{display:flex;align-items:center;gap:10px;text-decoration:none;padding:0;text-align:left}
+.msg-dock.fab-open .fab-opt{animation:fabOptIn .28s var(--ease) both}
+.msg-dock.fab-open .fab-opt:nth-child(3){animation-delay:.02s}
+.msg-dock.fab-open .fab-opt:nth-child(2){animation-delay:.07s}
+.msg-dock.fab-open .fab-opt:nth-child(1){animation-delay:.12s}
+@keyframes fabOptIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.fab-opt-lbl{
+  background:#fff;color:var(--ink);font-weight:700;font-size:14px;line-height:1;
+  padding:10px 15px;border-radius:999px;white-space:nowrap;
+  border:1.5px solid rgba(0,183,197,.35);
+  box-shadow:0 6px 18px rgba(3,24,28,.22);
 }
-.msg-btn:hover .lbl{border-color:var(--teal-bright)}
-.msg-btn .dot{position:absolute;right:10px;bottom:44px;width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2.5px var(--black)}
-.msg-dock.open .msg-btn .dot{display:none}
-/* "Message Us" button directly under Ace — opens WhatsApp /
-   Messenger options above it; hidden while the chat panel is open
-   so the panel keeps its full height */
-.msg-us{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
-.msg-dock.open .msg-us{display:none}
-.msg-us-btn{
-  display:inline-flex;align-items:center;gap:8px;min-height:46px;
-  padding:11px 18px;border-radius:999px;color:#fff;
-  font-weight:800;font-size:14.5px;letter-spacing:.01em;white-space:nowrap;
-  background:linear-gradient(160deg,#0cc9d8,var(--teal) 60%,#009dab);
+.fab-opt-ic{
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  box-shadow:0 8px 22px rgba(3,24,28,.28);flex:none;
+  transition:filter .2s,transform .2s var(--ease);
+}
+.fab-opt-ic .icon{width:25px;height:25px}
+.fab-opt:hover .fab-opt-ic{filter:brightness(1.1);transform:scale(1.06)}
+.fab-opt:active .fab-opt-ic{transform:scale(.94)}
+.fab-opt .wa-ic{background:#25d366}
+.fab-opt .msg-ic{background:linear-gradient(135deg,#00b2ff,#006aff)}
+.fab-opt .bot-ic{
+  background:linear-gradient(160deg,#0cc9d8,var(--teal) 55%,var(--teal-dark));
   border:1.5px solid rgba(25,211,224,.65);
-  box-shadow:0 16px 36px rgba(3,24,28,.30),0 0 22px rgba(0,183,197,.25),inset 0 1px 0 rgba(255,255,255,.25);
-  transition:transform .25s var(--ease),background .2s;
 }
-.msg-us-btn:hover{transform:translateY(-2px)}
-.msg-us-btn:active{transform:scale(.97)}
-.msg-us-btn .icon{width:17px;height:17px;flex:none}
-.msg-us-btn .chev{width:13px;height:13px;transform:rotate(180deg);transition:transform .25s var(--ease)}
-.msg-us.open .msg-us-btn .chev{transform:none}
-.msg-us-options{display:flex;gap:8px}
-.msg-us-options[hidden]{display:none}
-.msg-us.open .msg-us-options{animation:msgUsIn .25s var(--ease) both}
-@keyframes msgUsIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
-.msg-us-opt{
-  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 16px;
-  border-radius:999px;color:#fff;font-weight:800;font-size:13.5px;white-space:nowrap;
-  box-shadow:0 14px 30px rgba(3,24,28,.28);
-  transition:transform .18s var(--ease),background .18s;
+.fab-main-row{display:flex;align-items:center;gap:10px}
+.fab-main-lbl{
+  background:linear-gradient(180deg,#0a1c21,var(--black));color:#fff;cursor:pointer;
+  font-weight:800;font-size:14.5px;line-height:1;padding:12px 18px;border-radius:999px;
+  border:1.5px solid rgba(25,211,224,.55);white-space:nowrap;
+  box-shadow:0 16px 36px rgba(3,24,28,.34),0 0 22px rgba(0,183,197,.22),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:opacity .22s var(--ease),transform .22s var(--ease),border-color .2s;
 }
-.msg-us-opt .icon{width:16px;height:16px;flex:none}
-.msg-us-opt.wa{background:#25d366}
-.msg-us-opt.wa:hover{background:#1eb856;transform:translateY(-1px)}
-.msg-us-opt.fb{background:#1877f2}
-.msg-us-opt.fb:hover{background:#0f65d8;transform:translateY(-1px)}
+.fab-main-lbl:hover{border-color:var(--teal-bright)}
+.msg-dock.fab-open .fab-main-lbl,.msg-dock.open .fab-main-lbl{
+  opacity:0;transform:translateX(6px);pointer-events:none;
+}
+.fab-main{
+  position:relative;width:58px;height:58px;min-height:58px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;flex:none;
+  background:linear-gradient(160deg,#0cc9d8,var(--teal) 55%,#009dab);
+  border:1.5px solid rgba(25,211,224,.7);
+  box-shadow:0 10px 26px rgba(0,140,155,.45);
+  animation:fabPulse 2.6s ease-in-out infinite;
+  transition:background .2s,transform .2s var(--ease);
+}
+.fab-main:hover{filter:brightness(1.07)}
+.fab-main:active{transform:scale(.94)}
+.msg-dock.fab-open .fab-main,.msg-dock.open .fab-main{
+  animation:none;filter:none;
+  background:linear-gradient(180deg,#0a1c21,var(--black));
+  border-color:rgba(25,211,224,.55);
+}
+.fab-main .icon{width:27px;height:27px;grid-area:1/1;transition:opacity .22s var(--ease),transform .3s var(--ease)}
+.fab-main .ic-close{opacity:0;transform:rotate(-90deg) scale(.6)}
+.msg-dock.fab-open .fab-main .ic-close,.msg-dock.open .fab-main .ic-close{opacity:1;transform:none}
+.msg-dock.fab-open .fab-main .ic-chat,.msg-dock.open .fab-main .ic-chat{opacity:0;transform:rotate(90deg) scale(.6)}
+.fab-main .dot{
+  position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;
+  background:#25d366;box-shadow:0 0 0 2.5px #fff;z-index:1;
+}
+.msg-dock.fab-open .fab-main .dot,.msg-dock.open .fab-main .dot{display:none}
+@keyframes fabPulse{
+  0%,100%{box-shadow:0 10px 26px rgba(0,140,155,.45),0 0 0 0 rgba(0,183,197,.45)}
+  50%{box-shadow:0 10px 26px rgba(0,140,155,.45),0 0 0 12px rgba(0,183,197,0)}
+}
 /* speech-bubble note beside Ace — pops in when the dock appears
    mid-page, hides while the chat is open, dismissible via its x */
 .ace-note{
-  position:absolute;right:96px;bottom:calc(100% + 12px);z-index:2;
+  position:absolute;right:80px;bottom:108px;z-index:2;
   width:max-content;max-width:198px;cursor:pointer;
   background:#fff;color:var(--ink);border:1.5px solid rgba(0,183,197,.45);
   border-radius:15px;padding:10px 30px 10px 14px;
@@ -1258,11 +1296,11 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   opacity:0;visibility:hidden;transform-origin:bottom right;
 }
 .ace-note::after{
-  content:"";position:absolute;right:30px;bottom:-7px;width:13px;height:13px;background:#fff;
-  border-right:1.5px solid rgba(0,183,197,.45);border-bottom:1.5px solid rgba(0,183,197,.45);
-  border-bottom-right-radius:3px;transform:rotate(45deg);
+  content:"";position:absolute;right:-7px;bottom:16px;width:13px;height:13px;background:#fff;
+  border-top:1.5px solid rgba(0,183,197,.45);border-right:1.5px solid rgba(0,183,197,.45);
+  border-top-right-radius:3px;transform:rotate(45deg);
 }
-.msg-dock.show:not(.open) .ace-note.on{
+.msg-dock.show:not(.open):not(.fab-open) .ace-note.on{
   visibility:visible;
   animation:aceNoteIn .45s var(--ease) .5s both,aceNoteBob 3.2s ease-in-out 1.3s infinite;
 }
@@ -1290,7 +1328,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   width:min(366px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);
   border-radius:22px;overflow:hidden;box-shadow:0 28px 60px rgba(3,24,28,.30);
   transform-origin:bottom right;display:flex;flex-direction:column;
-  height:min(580px,calc(100dvh - 118px));
+  height:min(580px,calc(100dvh - 104px));
 }
 .msg-dock.open .msg-panel{animation:msgPanelIn .28s var(--ease) both}
 @keyframes msgPanelIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
@@ -1429,16 +1467,12 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 }
 @media (max-width:680px){
   .msg-dock{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .msg-btn{padding:2px}
-  .mascot-figure{width:64px}
-  .mascot-figure::after{width:52px}
-  .msg-btn .lbl{display:none}
-  .msg-btn .dot{right:0;bottom:auto;top:8px;box-shadow:0 0 0 2.5px #fff}
-  .ace-note{right:38px;bottom:calc(100% + 10px);max-width:176px;padding:9px 28px 9px 12px;font-size:12.5px}
-  .ace-note::after{right:24px}
-  .msg-us-btn{min-height:44px;padding:10px 16px;font-size:14px}
-  .msg-us-opt{min-height:42px;padding:9px 14px;font-size:13px}
-  .msg-panel{width:calc(100vw - 28px);height:min(560px,calc(100dvh - 112px))}
+  .mascot-figure{width:76px}
+  .mascot-figure::after{width:60px}
+  .ace-note{right:66px;bottom:90px;max-width:172px;padding:9px 28px 9px 12px;font-size:12.5px}
+  .fab-main-lbl{padding:11px 16px;font-size:14px}
+  .fab-opt-lbl{padding:9px 14px;font-size:13.5px}
+  .msg-panel{width:calc(100vw - 28px);height:min(560px,calc(100dvh - 96px))}
   .contact-body{padding-bottom:104px}
   .contact-info{gap:12px}
   .contact-card{padding:16px 15px;min-height:128px}
@@ -1471,10 +1505,10 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .pre-a,.pre-cross,.pre-s{stroke-dashoffset:0}
   .pre-flame,.pre-name,.pre-tag{opacity:1}
   .pre-rule{transform:none}
-  .msg-dock,.msg-btn,.contact-card,.msg-us-btn,.msg-us-opt,.msg-us-btn .chev{transition:none}
-  .msg-dock.open .msg-panel,.msg-us.open .msg-us-options{animation:none}
+  .msg-dock,.ace-btn,.ace-launcher,.contact-card,.fab-main,.fab-main .icon,.fab-main-lbl,.fab-opt-ic{transition:none}
+  .msg-dock.open .msg-panel,.msg-dock.fab-open .fab-opt,.fab-main{animation:none}
   .mascot-figure img,.mascot-figure::after,.mascot-wrap img,.ace-note,.bubble,.bubble.typing i{animation:none}
-  .msg-dock.show:not(.open) .ace-note.on{opacity:1;transform:none}
+  .msg-dock.show:not(.open):not(.fab-open) .ace-note.on{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -1534,6 +1568,8 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4.5" height="7" rx="2"/><rect x="17" y="13.5" width="4.5" height="7" rx="2"/><path d="M19.5 20.5c0 1-1.6 1.8-4 1.8h-2"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.4-4.1-1L3 20l1.1-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.2 11.5h.01M12 11.5h.01M15.8 11.5h.01" stroke-width="2.8"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 6.5V4"/><circle cx="12" cy="3" r="1.1" fill="currentColor" stroke="none"/><rect x="4.5" y="6.5" width="15" height="12" rx="4"/><path d="M2.5 11v3M21.5 11v3"/><circle cx="9.2" cy="11.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.8" r="1.15" fill="currentColor" stroke="none"/><path d="M9.6 15.4h4.8"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.14.26.35.26.57l.05 1.78c.02.57.61.94 1.13.71l1.98-.87c.17-.08.37-.07.54-.01.88.3 1.83.46 2.9.46 5.64 0 10-4.13 10-9.7C22 6.13 17.64 2 12 2zm6 7.46-2.94 4.67c-.47.74-1.45.93-2.25.45l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.71-.64l2.94-4.67c.47-.74 1.45-.93 2.25-.45l2.34 1.75c.21.16.51.16.72 0l3.16-2.4c.42-.32.97.18.71.64z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6.5H13V15h2.6l.4-3.5h-3V9c0-.6.4-1 1-1z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
@@ -3036,11 +3072,12 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 </footer>
 
 
-<!-- floating chat dock: Ace, the robot mascot, opens the Amir Sport
-     chatbot, with a "Message Us" button under him opening WhatsApp /
-     Messenger options. Hidden over the hero and footer, shown
-     mid-page on every view, with a dismissible "How can I help
-     you?" note. -->
+<!-- floating chat dock, PaceNexa universal-chat pattern in Amir
+     black/teal: Ace the robot mascot stands over a circular
+     "Message Us" button that expands upward into labelled icon
+     options — Chat with Ace, Messenger, WhatsApp. Hidden over the
+     hero and footer, shown mid-page on every view, with a
+     dismissible "How can I help you?" note beside Ace. -->
 <div class="msg-dock" id="msgDock">
   <div class="msg-panel" id="msgPanel" role="dialog" aria-label="Chat with Ace, the Amir Sport assistant" hidden>
     <div class="chat-head">
@@ -3070,23 +3107,36 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       </button>
     </form>
   </div>
-  <div class="ace-launcher">
-    <div class="ace-note on" id="aceNote">
-      <span>How can I help you?</span>
-      <button class="ace-note-x" id="aceNoteX" type="button" aria-label="Dismiss note"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div class="fab-wrap">
+    <div class="ace-launcher">
+      <div class="ace-note on" id="aceNote">
+        <span>How can I help you?</span>
+        <button class="ace-note-x" id="aceNoteX" type="button" aria-label="Dismiss note"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <button class="ace-btn" id="aceBtn" type="button" aria-label="Chat with Ace, the Amir Sport assistant">
+        <span class="mascot-figure" aria-hidden="true"><img src="assets/ace-mascot.webp" alt="" width="460" height="771" /></span>
+      </button>
     </div>
-    <button class="msg-btn" id="msgBtn" type="button" aria-expanded="false" aria-controls="msgPanel" aria-label="Chat with Ace, the Amir Sport assistant">
-      <span class="mascot-figure" aria-hidden="true"><img src="assets/ace-mascot.webp" alt="" width="460" height="771" /></span><span class="lbl" id="msgBtnLbl">Chat with Ace</span><span class="dot" aria-hidden="true"></span>
-    </button>
-  </div>
-  <div class="msg-us" id="msgUs">
-    <div class="msg-us-options" id="msgUsOptions" hidden>
-      <a class="msg-us-opt wa" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20to%20ask%20about%20your%20custom%20sportswear.%20Please%20share%20details." target="_blank" rel="noopener" aria-label="Message Amir Sport on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
-      <a class="msg-us-opt fb" href="https://m.me/61577608780052" target="_blank" rel="noopener" aria-label="Message Amir Sport on Facebook Messenger"><svg class="icon" aria-hidden="true"><use href="#i-fb"/></svg>Messenger</a>
+    <div class="fab-options" id="fabOptions">
+      <button class="fab-opt" id="fabAce" type="button" aria-label="Chat with Ace, the Amir Sport assistant">
+        <span class="fab-opt-lbl">Chat with Ace</span>
+        <span class="fab-opt-ic bot-ic"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg></span>
+      </button>
+      <a class="fab-opt" href="https://m.me/61577608780052" target="_blank" rel="noopener" aria-label="Message Amir Sport on Facebook Messenger">
+        <span class="fab-opt-lbl">Messenger</span>
+        <span class="fab-opt-ic msg-ic"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg></span>
+      </a>
+      <a class="fab-opt" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20to%20ask%20about%20your%20custom%20sportswear.%20Please%20share%20details." target="_blank" rel="noopener" aria-label="Message Amir Sport on WhatsApp">
+        <span class="fab-opt-lbl">WhatsApp</span>
+        <span class="fab-opt-ic wa-ic"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg></span>
+      </a>
     </div>
-    <button class="msg-us-btn" id="msgUsBtn" type="button" aria-expanded="false" aria-controls="msgUsOptions">
-      <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Message Us</span><svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
-    </button>
+    <div class="fab-main-row">
+      <span class="fab-main-lbl" id="fabMainLbl" aria-hidden="true">Message Us</span>
+      <button class="fab-main" id="fabMain" type="button" aria-expanded="false" aria-controls="fabOptions" aria-label="Message Amir Sport — open chat options">
+        <svg class="icon ic-chat" aria-hidden="true"><use href="#i-chat"/></svg><svg class="icon ic-close" aria-hidden="true"><use href="#i-close"/></svg><span class="dot" aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -3540,26 +3590,38 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
      on every view. Answers come from the fixed topic set below;
      anything else hands over to WhatsApp — no invented prices/MOQ. */
   var msgDock = document.getElementById("msgDock");
-  var msgBtn = document.getElementById("msgBtn");
-  var msgBtnLbl = document.getElementById("msgBtnLbl");
+  var aceBtn = document.getElementById("aceBtn");
+  var fabMain = document.getElementById("fabMain");
+  var fabOptions = document.getElementById("fabOptions");
   var msgPanel = document.getElementById("msgPanel");
   var chatLog = document.getElementById("chatLog");
   var chatInput = document.getElementById("chatInput");
+  /* the circular main button carries three states — options closed,
+     options expanded (fab-open), chat panel open — and its icon,
+     label and aria stay in sync through here */
+  function syncFab(){
+    var fabOpen = msgDock.classList.contains("fab-open");
+    var chatOpen = msgDock.classList.contains("open");
+    fabMain.setAttribute("aria-expanded", fabOpen ? "true" : "false");
+    fabMain.setAttribute("aria-label", chatOpen ? "Close chat" :
+      fabOpen ? "Close chat options" : "Message Amir Sport — open chat options");
+  }
+  function setFab(open){
+    msgDock.classList.toggle("fab-open", open);
+    syncFab();
+  }
+  function closeFab(){ setFab(false); }
   function setMsgOpen(open){
     msgDock.classList.toggle("open", open);
     msgPanel.hidden = !open;
-    msgBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    msgBtn.setAttribute("aria-label", open ? "Close chat" :
-      "Chat with Ace, the Amir Sport assistant");
-    msgBtnLbl.textContent = open ? "Close chat" : "Chat with Ace";
-    if (open) closeMsgUs();
+    if (open) closeFab(); else syncFab();
     if (open) {
       chatLog.scrollTop = chatLog.scrollHeight;
       if (window.innerWidth > 680) chatInput.focus();
     }
   }
-  /* "How can I help you?" note — tapping it opens the chat; the x
-     dismisses it for the rest of the visit */
+  /* "How can I help you?" note — tapping it (or Ace himself) opens
+     the chat; the x dismisses it for the rest of the visit */
   var aceNote = document.getElementById("aceNote");
   try {
     if (sessionStorage.getItem("amir-ace-note-dismissed")) aceNote.classList.remove("on");
@@ -3570,50 +3632,43 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     aceNote.classList.remove("on");
     try { sessionStorage.setItem("amir-ace-note-dismissed", "1"); } catch (err) {}
   });
-  msgBtn.addEventListener("click", function(e){
+  aceBtn.addEventListener("click", function(e){
     e.stopPropagation();
-    setMsgOpen(!msgDock.classList.contains("open"));
+    setMsgOpen(true);
   });
+  /* main button (and its "Message Us" label pill) expands/collapses
+     the options; while the chat is open it closes the chat instead */
+  function toggleFabMain(e){
+    e.stopPropagation();
+    if (msgDock.classList.contains("open")) setMsgOpen(false);
+    else setFab(!msgDock.classList.contains("fab-open"));
+  }
+  fabMain.addEventListener("click", toggleFabMain);
+  document.getElementById("fabMainLbl").addEventListener("click", toggleFabMain);
+  /* picking an option collapses the stack; Chat with Ace opens the
+     chatbot panel */
+  document.getElementById("fabAce").addEventListener("click", function(){
+    setMsgOpen(true);
+  });
+  fabOptions.addEventListener("click", function(){ closeFab(); });
   document.getElementById("chatClose").addEventListener("click", function(){
     setMsgOpen(false);
-    msgBtn.focus();
+    fabMain.focus();
   });
+  /* outside tap / Escape close whichever layer is open */
   document.addEventListener("click", function(e){
-    if (msgDock.classList.contains("open") && !msgDock.contains(e.target)) setMsgOpen(false);
+    if (msgDock.contains(e.target)) return;
+    if (msgDock.classList.contains("open")) setMsgOpen(false);
+    else if (msgDock.classList.contains("fab-open")) closeFab();
   });
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && msgDock.classList.contains("open")) {
+    if (e.key !== "Escape") return;
+    if (msgDock.classList.contains("open")) {
       setMsgOpen(false);
-      msgBtn.focus();
-    }
-  });
-
-  /* "Message Us" button under Ace — toggles WhatsApp / Messenger
-     options; closes on outside tap, Escape, picking an option,
-     opening the chat, or the dock hiding over hero/footer */
-  var msgUs = document.getElementById("msgUs");
-  var msgUsBtn = document.getElementById("msgUsBtn");
-  var msgUsOptions = document.getElementById("msgUsOptions");
-  function closeMsgUs(){
-    msgUs.classList.remove("open");
-    msgUsOptions.hidden = true;
-    msgUsBtn.setAttribute("aria-expanded", "false");
-  }
-  msgUsBtn.addEventListener("click", function(e){
-    e.stopPropagation();
-    var open = !msgUs.classList.contains("open");
-    msgUs.classList.toggle("open", open);
-    msgUsOptions.hidden = !open;
-    msgUsBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  msgUsOptions.addEventListener("click", function(){ closeMsgUs(); });
-  document.addEventListener("click", function(e){
-    if (msgUs.classList.contains("open") && !msgUs.contains(e.target)) closeMsgUs();
-  });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && msgUs.classList.contains("open")) {
-      closeMsgUs();
-      msgUsBtn.focus();
+      fabMain.focus();
+    } else if (msgDock.classList.contains("fab-open")) {
+      closeFab();
+      fabMain.focus();
     }
   });
 
@@ -3769,7 +3824,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     msgDock.classList.toggle("show", !hide);
     if ("inert" in msgDock) msgDock.inert = hide;
     if (hide && msgDock.classList.contains("open")) setMsgOpen(false);
-    if (hide) closeMsgUs();
+    if (hide) closeFab();
   }
   function queueDock(){
     if (!dockTicking) { dockTicking = true; requestAnimationFrame(updateDock); }
