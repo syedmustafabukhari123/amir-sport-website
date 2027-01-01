@@ -956,33 +956,56 @@ html.js .view:not([hidden]) .contact-card:nth-child(4){animation-delay:.15s}
 html.js .view:not([hidden]) .contact-form-card{animation:viewUp .6s var(--ease) .1s both}
 html.js .view:not([hidden]) .contact-map-card{animation:viewUp .6s var(--ease) .18s both}
 
-/* ---------- preloader (first homepage landing only) ---------- */
+/* ---------- preloader: AS logo line-draw (first homepage landing only) ---------- */
 #preloader{display:none}
 html.preloading{overflow:hidden}
 html.preloading #preloader{
   display:flex;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;
-  background:
-    radial-gradient(560px 340px at 50% 42%,rgba(0,183,197,.20),rgba(0,183,197,0) 70%),
-    linear-gradient(160deg,#071114 0%,var(--black) 55%,#03282e 130%);
+  background:radial-gradient(640px 420px at 50% 44%,#07181d 0%,#030607 62%);
   color:#fff;transition:opacity .45s var(--ease),visibility .45s;
-  animation:preFailSafe .5s var(--ease) 3.4s forwards;
+  animation:preFailSafe .5s var(--ease) 2.7s forwards;
 }
-#preloader::before,#preloader::after{
-  content:"";position:absolute;top:-30%;height:170%;width:120px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(25,211,224,.28),rgba(0,183,197,.02));
-  transform:skewX(-18deg);
-}
-#preloader::before{right:12%}
-#preloader::after{right:calc(12% + 150px);width:44px;opacity:.6}
 @keyframes preFailSafe{to{opacity:0;visibility:hidden}}
 #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
-.pre-in{position:relative;z-index:1;text-align:center;padding:24px;width:min(420px,88vw)}
-.pre-logo{width:min(280px,68vw);height:auto;margin:0 auto;animation:preLogo .8s var(--ease) both}
-@keyframes preLogo{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-.pre-tag{margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#9fd8de;animation:preLogo .8s var(--ease) .12s both}
-.pre-bar{margin:30px auto 0;height:4px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
-.pre-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--teal-bright));transition:width .18s linear}
-.pre-pct{margin-top:12px;font-size:13px;font-weight:800;letter-spacing:.14em;color:#c9f2f6;font-variant-numeric:tabular-nums}
+.pre-in{position:relative;z-index:1;text-align:center;padding:24px;width:min(440px,90vw);
+  transition:transform .45s var(--ease),opacity .45s var(--ease)}
+#preloader.done .pre-in{transform:translateY(-14px) scale(.97);opacity:.55}
+/* teal bloom that swells behind the mark as the draw completes */
+.pre-in::before{
+  content:"";position:absolute;inset:-26% -18%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,183,197,.34),rgba(0,183,197,0) 72%);
+  opacity:0;animation:preBloom .7s var(--ease) .85s both;
+}
+@keyframes preBloom{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+.pre-mark{width:min(300px,72vw);height:auto;margin:0 auto;overflow:visible;
+  animation:preGlow .65s var(--ease) .88s both}
+@keyframes preGlow{
+  from{filter:drop-shadow(0 0 0 rgba(25,211,224,0))}
+  to{filter:drop-shadow(0 0 7px rgba(25,211,224,.75)) drop-shadow(0 0 28px rgba(0,183,197,.5))}
+}
+.pre-a,.pre-cross,.pre-s{fill:none;stroke-dasharray:100;stroke-dashoffset:100}
+.pre-a{stroke:#fff;stroke-width:31;stroke-linejoin:miter;stroke-linecap:butt;
+  animation:preDraw .42s cubic-bezier(.65,.05,.3,1) .04s forwards}
+.pre-cross{stroke:#fff;stroke-width:21;stroke-linecap:butt;
+  animation:preDraw .2s cubic-bezier(.65,.05,.3,1) .4s forwards}
+.pre-s{stroke:url(#preTeal);stroke-width:31;stroke-linecap:butt;
+  animation:preDraw .46s cubic-bezier(.65,.05,.3,1) .44s forwards}
+@keyframes preDraw{to{stroke-dashoffset:0}}
+.pre-flame{fill:var(--teal-bright);opacity:0;transform-box:fill-box;transform-origin:50% 100%;
+  animation:preFlame .35s var(--ease) .8s both}
+@keyframes preFlame{from{opacity:0;transform:scale(.35) translateY(10px)}to{opacity:1;transform:none}}
+.pre-name{margin-top:26px;font-size:clamp(30px,8vw,42px);line-height:1;font-weight:900;
+  animation:preName .48s var(--ease) .92s both}
+@keyframes preName{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pre-amir{color:var(--teal-bright);letter-spacing:.14em}
+.pre-sport{color:#fff;font-weight:600;letter-spacing:.34em;margin-left:.42em}
+.pre-rule{width:190px;height:2px;margin:18px auto 0;border-radius:999px;
+  background:linear-gradient(90deg,transparent,var(--teal-bright),transparent);
+  transform:scaleX(0);animation:preRule .45s var(--ease) 1.1s both}
+@keyframes preRule{to{transform:scaleX(1)}}
+.pre-tag{margin-top:15px;font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;
+  color:#8fb9bf;animation:preTag .4s var(--ease) 1.16s both}
+@keyframes preTag{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* ---------- floating message dock ---------- */
 .msg-dock{
@@ -1132,7 +1155,10 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .topbar .left{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  #preloader,.pre-logo,.pre-tag{animation:none}
+  #preloader,.pre-in::before,.pre-mark,.pre-a,.pre-cross,.pre-s,.pre-flame,.pre-name,.pre-rule,.pre-tag{animation:none}
+  .pre-a,.pre-cross,.pre-s{stroke-dashoffset:0}
+  .pre-flame,.pre-name,.pre-tag{opacity:1}
+  .pre-rule{transform:none}
   .msg-dock,.msg-btn,.contact-card{transition:none}
   .msg-dock.open .msg-panel{animation:none}
 }
@@ -1143,13 +1169,26 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
      the inline failsafe below removes it even if the main script fails -->
 <div id="preloader" aria-hidden="true">
   <div class="pre-in">
-    <img class="pre-logo" src="assets/logo-white.webp" alt="" width="938" height="320" />
+    <svg class="pre-mark" viewBox="0 0 360 270" role="presentation" focusable="false">
+      <defs>
+        <linearGradient id="preTeal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#19d3e0" />
+          <stop offset="1" stop-color="#009dab" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(24 0) skewX(-5)">
+        <path class="pre-a" pathLength="100" d="M42 240 L128 48 L206 240" />
+        <path class="pre-cross" pathLength="100" d="M66 176 L186 168" />
+        <path class="pre-s" pathLength="100" d="M306 88 C300 58 272 44 248 50 C222 56 208 76 214 98 C220 120 246 128 266 138 C290 150 302 168 294 196 C285 226 254 240 228 232 C206 225 194 206 198 186" />
+        <path class="pre-flame" d="M232 58 Q238 26 252 2 Q252 30 259 53 Z" />
+      </g>
+    </svg>
+    <div class="pre-name"><span class="pre-amir">AMIR</span><span class="pre-sport">SPORT</span></div>
+    <div class="pre-rule"></div>
     <div class="pre-tag">Premium Sportswear &amp; Equipment</div>
-    <div class="pre-bar"><i id="preBar"></i></div>
-    <div class="pre-pct" id="prePct">0%</div>
   </div>
 </div>
-<script>setTimeout(function(){var p=document.getElementById("preloader");if(p)p.remove();document.documentElement.classList.remove("preloading");},3400);</script>
+<script>setTimeout(function(){var p=document.getElementById("preloader");if(p)p.remove();document.documentElement.classList.remove("preloading");},2700);</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
@@ -2707,14 +2746,13 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* preloader — first homepage landing only (head script decides);
-     finishes fast once loaded, hard cap ~2.6s, never blocks content */
+  /* preloader — AS logo line-draw, first homepage landing only (head
+     script decides); lets the ~1.6s draw/name reveal play out once
+     loaded, hard cap ~2.05s, never blocks content */
   var preloaderActive = document.documentElement.classList.contains("preloading");
   var onPreloaderDone = [];
   if (preloaderActive) {
     var preEl = document.getElementById("preloader");
-    var preBar = document.getElementById("preBar");
-    var prePct = document.getElementById("prePct");
     var preStart = performance.now();
     var preLoaded = document.readyState === "complete";
     window.addEventListener("load", function(){ preLoaded = true; });
@@ -2722,24 +2760,20 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     function finishPreloader(){
       if (preDone) return;
       preDone = true;
-      if (preBar) preBar.style.width = "100%";
-      if (prePct) prePct.textContent = "100%";
+      document.documentElement.classList.remove("preloading");
+      if (preEl) {
+        preEl.classList.add("done");
+        setTimeout(function(){ preEl.remove(); }, 520);
+      }
+      /* hero entrance starts as the curtain lifts */
       setTimeout(function(){
-        document.documentElement.classList.remove("preloading");
-        if (preEl) {
-          preEl.classList.add("done");
-          setTimeout(function(){ preEl.remove(); }, 520);
-        }
         onPreloaderDone.forEach(function(fn){ fn(); });
-      }, 190);
+      }, 160);
     }
     (function tickPreloader(){
       if (preDone) return;
       var elapsed = performance.now() - preStart;
-      var pct = Math.min(92, Math.round(92 * (1 - Math.pow(1 - Math.min(elapsed / 1500, 1), 3))));
-      if (preBar) preBar.style.width = pct + "%";
-      if (prePct) prePct.textContent = pct + "%";
-      if ((preLoaded && elapsed > 1050) || elapsed > 2600) { finishPreloader(); return; }
+      if ((preLoaded && elapsed > 1620) || elapsed > 2050) { finishPreloader(); return; }
       requestAnimationFrame(tickPreloader);
     })();
   }
