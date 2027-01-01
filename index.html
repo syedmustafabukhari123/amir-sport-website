@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <link rel="preload" as="image" href="assets/hero-1.webp" media="(min-width:681px)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-1m.webp" media="(max-width:680px)" fetchpriority="high" />
-<script>(function(){var d=document.documentElement;var h=location.hash;var nonHome=h==="#contact"||/^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps)(\/|$)/.test(h);d.classList.add("hdr");if(!nonHome){d.classList.add("home-view");if(!h||h==="#top")d.classList.add("over-hero");}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");if(h&&h!=="#top")return;try{if(sessionStorage.getItem("amir-preloader-seen"))return;sessionStorage.setItem("amir-preloader-seen","1");}catch(e){}d.classList.add("preloading");})();</script>
+<script>(function(){var d=document.documentElement;var h=location.hash;var nonHome=h==="#contact"||/^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies)(\/|$)/.test(h);d.classList.add("hdr");if(!nonHome){d.classList.add("home-view");if(!h||h==="#top")d.classList.add("over-hero");}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");if(h&&h!=="#top")return;try{if(sessionStorage.getItem("amir-preloader-seen"))return;sessionStorage.setItem("amir-preloader-seen","1");}catch(e){}d.classList.add("preloading");})();</script>
 <title>Amir Sport — Premium Sportswear &amp; Equipment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -576,6 +576,8 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
   .sec-head .lines::before,.sec-head .lines::after{max-width:34px}
   .sec-head h2{font-size:29px;white-space:nowrap}
   .cards{grid-template-columns:1fr 1fr;gap:12px}
+  .cards .card:nth-child(9){grid-column:span 2;aspect-ratio:2/1}
+  .cards .card:nth-child(9) img{object-position:center 36%}
   .card{aspect-ratio:1/1}
   .card .card-in{padding:14px}
   .card .cat{font-size:14.5px}
@@ -729,22 +731,18 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
 .card-softball img{object-position:center}
 .card-baseball img{object-position:center}
 .card-basketball img{object-position:center}
-/* 8 homepage categories, all square tiles in one frame:
-   laptop 4 cols x 2 rows, tablet 3 cols with the last row of two centred,
-   phone 2 cols x 4 rows (see the 680px block) */
-@media (min-width:1025px){
-  .cards{grid-template-columns:repeat(4,1fr)}
-}
-@media (min-width:681px) and (max-width:1024px){
-  .cards{grid-template-columns:repeat(6,1fr)}
-  .cards .card{grid-column:span 2}
-  .cards .card:nth-child(7){grid-column:2/span 2}
+/* 9 homepage categories, all square tiles in one frame:
+   laptop and tablet 3 cols x 3 rows, phone 2 cols with the
+   ninth tile spanning the full width (see the 680px block) */
+@media (min-width:681px){
+  .cards{grid-template-columns:repeat(3,1fr)}
 }
 .card-sportswear img{object-position:center}
 .card-tracksuits img{object-position:center}
 .card-shorts img{object-position:center}
 .card-bags img{object-position:center}
 .card-caps img{object-position:center}
+.card-hoodies img{object-position:center}
 .view-square .design-grid{max-width:1120px;margin-left:auto;margin-right:auto}
 .view-square .design-media{background:#fff}
 .view-square .design-media .sku-tag{left:auto;right:14px}
@@ -996,6 +994,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     <symbol id="i-shorts" viewBox="0 0 24 24"><path d="M4 3.5h16l1.2 13.5a1 1 0 0 1-1 1.1h-6.4a1 1 0 0 1-1-.8L12 12l-.8 5.3a1 1 0 0 1-1 .8H3.8a1 1 0 0 1-1-1.1z"/><path d="M4.2 7.5h15.6"/></symbol>
     <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1.2 11a2 2 0 0 1-2 2.2H5.8a2 2 0 0 1-2-2.2z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
     <symbol id="i-cap" viewBox="0 0 24 24"><path d="M4 15.5a8 8 0 0 1 16 0z"/><path d="M2.5 15.5h19c.8 0 1.2 1 .6 1.6-.9 1-3.4 1.4-6.1 1.4H8c-2.7 0-5.2-.4-6.1-1.4-.6-.6-.2-1.6.6-1.6z"/><path d="M12 7.5v8"/></symbol>
+    <symbol id="i-hoodie" viewBox="0 0 24 24"><path d="M9 3.2a3.6 3.6 0 0 1 6 0l3.4 2.4a2 2 0 0 1 .6 1.6V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V7.2a2 2 0 0 1 .6-1.6z"/><path d="M9 3.2c0 2.1 1.3 3.4 3 3.4s3-1.3 3-3.4M9.4 21.5v-3.8l2.6-1.1 2.6 1.1v3.8"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
     <symbol id="i-plane" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
@@ -1052,6 +1051,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
           <a href="#shorts">Sports Shorts <svg class="icon"><use href="#i-arrow"/></svg></a>
           <a href="#bags">Sports Bags <svg class="icon"><use href="#i-arrow"/></svg></a>
           <a href="#caps">Caps &amp; Hats <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a href="#hoodies">Hoodies <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
       <a href="#about">About Us</a>
@@ -1081,6 +1081,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     <a href="#shorts">Sports Shorts <svg class="icon"><use href="#i-chev-r"/></svg></a>
     <a href="#bags">Sports Bags <svg class="icon"><use href="#i-chev-r"/></svg></a>
     <a href="#caps">Caps &amp; Hats <svg class="icon"><use href="#i-chev-r"/></svg></a>
+    <a href="#hoodies">Hoodies <svg class="icon"><use href="#i-chev-r"/></svg></a>
     </div>
     <a href="#about">About Us <svg class="icon"><use href="#i-chev-r"/></svg></a>
     <a href="#manufacturing">Manufacturing <svg class="icon"><use href="#i-chev-r"/></svg></a>
@@ -1133,7 +1134,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="lines"><h2>Explore Our Products</h2></div>
-        <p>Wide Range of Sports Products for Global Markets — 8 categories, 48 designs</p>
+        <p>Wide Range of Sports Products for Global Markets — 9 categories, 54 designs</p>
       </div>
       <div class="cards">
         <a class="card card-softball reveal" href="#softball" aria-label="Softball — view 6 designs">
@@ -1167,6 +1168,10 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <a class="card card-caps reveal" href="#caps" aria-label="Caps &amp; Hats — view 6 designs">
           <img src="assets/caps-as-cap-01-v4.webp" alt="AS-CAP-01 Beige Navy — Caps &amp; Hats design, beige premium dad cap with a large navy raised interlocked AS monogram embroidered on the front" width="1200" height="1200" loading="lazy" decoding="async" />
           <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-cap"/></svg>Caps &amp; Hats</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+        </a>
+        <a class="card card-hoodies reveal" href="#hoodies" aria-label="Hoodies — view 6 designs">
+          <img src="assets/hoodies-as-hod-01.webp" alt="AS-HOD-01 Midnight Teal — Hoodies design, black pullover hoodie with teal raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" />
+          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-hoodie"/></svg>Hoodies</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
         </a>
       </div>
     </div>
@@ -2006,6 +2011,105 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   </div>
 </section>
 
+<!-- Hoodies category view -->
+<section class="view view-square" id="view-category-hod" hidden aria-label="Hoodies category">
+  <div class="view-band">
+    <div class="wrap view-band-in">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="#top">Home</a><svg class="icon"><use href="#i-chev-r"/></svg>
+        <a href="#products">Products</a><svg class="icon"><use href="#i-chev-r"/></svg>
+        <b>Hoodies</b>
+      </nav>
+      <h1>Hood<span class="teal">ies</span></h1>
+      <p>Custom hoodies at wholesale prices, made in Sialkot. Six pullover designs — raglan sleeves with twin stripes, kangaroo pocket and bold arched AMIR SPORT chest lettering on a clean white frame — every colour, lettering and logo can be customised for your team or brand.</p>
+      <span class="count-chip"><i></i>6 Designs</span>
+    </div>
+  </div>
+  <div class="wrap cat-body">
+    <div class="design-grid">
+        <article class="design-card">
+          <a class="design-media" href="#hoodies/AS-HOD-01" aria-label="AS-HOD-01 Midnight Teal — view design">
+            <span class="sku-tag">AS-HOD-01</span>
+            <img src="assets/hoodies-as-hod-01.webp" alt="AS-HOD-01 Midnight Teal — Hoodies design, black pullover hoodie with teal raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-HOD-01 &middot; Hoodies</span>
+            <h3><a href="#hoodies/AS-HOD-01">Midnight Teal</a></h3>
+            <p>Black hoodie, teal sleeves, white lettering.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Hoodies%20design%20AS-HOD-01%20%28Midnight%20Teal%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#hoodies/AS-HOD-02" aria-label="AS-HOD-02 Arctic White — view design">
+            <span class="sku-tag">AS-HOD-02</span>
+            <img src="assets/hoodies-as-hod-02.webp" alt="AS-HOD-02 Arctic White — Hoodies design, white pullover hoodie with black raglan sleeves, twin teal sleeve stripes, black hood and kangaroo pocket, teal drawstrings and bold teal arched AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-HOD-02 &middot; Hoodies</span>
+            <h3><a href="#hoodies/AS-HOD-02">Arctic White</a></h3>
+            <p>White hoodie, black sleeves, teal lettering.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Hoodies%20design%20AS-HOD-02%20%28Arctic%20White%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#hoodies/AS-HOD-03" aria-label="AS-HOD-03 Teal Storm — view design">
+            <span class="sku-tag">AS-HOD-03</span>
+            <img src="assets/hoodies-as-hod-03.webp" alt="AS-HOD-03 Teal Storm — Hoodies design, deep teal pullover hoodie with black raglan sleeves, twin teal sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-HOD-03 &middot; Hoodies</span>
+            <h3><a href="#hoodies/AS-HOD-03">Teal Storm</a></h3>
+            <p>Teal hoodie, black sleeves, white lettering.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Hoodies%20design%20AS-HOD-03%20%28Teal%20Storm%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#hoodies/AS-HOD-04" aria-label="AS-HOD-04 Royal Classic — view design">
+            <span class="sku-tag">AS-HOD-04</span>
+            <img src="assets/hoodies-as-hod-04.webp" alt="AS-HOD-04 Royal Classic — Hoodies design, royal blue pullover hoodie with black raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-HOD-04 &middot; Hoodies</span>
+            <h3><a href="#hoodies/AS-HOD-04">Royal Classic</a></h3>
+            <p>Royal hoodie, black sleeves, white lettering.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Hoodies%20design%20AS-HOD-04%20%28Royal%20Classic%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#hoodies/AS-HOD-05" aria-label="AS-HOD-05 Crimson Strike — view design">
+            <span class="sku-tag">AS-HOD-05</span>
+            <img src="assets/hoodies-as-hod-05.webp" alt="AS-HOD-05 Crimson Strike — Hoodies design, crimson red pullover hoodie with black raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-HOD-05 &middot; Hoodies</span>
+            <h3><a href="#hoodies/AS-HOD-05">Crimson Strike</a></h3>
+            <p>Crimson hoodie, black sleeves, white lettering.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Hoodies%20design%20AS-HOD-05%20%28Crimson%20Strike%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#hoodies/AS-HOD-06" aria-label="AS-HOD-06 Charcoal Gold — view design">
+            <span class="sku-tag">AS-HOD-06</span>
+            <img src="assets/hoodies-as-hod-06.webp" alt="AS-HOD-06 Charcoal Gold — Hoodies design, charcoal pullover hoodie with black raglan sleeves, twin gold sleeve stripes, black hood and kangaroo pocket, gold drawstrings and bold gold arched AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-HOD-06 &middot; Hoodies</span>
+            <h3><a href="#hoodies/AS-HOD-06">Charcoal Gold</a></h3>
+            <p>Charcoal hoodie, gold lettering and stripes.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Hoodies%20design%20AS-HOD-06%20%28Charcoal%20Gold%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+    </div>
+    <div class="cat-note">
+      <div>
+        <h3>Your design, <span class="teal">our craft</span></h3>
+        <p>Share your own design or pick one above — any colour, with your lettering and logo. Send it on WhatsApp and get a wholesale quote with MOQ and delivery time.</p>
+      </div>
+      <a class="btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20custom%20Hoodies.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
 <!-- Sportswear design detail view -->
 <section class="view" id="view-detail" hidden aria-label="Design detail">
   <div class="wrap detail-body">
@@ -2108,6 +2212,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
                 <option>Sports Shorts</option>
                 <option>Sports Bags</option>
                 <option>Caps &amp; Hats</option>
+                <option>Hoodies</option>
               </select>
             </div>
             <div class="field">
@@ -2175,6 +2280,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <li><a href="#shorts"><svg class="icon"><use href="#i-chev-r"/></svg>Sports Shorts</a></li>
         <li><a href="#bags"><svg class="icon"><use href="#i-chev-r"/></svg>Sports Bags</a></li>
         <li><a href="#caps"><svg class="icon"><use href="#i-chev-r"/></svg>Caps &amp; Hats</a></li>
+        <li><a href="#hoodies"><svg class="icon"><use href="#i-chev-r"/></svg>Hoodies</a></li>
       </ul>
     </div>
     <div class="news">
@@ -2560,6 +2666,13 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     { label:"AS-CAP-04 Midnight Teal", hint:"Black and teal cap", href:"#caps/AS-CAP-04", design:true, keys:"cap hat headwear dad cap as-cap-04 midnight teal black teal monogram" },
     { label:"AS-CAP-05 Teal White", hint:"Teal cap", href:"#caps/AS-CAP-05", design:true, keys:"cap hat headwear dad cap as-cap-05 teal white monogram" },
     { label:"AS-CAP-06 Charcoal Gold", hint:"Charcoal and gold cap", href:"#caps/AS-CAP-06", design:true, keys:"cap hat headwear dad cap as-cap-06 charcoal gold black monogram" },
+    { label:"Hoodies", hint:"6 pullover hoodie designs", href:"#hoodies", keys:"hoodies hoodie pullover fleece kangaroo pocket winter designs" },
+    { label:"AS-HOD-01 Midnight Teal", hint:"Black and teal hoodie", href:"#hoodies/AS-HOD-01", design:true, keys:"hoodie pullover fleece as-hod-01 midnight teal" },
+    { label:"AS-HOD-02 Arctic White", hint:"White and black hoodie", href:"#hoodies/AS-HOD-02", design:true, keys:"hoodie pullover fleece as-hod-02 arctic white" },
+    { label:"AS-HOD-03 Teal Storm", hint:"Teal and black hoodie", href:"#hoodies/AS-HOD-03", design:true, keys:"hoodie pullover fleece as-hod-03 teal storm" },
+    { label:"AS-HOD-04 Royal Classic", hint:"Royal blue hoodie", href:"#hoodies/AS-HOD-04", design:true, keys:"hoodie pullover fleece as-hod-04 royal classic" },
+    { label:"AS-HOD-05 Crimson Strike", hint:"Crimson hoodie", href:"#hoodies/AS-HOD-05", design:true, keys:"hoodie pullover fleece as-hod-05 crimson strike" },
+    { label:"AS-HOD-06 Charcoal Gold", hint:"Charcoal and gold hoodie", href:"#hoodies/AS-HOD-06", design:true, keys:"hoodie pullover fleece as-hod-06 charcoal gold" },
     { label:"About Amir Sport", hint:"Your manufacturing partner", href:"#about", keys:"about company partner" },
     { label:"Manufacturing", hint:"Inside our factory", href:"#manufacturing", keys:"manufacturing factory production private label custom" },
     { label:"Quality Assurance", hint:"Standards you can trust", href:"#quality", keys:"quality assurance standards shipping support" },
@@ -2755,7 +2868,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     });
   }
 
-  /* ---------- Category / design routing (all 8 categories, 48 designs) ----------
+  /* ---------- Category / design routing (all 9 categories, 54 designs) ----------
      #softball              -> category grid (opens instantly at top)
      #softball/AS-SFB-01    -> design detail
      #baseball[/AS-BSB-01]  -> same pattern for Baseball
@@ -2766,6 +2879,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
      #shorts[/AS-SHT-01]    -> same pattern for Sports Shorts
      #bags[/AS-BAG-01]      -> same pattern for Sports Bags
      #caps[/AS-CAP-01]      -> same pattern for Caps & Hats
+     #hoodies[/AS-HOD-01]   -> same pattern for Hoodies
      Browser Back returns to the previous view at its saved scroll. */
   var CATS = {
     softball: {
@@ -2987,6 +3101,34 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
           alt:"AS-CAP-06 Charcoal Gold — Caps & Hats design, charcoal premium dad cap with a black brim and a large gold raised interlocked AS monogram embroidered on the front",
           desc:"Charcoal premium unstructured dad cap with a black curved brim and a large gold raised interlocked AS monogram embroidered on the front — a premium finish for championship teams. Colours and embroidered monogram fully customisable." }
       ]
+    },
+    hoodies: {
+      label: "Hoodies", imgPrefix: "assets/hoodies-", imgSuffix: ".webp",
+      imgW: 2048, imgH: 2048, square: true,
+      catLine: "Hoodies \u00b7 Pullover hoodie with kangaroo pocket \u00b7 Made in Sialkot, Pakistan",
+      fabric: "Cotton-polyester fleece style fabric (market-standard starting point \u2014 fabric options confirmed on quote)",
+      custom: "Your colours, chest lettering and logo \u2014 full custom design",
+      relatedSub: "Same catalogue frame \u2014 pullover hoodie on clean white, six colourways \u2014 tap any design to view it.",
+      designs: [
+        { sku:"AS-HOD-01", name:"Midnight Teal",
+          alt:"AS-HOD-01 Midnight Teal — Hoodies design, black pullover hoodie with teal raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering",
+          desc:"Black pullover hoodie with teal raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT lettering across the chest — the signature Amir Sport colourway. Colours, lettering and logo fully customisable." },
+        { sku:"AS-HOD-02", name:"Arctic White",
+          alt:"AS-HOD-02 Arctic White — Hoodies design, white pullover hoodie with black raglan sleeves, twin teal sleeve stripes, black hood and kangaroo pocket, teal drawstrings and bold teal arched AMIR SPORT chest lettering",
+          desc:"White pullover hoodie with black raglan sleeves, twin teal sleeve stripes, black hood and kangaroo pocket, teal drawstrings and bold teal arched AMIR SPORT lettering across the chest — a clean, classic look for any team. Colours, lettering and logo fully customisable." },
+        { sku:"AS-HOD-03", name:"Teal Storm",
+          alt:"AS-HOD-03 Teal Storm — Hoodies design, deep teal pullover hoodie with black raglan sleeves, twin teal sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering",
+          desc:"Deep teal pullover hoodie with black raglan sleeves, twin teal sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT lettering across the chest — a high-energy design that stands out. Colours, lettering and logo fully customisable." },
+        { sku:"AS-HOD-04", name:"Royal Classic",
+          alt:"AS-HOD-04 Royal Classic — Hoodies design, royal blue pullover hoodie with black raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering",
+          desc:"Royal blue pullover hoodie with black raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT lettering across the chest — the timeless USA varsity style. Colours, lettering and logo fully customisable." },
+        { sku:"AS-HOD-05", name:"Crimson Strike",
+          alt:"AS-HOD-05 Crimson Strike — Hoodies design, crimson red pullover hoodie with black raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering",
+          desc:"Crimson red pullover hoodie with black raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT lettering across the chest — an aggressive, match-day ready look. Colours, lettering and logo fully customisable." },
+        { sku:"AS-HOD-06", name:"Charcoal Gold",
+          alt:"AS-HOD-06 Charcoal Gold — Hoodies design, charcoal pullover hoodie with black raglan sleeves, twin gold sleeve stripes, black hood and kangaroo pocket, gold drawstrings and bold gold arched AMIR SPORT chest lettering",
+          desc:"Charcoal pullover hoodie with black raglan sleeves, twin gold sleeve stripes, black hood and kangaroo pocket, gold drawstrings and bold gold arched AMIR SPORT lettering across the chest — a premium finish for championship teams. Colours, lettering and logo fully customisable." }
+      ]
     }
   };
   var homeMain = document.querySelector("main");
@@ -2998,7 +3140,8 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     tracksuits: document.getElementById("view-category-trk"),
     shorts: document.getElementById("view-category-sht"),
     bags: document.getElementById("view-category-bag"),
-    caps: document.getElementById("view-category-cap")
+    caps: document.getElementById("view-category-cap"),
+    hoodies: document.getElementById("view-category-hod")
   };
   var detailView = document.getElementById("view-detail");
   var contactView = document.getElementById("view-contact");
@@ -3100,7 +3243,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   }
   /* render from a hash; restoreY = saved scroll for Back/Forward, else top */
   function applyRoute(hash, restoreY){
-    var m = /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps)(?:\/([A-Z]{2}-[A-Z]{3}-\d\d))?$/.exec(hash || "");
+    var m = /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies)(?:\/([A-Z]{2}-[A-Z]{3}-\d\d))?$/.exec(hash || "");
     if (m && m[2] && designBySku(m[1], m[2]) >= 0) {
       renderDetail(m[1], designBySku(m[1], m[2]));
       showView("detail", m[1]);
