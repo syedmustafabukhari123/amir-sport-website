@@ -527,47 +527,212 @@ section{padding:clamp(56px,6.2vw,84px) 0}
 .cta p{margin-top:18px;font-size:clamp(15.5px,1.75vw,19px);font-weight:500;line-height:1.55;color:#e6f4f5;max-width:500px}
 .cta .btn{margin-top:34px;align-self:flex-start}
 
-/* ---------- footer ---------- */
-footer{background:var(--black);color:#c9d8db}
+/* ---------- footer ----------
+   Premium black/teal footer in the Amir slash language: diagonal
+   pinstripes + teal glow, a ghost AMIR outline behind the columns,
+   slash-bar headings, numbered categories, glass contact rows and a
+   Stay Updated band with Ace. Four balanced columns on laptop
+   (brand / quick links / categories / contact), newsletter as a
+   horizontal band underneath so no column towers over the rest. */
+footer{
+  position:relative;overflow:hidden;color:#c9d8db;
+  background:
+    radial-gradient(740px 350px at 88% -6%,rgba(25,211,224,.20),transparent 60%),
+    radial-gradient(580px 310px at 2% 112%,rgba(0,183,197,.13),transparent 60%),
+    repeating-linear-gradient(135deg,rgba(25,211,224,.030) 0 1px,transparent 1px 15px),
+    linear-gradient(180deg,#07181d 0%,#05090b 46%,#030607 100%);
+  border-top:1px solid rgba(25,211,224,.45);
+  box-shadow:0 -18px 44px rgba(0,0,0,.45);
+}
+footer::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:2;
+  background:linear-gradient(90deg,var(--teal-dark),var(--teal) 26%,var(--teal-bright) 52%,var(--teal) 78%,var(--teal-dark));
+  box-shadow:0 3px 20px rgba(25,211,224,.55);
+}
+footer::after{
+  content:"AMIR";position:absolute;right:-.04em;bottom:34px;z-index:0;pointer-events:none;
+  font-size:clamp(96px,13.5vw,196px);font-weight:900;font-style:italic;letter-spacing:.01em;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(25,211,224,.11);
+}
 .footer-grid{
-  display:grid;grid-template-columns:1.35fr .7fr .8fr 1.25fr;gap:clamp(28px,4vw,64px);align-items:start;
-  padding-top:clamp(54px,5.5vw,72px);padding-bottom:clamp(42px,4.5vw,56px);
+  position:relative;z-index:1;display:grid;align-items:start;
+  grid-template-columns:1.28fr .62fr 1.38fr 1.08fr;
+  grid-template-areas:"brand quick cats contact" "stay stay stay stay";
+  gap:34px clamp(28px,3.2vw,52px);
+  padding-top:clamp(48px,5vw,64px);padding-bottom:clamp(36px,4vw,48px);
 }
-.footer-logo img{height:66px;width:auto}
-.footer-tag{margin-top:20px;font-weight:600;font-size:14.5px;color:#e8f2f3}
-.footer-contact{margin-top:14px;font-size:14.5px;line-height:2}
-.footer-contact a:hover{color:#fff}
-footer h3{color:#fff;font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:16px}
-.footer-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.footer-links a{display:inline-flex;align-items:center;gap:8px;padding:7px 0;font-weight:500;font-size:15px;min-height:38px;transition:color .18s,transform .2s var(--ease)}
-.footer-links a .icon{width:13px;height:13px;color:var(--teal-bright)}
-.footer-links a:hover{color:#fff;transform:translateX(3px)}
-.news p{font-size:14.5px;line-height:1.6}
-.news-form{display:flex;margin-top:16px;background:#fff;border-radius:12px;overflow:hidden;max-width:380px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
-.news-form:focus-within{box-shadow:0 0 0 3px rgba(0,183,197,.45)}
+.f-brand{grid-area:brand}.f-quick{grid-area:quick}.f-cats{grid-area:cats}
+.f-contact{grid-area:contact}.news{grid-area:stay}
+.foot-h{
+  display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:18px;
+  font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+}
+.foot-h::before{
+  content:"";flex:none;width:7px;height:18px;transform:skewX(-18deg);
+  background:linear-gradient(180deg,var(--teal-bright),var(--teal));
+  box-shadow:0 0 14px rgba(25,211,224,.65);
+}
+.footer-logo{display:inline-block;padding:2px 0}
+.footer-logo img{height:62px;width:auto;filter:drop-shadow(0 6px 22px rgba(25,211,224,.28))}
+.foot-about{margin-top:18px;max-width:35ch;font-size:15px;line-height:1.65;color:#b9cdd1}
+.foot-about b{color:#fff}
+.foot-stats{
+  display:flex;margin-top:22px;border:1px solid rgba(25,211,224,.24);border-radius:14px;
+  background:rgba(25,211,224,.05);overflow:hidden;
+}
+.foot-stats>div{flex:1;padding:12px 14px;text-align:center}
+.foot-stats>div+div{border-left:1px solid rgba(25,211,224,.16)}
+.foot-stats b{display:block;font-size:21px;font-weight:900;font-style:italic;color:var(--teal-bright);line-height:1.1}
+.foot-stats span{display:block;margin-top:3px;font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#93aeb4}
+.foot-links{list-style:none;margin:0;padding:0}
+.foot-links a{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:43px;
+  padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.07);
+  font-weight:600;font-size:15px;transition:color .18s,padding-left .22s var(--ease);
+}
+.foot-links li:last-child a{border-bottom:0}
+.foot-links a .icon{width:14px;height:14px;color:var(--teal-bright);opacity:.55;transition:opacity .18s,transform .22s var(--ease)}
+.foot-links a:hover{color:#fff;padding-left:8px}
+.foot-links a:hover .icon{opacity:1;transform:translateX(3px)}
+.foot-links a.foot-quote{color:var(--teal-bright);font-weight:800}
+.foot-links a.foot-quote .icon{opacity:1}
+.foot-cats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+.foot-cats a{
+  display:flex;align-items:center;gap:9px;min-height:41px;margin:0 -8px;padding:8px;
+  border-radius:9px;font-weight:600;font-size:14.5px;white-space:nowrap;
+  transition:color .18s,background .18s,transform .22s var(--ease);
+}
+.foot-cats .no{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--teal-bright)}
+.foot-cats a:hover{color:#fff;background:rgba(25,211,224,.09);transform:translateX(3px)}
+.foot-viewall{
+  display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;min-height:36px;
+  color:var(--teal-bright);font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+.foot-viewall .icon{width:14px;height:14px;transition:transform .22s var(--ease)}
+.foot-viewall:hover{color:#fff}
+.foot-viewall:hover .icon{transform:translateX(4px)}
+.f-rows{display:flex;flex-direction:column;gap:10px;font-style:normal}
+.f-row{
+  display:flex;align-items:center;gap:13px;padding:11px 13px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.028);
+  transition:border-color .18s,background .18s,transform .22s var(--ease),box-shadow .22s var(--ease);
+}
+a.f-row:hover{
+  border-color:rgba(25,211,224,.55);background:rgba(25,211,224,.08);
+  transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.35),0 0 0 1px rgba(25,211,224,.12);
+}
+.f-row .ic{
+  flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--teal-bright);
+  background:linear-gradient(145deg,rgba(25,211,224,.24),rgba(0,183,197,.07));
+}
+.f-row .ic .icon{width:18px;height:18px}
+.f-row .cl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8fb0b6}
+.f-row .val{display:block;font-weight:700;font-size:15px;line-height:1.32;color:#fff;overflow-wrap:anywhere}
+.f-row small{display:block;font-size:12.5px;color:#93aeb4}
+/* Stay Updated band — honest WhatsApp route, no fake subscribe */
+.news{
+  position:relative;overflow:hidden;display:grid;align-items:center;
+  grid-template-columns:1.02fr 1.5fr auto;grid-template-areas:"tx form ace";
+  gap:clamp(20px,3vw,44px);padding:26px clamp(20px,2.6vw,34px);
+  border:1px solid rgba(25,211,224,.30);border-radius:20px;
+  background:linear-gradient(100deg,rgba(0,183,197,.15),rgba(25,211,224,.04) 55%,rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px rgba(0,0,0,.30);
+}
+.news::before{
+  content:"";position:absolute;top:-45%;right:15%;width:110px;height:200%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(25,211,224,.16),rgba(0,183,197,.02));transform:skewX(-18deg);
+}
+footer .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.news-tx{grid-area:tx;position:relative;z-index:1}
+.news-tx .foot-h{margin-bottom:8px}
+.news-tx p{font-size:14.5px;line-height:1.6;color:#b9cdd1}
+.news-form-wrap{grid-area:form;position:relative;z-index:1}
+.news-form{display:flex;gap:10px}
 .news-form input{
-  flex:1;min-width:0;border:0;outline:0;padding:13px 16px;font:inherit;font-size:14.5px;color:var(--ink);min-height:48px;
+  flex:1;min-width:0;min-height:52px;padding:13px 16px;font:inherit;font-size:15px;color:#fff;
+  background:rgba(3,20,24,.72);border:1px solid rgba(25,211,224,.35);border-radius:12px;outline:0;
+  transition:border-color .18s,box-shadow .18s;
 }
-.news-form button{
-  flex:none;width:54px;background:var(--teal);color:#fff;display:grid;place-items:center;transition:background .18s;
+.news-form input::placeholder{color:#7e9aa0}
+.news-form input:focus{border-color:var(--teal-bright);box-shadow:0 0 0 3px rgba(0,183,197,.35)}
+.news-btn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;
+  padding:0 30px;color:#03282e;font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--teal),#0cc9d8);
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+  transition:filter .18s,transform .22s var(--ease);
 }
-.news-form button:hover{background:#009dab}
-.news-note{margin-top:9px;font-size:12.5px;color:#8fa8ad;white-space:nowrap}
-.socials{display:flex;gap:12px;margin-top:18px}
-.socials a{
-  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;
-  border:1.5px solid #2b3f45;transition:.18s;
+.news-btn .icon{width:18px;height:18px}
+.news-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.news-error{margin-top:8px;font-size:13px;font-weight:700;color:#ff9d9d}
+.news-msg{margin-top:8px;font-size:13px;font-weight:700;color:var(--teal-bright)}
+.news-alt{margin-top:6px;font-size:13px;color:#93aeb4}
+.news-alt a{color:#c9f2f6;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.news-alt a:hover{color:#fff}
+.foot-ace{grid-area:ace;position:relative;z-index:1;display:flex;align-items:flex-end;gap:12px}
+.foot-ace img{height:134px;width:auto;filter:drop-shadow(0 10px 24px rgba(25,211,224,.35))}
+.ace-say{
+  max-width:132px;margin-bottom:34px;padding:10px 13px;border-radius:14px 14px 14px 4px;
+  background:#fff;color:var(--ink);font-size:13.5px;font-weight:800;line-height:1.35;
+  box-shadow:0 12px 26px rgba(0,0,0,.35);
 }
-.socials a:hover{background:var(--teal);border-color:var(--teal)}
-.socials .icon{width:18px;height:18px}
-.footer-bottom{border-top:1px solid #1b2a2f}
+.footer-bottom{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.38)}
 .footer-bottom .wrap{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  padding-top:20px;padding-bottom:24px;font-size:13.5px;color:#9db4b9;
+  display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;
+  padding-top:18px;padding-bottom:20px;font-size:13.5px;color:#93aeb4;
 }
+.footer-bottom b{color:#d7e7ea;font-weight:700}
 .footer-bottom .heart{color:#e5484d}
-.footer-bottom a{padding:4px 0}
-.footer-bottom a:hover{color:#fff}
+.to-top{
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:9px 20px;
+  color:#c9f2f6;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid rgba(25,211,224,.42);background:rgba(25,211,224,.08);
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  transition:background .18s,color .18s;
+}
+.to-top .icon{width:14px;height:14px;transform:rotate(-90deg)}
+.to-top:hover{background:var(--teal);color:#03282e}
+@media (max-width:1120px){
+  .footer-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-areas:"brand quick" "cats contact" "stay stay";
+    gap:40px clamp(26px,4vw,48px);
+  }
+}
+@media (max-width:920px){
+  .news{grid-template-columns:1fr auto;grid-template-areas:"tx ace" "form form";row-gap:18px}
+  .foot-ace img{height:112px}
+  .ace-say{margin-bottom:26px}
+}
+@media (max-width:680px){
+  .footer-grid{
+    grid-template-columns:1fr;grid-template-areas:"brand" "quick" "cats" "contact" "stay";
+    gap:36px;padding-top:44px;padding-bottom:34px;
+  }
+  footer::after{font-size:88px;bottom:150px}
+  .footer-logo img{height:56px}
+  .foot-about{max-width:none}
+  .f-quick .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  .f-quick .foot-links li:nth-last-child(2) a{border-bottom:0}
+  .foot-cats{gap:2px 12px}
+  .foot-cats a{font-size:14px}
+  .news{padding:22px 18px;column-gap:14px}
+  .news-tx .foot-h{white-space:nowrap}
+  .foot-ace{gap:8px}
+  .foot-ace img{height:92px}
+  .ace-say{max-width:96px;margin-bottom:20px;padding:8px 10px;font-size:12px}
+  .footer-bottom .wrap{flex-direction:column;justify-content:center;text-align:center}
+}
+@media (max-width:560px){
+  .news-form{flex-direction:column}
+  .news-btn{width:100%}
+  .foot-stats>div{padding:11px 8px}
+  .foot-stats b{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  .foot-links a,.foot-links a .icon,.foot-cats a,.foot-viewall .icon,
+  a.f-row,.news-btn,.to-top{transition:none}
+}
 
 /* ---------- search overlay & modal ---------- */
 .overlay{
@@ -673,7 +838,6 @@ html.js .about-media.reveal.in img{animation:mediaSettle 1.3s var(--ease) both}
   .about-grid{grid-template-columns:1fr 1fr;min-height:0}
   .about-media{grid-row:span 2;min-height:0}
   .about-points{padding:8px var(--pad) 56px clamp(24px,3.4vw,52px)}
-  .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:920px){
   .trust-grid{grid-template-columns:1fr 1fr}
@@ -753,10 +917,6 @@ html.js .about-media.reveal.in img{animation:mediaSettle 1.3s var(--ease) both}
   .cta-in{min-height:520px;justify-content:flex-start;padding-top:52px}
   .cta-bg{object-position:70% center}
   .cta::before{background:linear-gradient(180deg,rgba(3,52,59,.97) 0%,rgba(3,70,78,.86) 42%,rgba(3,60,68,.2) 76%,rgba(3,40,46,.06) 100%)}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:36px 22px}
-  .footer-brand,.news{grid-column:span 2}
-  .news-note{white-space:normal}
-  .footer-bottom .wrap{justify-content:center;text-align:center}
   .overlay{padding-top:76px}
   .search-box{padding:20px}
 }
@@ -2750,61 +2910,91 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 <!-- footer -->
 <footer id="siteFooter">
   <div class="wrap footer-grid">
-    <div class="footer-brand">
+    <div class="f-brand">
       <a class="footer-logo" href="#top" aria-label="Amir Sport — back to top">
         <img src="assets/logo-white.webp" alt="Amir Sport" width="938" height="320" loading="lazy" decoding="async" />
       </a>
-      <p class="footer-tag">Sportswear &nbsp;&bull;&nbsp; Sports Equipment &nbsp;&bull;&nbsp; Global Export</p>
-      <p class="footer-contact">
-        <a href="mailto:info@amirsport.com">info@amirsport.com</a><br />
-        <a href="https://wa.me/923193466806" target="_blank" rel="noopener">WhatsApp: +92 319 3466806</a><br />
-        <span style="display:inline-flex;align-items:center;gap:6px"><svg class="icon" style="width:15px;height:15px;color:var(--teal-bright)"><use href="#i-pin"/></svg>Sialkot, Punjab, Pakistan</span>
-      </p>
+      <p class="foot-about"><b>Amir Sport</b> is a Sialkot-based manufacturer of custom sportswear, equipment and accessories — premium quality, strict quality control and on-time delivery for brands worldwide.</p>
+      <div class="foot-stats" aria-label="Amir Sport at a glance">
+        <div><b>10</b><span>Categories</span></div>
+        <div><b>60</b><span>Designs</span></div>
+        <div><b>Global</b><span>Export &amp; Shipping</span></div>
+      </div>
     </div>
-    <div>
-      <h3>Quick Links</h3>
-      <ul class="footer-links">
-        <li><a href="#top"><svg class="icon"><use href="#i-chev-r"/></svg>Home</a></li>
-        <li><a href="#products"><svg class="icon"><use href="#i-chev-r"/></svg>Products</a></li>
-        <li><a href="#about"><svg class="icon"><use href="#i-chev-r"/></svg>About Us</a></li>
-        <li><a href="#contact"><svg class="icon"><use href="#i-chev-r"/></svg>Contact</a></li>
+    <nav class="f-quick" aria-label="Footer quick links">
+      <h3 class="foot-h">Quick Links</h3>
+      <ul class="foot-links">
+        <li><a href="#top">Home <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#products">Products <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#about">About Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#quality">Quality <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="foot-quote" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20custom%20sportswear.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener">Get a Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       </ul>
-    </div>
-    <div>
-      <h3>Our Products</h3>
-      <ul class="footer-links">
-        <li><a href="#hoodies"><svg class="icon"><use href="#i-chev-r"/></svg>Hoodies</a></li>
-        <li><a href="#tracksuits"><svg class="icon"><use href="#i-chev-r"/></svg>Tracksuits</a></li>
-        <li><a href="#softball"><svg class="icon"><use href="#i-chev-r"/></svg>Softball</a></li>
-        <li><a href="#baseball"><svg class="icon"><use href="#i-chev-r"/></svg>Baseball</a></li>
-        <li><a href="#basketball"><svg class="icon"><use href="#i-chev-r"/></svg>Basketball</a></li>
-        <li><a href="#sportswear"><svg class="icon"><use href="#i-chev-r"/></svg>Sportswear</a></li>
-        <li><a href="#shorts"><svg class="icon"><use href="#i-chev-r"/></svg>Sports Shorts</a></li>
-        <li><a href="#bags"><svg class="icon"><use href="#i-chev-r"/></svg>Sports Bags</a></li>
-        <li><a href="#caps"><svg class="icon"><use href="#i-chev-r"/></svg>Caps &amp; Hats</a></li>
-        <li><a href="#leather"><svg class="icon"><use href="#i-chev-r"/></svg>Leather Wear</a></li>
+    </nav>
+    <nav class="f-cats" aria-label="Footer categories">
+      <h3 class="foot-h">Categories</h3>
+      <ul class="foot-cats">
+        <li><a href="#hoodies"><span class="no">01</span>Hoodies</a></li>
+        <li><a href="#tracksuits"><span class="no">02</span>Tracksuits</a></li>
+        <li><a href="#softball"><span class="no">03</span>Softball</a></li>
+        <li><a href="#baseball"><span class="no">04</span>Baseball</a></li>
+        <li><a href="#basketball"><span class="no">05</span>Basketball</a></li>
+        <li><a href="#sportswear"><span class="no">06</span>Sportswear</a></li>
+        <li><a href="#shorts"><span class="no">07</span>Sports Shorts</a></li>
+        <li><a href="#bags"><span class="no">08</span>Sports Bags</a></li>
+        <li><a href="#caps"><span class="no">09</span>Caps &amp; Hats</a></li>
+        <li><a href="#leather"><span class="no">10</span>Leather Wear</a></li>
       </ul>
+      <a class="foot-viewall" href="#products">View All Categories <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </nav>
+    <div class="f-contact">
+      <h3 class="foot-h">Get in Touch</h3>
+      <address class="f-rows">
+        <a class="f-row" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20to%20inquire%20about%20custom%20sportswear." target="_blank" rel="noopener">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg></span>
+          <span><span class="cl">WhatsApp</span><span class="val">+92 319 3466806</span><small>Chat for orders &amp; quotes</small></span>
+        </a>
+        <a class="f-row" href="mailto:info@amirsport.com">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <span><span class="cl">Email</span><span class="val">info@amirsport.com</span><small>Send your design files</small></span>
+        </a>
+        <a class="f-row" href="https://www.facebook.com/profile.php?id=61577608780052" target="_blank" rel="noopener" aria-label="Amir Sport on Facebook">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-fb"/></svg></span>
+          <span><span class="cl">Facebook</span><span class="val">Amir Sport</span><small>Follow our latest designs</small></span>
+        </a>
+        <div class="f-row">
+          <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <span><span class="cl">Location</span><span class="val">Sialkot, Punjab, Pakistan</span><small>Worldwide shipping for export orders</small></span>
+        </div>
+      </address>
     </div>
     <div class="news">
-      <h3>Stay Connected</h3>
-      <p>Subscribe to our newsletter for latest updates.</p>
-      <form class="news-form" id="newsForm">
-        <input type="email" id="newsEmail" placeholder="Your Email Address" aria-label="Your email address" required />
-        <button type="submit" aria-label="Subscribe"><svg class="icon"><use href="#i-arrow"/></svg></button>
-      </form>
-      <p class="news-note">Opens your email app to send the subscribe request.</p>
-      <div class="socials">
-        <a href="https://www.facebook.com/profile.php?id=61577608780052" target="_blank" rel="noopener" aria-label="Amir Sport on Facebook"><svg class="icon"><use href="#i-fb"/></svg></a>
-        <a href="#contact" aria-label="Amir Sport on Instagram"><svg class="icon"><use href="#i-ig"/></svg></a>
-        <a href="#contact" aria-label="Amir Sport on YouTube"><svg class="icon"><use href="#i-yt"/></svg></a>
-        <a href="#contact" aria-label="Amir Sport on LinkedIn"><svg class="icon"><use href="#i-in"/></svg></a>
+      <div class="news-tx">
+        <h3 class="foot-h">Stay Updated</h3>
+        <p>New designs and offers, straight to you. Enter your email — WhatsApp opens with a ready message, just press send there.</p>
+      </div>
+      <div class="news-form-wrap">
+        <form class="news-form" id="newsForm" novalidate>
+          <label class="sr-only" for="newsEmail">Email address</label>
+          <input id="newsEmail" name="email" type="email" required aria-required="true" placeholder="Enter your email" autocomplete="email" aria-describedby="newsErr" />
+          <button class="news-btn" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Join via WhatsApp</button>
+        </form>
+        <p class="news-error" id="newsErr" role="alert" hidden></p>
+        <p class="news-msg" id="newsMsg" role="status" hidden>WhatsApp opened with your message ready — press send there and you&rsquo;re on the list.</p>
+        <p class="news-alt">Prefer email? <a href="mailto:info@amirsport.com?subject=Subscribe%20to%20Amir%20Sport%20updates">Write to info@amirsport.com</a></p>
+      </div>
+      <div class="foot-ace" aria-hidden="true">
+        <span class="ace-say">Join the team!</span>
+        <img src="assets/ace-mascot.webp" alt="" width="460" height="771" loading="lazy" decoding="async" />
       </div>
     </div>
   </div>
   <div class="footer-bottom">
     <div class="wrap">
-      <span>&copy; 2026 Amir Sport. All Rights Reserved.</span>
+      <span>&copy; 2026 <b>Amir Sport</b>. All Rights Reserved.</span>
       <span>Designed for the Global Market &nbsp;|&nbsp; Made with <span class="heart">&hearts;</span> in Pakistan</span>
+      <a class="to-top" href="#top">Back to Top <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </footer>
@@ -3273,14 +3463,27 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     startFilm();
   });
 
-  /* newsletter — opens the visitor's email app, no fake subscribe */
+  /* newsletter — no fake subscribe: WhatsApp opens with a ready
+     message carrying the visitor's email; they press send there */
   document.getElementById("newsForm").addEventListener("submit", function(e){
     e.preventDefault();
-    var email = document.getElementById("newsEmail").value.trim();
-    if (!email) return;
-    window.location.href = "mailto:info@amirsport.com?subject=" +
-      encodeURIComponent("Newsletter Subscribe — Amir Sport") +
-      "&body=" + encodeURIComponent("Please subscribe this email to Amir Sport updates: " + email);
+    var input = document.getElementById("newsEmail");
+    var err = document.getElementById("newsErr");
+    var msg = document.getElementById("newsMsg");
+    var email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      err.textContent = "Please enter a valid email address.";
+      err.hidden = false;
+      msg.hidden = true;
+      input.focus();
+      return;
+    }
+    err.hidden = true;
+    var url = "https://wa.me/923193466806?text=" + encodeURIComponent(
+      "Assalam-o-Alaikum Amir Sport, please add me to your updates list. My email is " + email + ".");
+    var win = window.open(url, "_blank", "noopener");
+    if (!win) window.location.href = url;
+    msg.hidden = false;
   });
 
 
