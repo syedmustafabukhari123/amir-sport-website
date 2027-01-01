@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <link rel="preload" as="image" href="assets/hero-1.webp" media="(min-width:681px)" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/hero-1m.webp" media="(max-width:680px)" fetchpriority="high" />
-<script>(function(){var d=document.documentElement;var h=location.hash;var nonHome=h==="#contact"||/^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies)(\/|$)/.test(h);d.classList.add("hdr");if(!nonHome){d.classList.add("home-view");if(!h||h==="#top")d.classList.add("over-hero");}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");if(h&&h!=="#top")return;try{if(sessionStorage.getItem("amir-preloader-seen"))return;sessionStorage.setItem("amir-preloader-seen","1");}catch(e){}d.classList.add("preloading");})();</script>
+<script>(function(){var d=document.documentElement;var h=location.hash;var nonHome=h==="#contact"||/^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(h);d.classList.add("hdr");if(!nonHome){d.classList.add("home-view");if(!h||h==="#top")d.classList.add("over-hero");}if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("js");if(h&&h!=="#top")return;try{if(sessionStorage.getItem("amir-preloader-seen"))return;sessionStorage.setItem("amir-preloader-seen","1");}catch(e){}d.classList.add("preloading");})();</script>
 <title>Amir Sport — Premium Sportswear &amp; Equipment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -146,6 +146,7 @@ nav.main .chev{width:15px;height:15px;color:var(--teal-bright);transition:transf
 .has-drop.open .chev{transform:rotate(180deg)}
 .dropdown{
   position:absolute;top:calc(100% + 16px);left:0;min-width:238px;color:#fff;
+  max-height:calc(100dvh - var(--head-h) - 28px);overflow-y:auto;overscroll-behavior:contain;
   background:linear-gradient(165deg,#0a2026,#050f12);border:1px solid rgba(25,211,224,.32);
   border-radius:14px;box-shadow:0 28px 54px rgba(0,0,0,.45);padding:8px;
   opacity:0;visibility:hidden;transform:translateY(6px);transition:.18s;
@@ -576,8 +577,6 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
   .sec-head .lines::before,.sec-head .lines::after{max-width:34px}
   .sec-head h2{font-size:29px;white-space:nowrap}
   .cards{grid-template-columns:1fr 1fr;gap:12px}
-  .cards .card:nth-child(9){grid-column:span 2;aspect-ratio:2/1}
-  .cards .card:nth-child(9) img{object-position:center 36%}
   .card{aspect-ratio:1/1}
   .card .card-in{padding:14px}
   .card .cat{font-size:14.5px}
@@ -731,11 +730,16 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
 .card-softball img{object-position:center}
 .card-baseball img{object-position:center}
 .card-basketball img{object-position:center}
-/* 9 homepage categories, all square tiles in one frame:
-   laptop and tablet 3 cols x 3 rows, phone 2 cols with the
-   ninth tile spanning the full width (see the 680px block) */
+/* 10 homepage categories, all square tiles in one frame:
+   laptop 5 cols x 2 rows, tablet 4 cols with the last two
+   tiles spanning half the row each, phone 2 cols x 5 rows */
 @media (min-width:681px){
-  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(5,1fr)}
+}
+@media (min-width:681px) and (max-width:1150px){
+  .cards{grid-template-columns:repeat(4,1fr)}
+  .cards .card:nth-child(9),.cards .card:nth-child(10){grid-column:span 2;aspect-ratio:2/1}
+  .cards .card:nth-child(9) img,.cards .card:nth-child(10) img{object-position:center 36%}
 }
 .card-sportswear img{object-position:center}
 .card-tracksuits img{object-position:center}
@@ -743,6 +747,7 @@ html.js .reveal.in{animation:riseIn .75s var(--ease) both;animation-delay:var(--
 .card-bags img{object-position:center}
 .card-caps img{object-position:center}
 .card-hoodies img{object-position:center}
+.card-leather img{object-position:center}
 .view-square .design-grid{max-width:1120px;margin-left:auto;margin-right:auto}
 .view-square .design-media{background:#fff}
 .view-square .design-media .sku-tag{left:auto;right:14px}
@@ -995,6 +1000,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1.2 11a2 2 0 0 1-2 2.2H5.8a2 2 0 0 1-2-2.2z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
     <symbol id="i-cap" viewBox="0 0 24 24"><path d="M4 15.5a8 8 0 0 1 16 0z"/><path d="M2.5 15.5h19c.8 0 1.2 1 .6 1.6-.9 1-3.4 1.4-6.1 1.4H8c-2.7 0-5.2-.4-6.1-1.4-.6-.6-.2-1.6.6-1.6z"/><path d="M12 7.5v8"/></symbol>
     <symbol id="i-hoodie" viewBox="0 0 24 24"><path d="M9 3.2a3.6 3.6 0 0 1 6 0l3.4 2.4a2 2 0 0 1 .6 1.6V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V7.2a2 2 0 0 1 .6-1.6z"/><path d="M9 3.2c0 2.1 1.3 3.4 3 3.4s3-1.3 3-3.4M9.4 21.5v-3.8l2.6-1.1 2.6 1.1v3.8"/></symbol>
+    <symbol id="i-leather" viewBox="0 0 24 24"><path d="M8.6 3.4 4.2 5.9a2 2 0 0 0-.9 1.5L2.7 11l2.8.9V20a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-8.1l2.8-.9-.6-3.6a2 2 0 0 0-.9-1.5L15.4 3.4a3.6 3.6 0 0 1-6.8 0z"/><path d="M12 7.2v14.3M8.6 3.4 12 7.2l3.4-3.8"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
     <symbol id="i-plane" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
@@ -1052,6 +1058,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
           <a href="#bags">Sports Bags <svg class="icon"><use href="#i-arrow"/></svg></a>
           <a href="#caps">Caps &amp; Hats <svg class="icon"><use href="#i-arrow"/></svg></a>
           <a href="#hoodies">Hoodies <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a href="#leather">Leather Wear <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
       <a href="#about">About Us</a>
@@ -1082,6 +1089,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     <a href="#bags">Sports Bags <svg class="icon"><use href="#i-chev-r"/></svg></a>
     <a href="#caps">Caps &amp; Hats <svg class="icon"><use href="#i-chev-r"/></svg></a>
     <a href="#hoodies">Hoodies <svg class="icon"><use href="#i-chev-r"/></svg></a>
+    <a href="#leather">Leather Wear <svg class="icon"><use href="#i-chev-r"/></svg></a>
     </div>
     <a href="#about">About Us <svg class="icon"><use href="#i-chev-r"/></svg></a>
     <a href="#manufacturing">Manufacturing <svg class="icon"><use href="#i-chev-r"/></svg></a>
@@ -1134,7 +1142,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="lines"><h2>Explore Our Products</h2></div>
-        <p>Wide Range of Sports Products for Global Markets — 9 categories, 54 designs</p>
+        <p>Wide Range of Sports Products for Global Markets — 10 categories, 60 designs</p>
       </div>
       <div class="cards">
         <a class="card card-softball reveal" href="#softball" aria-label="Softball — view 6 designs">
@@ -1172,6 +1180,10 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <a class="card card-hoodies reveal" href="#hoodies" aria-label="Hoodies — view 6 designs">
           <img src="assets/hoodies-as-hod-01.webp" alt="AS-HOD-01 Midnight Teal — Hoodies design, black pullover hoodie with teal raglan sleeves, twin white sleeve stripes, black hood and kangaroo pocket, white drawstrings and bold white arched AMIR SPORT chest lettering" width="2048" height="2048" loading="lazy" decoding="async" />
           <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-hoodie"/></svg>Hoodies</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
+        </a>
+        <a class="card card-leather reveal" href="#leather" aria-label="Leather Wear — view 6 designs">
+          <img src="assets/leather-as-lth-01.webp" alt="AS-LTH-01 Midnight Black — Leather Wear design, black leather biker jacket with asymmetric brushed silver zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding" width="2048" height="2048" loading="lazy" decoding="async" />
+          <span class="card-in"><span class="cat"><svg class="icon"><use href="#i-leather"/></svg>Leather Wear</span><span class="go"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
         </a>
       </div>
     </div>
@@ -2110,6 +2122,105 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   </div>
 </section>
 
+<!-- Leather Wear category view -->
+<section class="view view-square" id="view-category-lth" hidden aria-label="Leather Wear category">
+  <div class="view-band">
+    <div class="wrap view-band-in">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="#top">Home</a><svg class="icon"><use href="#i-chev-r"/></svg>
+        <a href="#products">Products</a><svg class="icon"><use href="#i-chev-r"/></svg>
+        <b>Leather Wear</b>
+      </nav>
+      <h1>Leather <span class="teal">Wear</span></h1>
+      <p>Custom leather jackets at wholesale prices, made in Sialkot. Six biker designs in natural leather colours — asymmetric zip, quilted shoulders and subtle embossed AMIR branding on a clean white frame — every colour, lining and logo can be customised for your brand.</p>
+      <span class="count-chip"><i></i>6 Designs</span>
+    </div>
+  </div>
+  <div class="wrap cat-body">
+    <div class="design-grid">
+        <article class="design-card">
+          <a class="design-media" href="#leather/AS-LTH-01" aria-label="AS-LTH-01 Midnight Black — view design">
+            <span class="sku-tag">AS-LTH-01</span>
+            <img src="assets/leather-as-lth-01.webp" alt="AS-LTH-01 Midnight Black — Leather Wear design, black leather biker jacket with asymmetric brushed silver zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-LTH-01 &middot; Leather Wear</span>
+            <h3><a href="#leather/AS-LTH-01">Midnight Black</a></h3>
+            <p>Black biker jacket, silver zips, quilted shoulders.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Leather%20Wear%20design%20AS-LTH-01%20%28Midnight%20Black%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#leather/AS-LTH-02" aria-label="AS-LTH-02 Cognac Brown — view design">
+            <span class="sku-tag">AS-LTH-02</span>
+            <img src="assets/leather-as-lth-02.webp" alt="AS-LTH-02 Cognac Brown — Leather Wear design, cognac brown leather biker jacket with asymmetric antique brass zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-LTH-02 &middot; Leather Wear</span>
+            <h3><a href="#leather/AS-LTH-02">Cognac Brown</a></h3>
+            <p>Cognac biker jacket, brass zips, quilted shoulders.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Leather%20Wear%20design%20AS-LTH-02%20%28Cognac%20Brown%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#leather/AS-LTH-03" aria-label="AS-LTH-03 Chocolate Brown — view design">
+            <span class="sku-tag">AS-LTH-03</span>
+            <img src="assets/leather-as-lth-03.webp" alt="AS-LTH-03 Chocolate Brown — Leather Wear design, chocolate brown leather biker jacket with asymmetric brushed silver zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-LTH-03 &middot; Leather Wear</span>
+            <h3><a href="#leather/AS-LTH-03">Chocolate Brown</a></h3>
+            <p>Chocolate biker jacket, silver zips, quilted shoulders.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Leather%20Wear%20design%20AS-LTH-03%20%28Chocolate%20Brown%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#leather/AS-LTH-04" aria-label="AS-LTH-04 Oxblood Burgundy — view design">
+            <span class="sku-tag">AS-LTH-04</span>
+            <img src="assets/leather-as-lth-04.webp" alt="AS-LTH-04 Oxblood Burgundy — Leather Wear design, oxblood burgundy leather biker jacket with asymmetric antique brass zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-LTH-04 &middot; Leather Wear</span>
+            <h3><a href="#leather/AS-LTH-04">Oxblood Burgundy</a></h3>
+            <p>Oxblood biker jacket, brass zips, quilted shoulders.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Leather%20Wear%20design%20AS-LTH-04%20%28Oxblood%20Burgundy%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#leather/AS-LTH-05" aria-label="AS-LTH-05 Tan Camel — view design">
+            <span class="sku-tag">AS-LTH-05</span>
+            <img src="assets/leather-as-lth-05.webp" alt="AS-LTH-05 Tan Camel — Leather Wear design, tan camel leather biker jacket with asymmetric antique brass zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-LTH-05 &middot; Leather Wear</span>
+            <h3><a href="#leather/AS-LTH-05">Tan Camel</a></h3>
+            <p>Tan biker jacket, brass zips, quilted shoulders.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Leather%20Wear%20design%20AS-LTH-05%20%28Tan%20Camel%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+        <article class="design-card">
+          <a class="design-media" href="#leather/AS-LTH-06" aria-label="AS-LTH-06 Charcoal Grey — view design">
+            <span class="sku-tag">AS-LTH-06</span>
+            <img src="assets/leather-as-lth-06.webp" alt="AS-LTH-06 Charcoal Grey — Leather Wear design, charcoal grey leather biker jacket with asymmetric brushed silver zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding" width="2048" height="2048" loading="lazy" decoding="async" />
+          </a>
+          <div class="design-info">
+            <span class="sku">AS-LTH-06 &middot; Leather Wear</span>
+            <h3><a href="#leather/AS-LTH-06">Charcoal Grey</a></h3>
+            <p>Charcoal biker jacket, silver zips, quilted shoulders.</p>
+            <a class="quote-btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20Leather%20Wear%20design%20AS-LTH-06%20%28Charcoal%20Grey%29.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get Quote on WhatsApp</a>
+          </div>
+        </article>
+    </div>
+    <div class="cat-note">
+      <div>
+        <h3>Your design, <span class="teal">our craft</span></h3>
+        <p>Share your own design or pick one above — any leather colour, with your lining and logo. Send it on WhatsApp and get a wholesale quote with MOQ and delivery time.</p>
+      </div>
+      <a class="btn" href="https://wa.me/923193466806?text=Assalam-o-Alaikum%20Amir%20Sport%2C%20I%20want%20a%20quote%20for%20custom%20Leather%20Wear.%20Please%20share%20price%2C%20MOQ%20and%20delivery%20time." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
 <!-- Sportswear design detail view -->
 <section class="view" id="view-detail" hidden aria-label="Design detail">
   <div class="wrap detail-body">
@@ -2213,6 +2324,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
                 <option>Sports Bags</option>
                 <option>Caps &amp; Hats</option>
                 <option>Hoodies</option>
+                <option>Leather Wear</option>
               </select>
             </div>
             <div class="field">
@@ -2281,6 +2393,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
         <li><a href="#bags"><svg class="icon"><use href="#i-chev-r"/></svg>Sports Bags</a></li>
         <li><a href="#caps"><svg class="icon"><use href="#i-chev-r"/></svg>Caps &amp; Hats</a></li>
         <li><a href="#hoodies"><svg class="icon"><use href="#i-chev-r"/></svg>Hoodies</a></li>
+        <li><a href="#leather"><svg class="icon"><use href="#i-chev-r"/></svg>Leather Wear</a></li>
       </ul>
     </div>
     <div class="news">
@@ -2465,7 +2578,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   /* keep the nav underline on the section actually being viewed
      (category/design hashes light up Products) */
   var navLinks = document.querySelectorAll("nav.main > a");
-  var productHashes = ["#products","#softball","#baseball","#basketball","#sportswear","#tracksuits","#shorts","#bags","#caps"];
+  var productHashes = ["#products","#softball","#baseball","#basketball","#sportswear","#tracksuits","#shorts","#bags","#caps","#hoodies","#leather"];
   function syncNav(){
     var h = location.hash || "#top";
     var isProduct = productHashes.indexOf(h) !== -1 || h.indexOf("/") !== -1;
@@ -2673,6 +2786,13 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     { label:"AS-HOD-04 Royal Classic", hint:"Royal blue hoodie", href:"#hoodies/AS-HOD-04", design:true, keys:"hoodie pullover fleece as-hod-04 royal classic" },
     { label:"AS-HOD-05 Crimson Strike", hint:"Crimson hoodie", href:"#hoodies/AS-HOD-05", design:true, keys:"hoodie pullover fleece as-hod-05 crimson strike" },
     { label:"AS-HOD-06 Charcoal Gold", hint:"Charcoal and gold hoodie", href:"#hoodies/AS-HOD-06", design:true, keys:"hoodie pullover fleece as-hod-06 charcoal gold" },
+    { label:"Leather Wear", hint:"6 leather jacket designs", href:"#leather", keys:"leather wear jacket biker coat winter designs" },
+    { label:"AS-LTH-01 Midnight Black", hint:"Midnight Black leather jacket", href:"#leather/AS-LTH-01", design:true, keys:"leather jacket biker as-lth-01 midnight black" },
+    { label:"AS-LTH-02 Cognac Brown", hint:"Cognac Brown leather jacket", href:"#leather/AS-LTH-02", design:true, keys:"leather jacket biker as-lth-02 cognac brown" },
+    { label:"AS-LTH-03 Chocolate Brown", hint:"Chocolate Brown leather jacket", href:"#leather/AS-LTH-03", design:true, keys:"leather jacket biker as-lth-03 chocolate brown" },
+    { label:"AS-LTH-04 Oxblood Burgundy", hint:"Oxblood Burgundy leather jacket", href:"#leather/AS-LTH-04", design:true, keys:"leather jacket biker as-lth-04 oxblood burgundy" },
+    { label:"AS-LTH-05 Tan Camel", hint:"Tan Camel leather jacket", href:"#leather/AS-LTH-05", design:true, keys:"leather jacket biker as-lth-05 tan camel" },
+    { label:"AS-LTH-06 Charcoal Grey", hint:"Charcoal Grey leather jacket", href:"#leather/AS-LTH-06", design:true, keys:"leather jacket biker as-lth-06 charcoal grey" },
     { label:"About Amir Sport", hint:"Your manufacturing partner", href:"#about", keys:"about company partner" },
     { label:"Manufacturing", hint:"Inside our factory", href:"#manufacturing", keys:"manufacturing factory production private label custom" },
     { label:"Quality Assurance", hint:"Standards you can trust", href:"#quality", keys:"quality assurance standards shipping support" },
@@ -2868,7 +2988,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     });
   }
 
-  /* ---------- Category / design routing (all 9 categories, 54 designs) ----------
+  /* ---------- Category / design routing (all 10 categories, 60 designs) ----------
      #softball              -> category grid (opens instantly at top)
      #softball/AS-SFB-01    -> design detail
      #baseball[/AS-BSB-01]  -> same pattern for Baseball
@@ -2880,6 +3000,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
      #bags[/AS-BAG-01]      -> same pattern for Sports Bags
      #caps[/AS-CAP-01]      -> same pattern for Caps & Hats
      #hoodies[/AS-HOD-01]   -> same pattern for Hoodies
+     #leather[/AS-LTH-01]   -> same pattern for Leather Wear
      Browser Back returns to the previous view at its saved scroll. */
   var CATS = {
     softball: {
@@ -3129,6 +3250,35 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
           alt:"AS-HOD-06 Charcoal Gold — Hoodies design, charcoal pullover hoodie with black raglan sleeves, twin gold sleeve stripes, black hood and kangaroo pocket, gold drawstrings and bold gold arched AMIR SPORT chest lettering",
           desc:"Charcoal pullover hoodie with black raglan sleeves, twin gold sleeve stripes, black hood and kangaroo pocket, gold drawstrings and bold gold arched AMIR SPORT lettering across the chest — a premium finish for championship teams. Colours, lettering and logo fully customisable." }
       ]
+    },
+    leather: {
+      label: "Leather Wear", imgPrefix: "assets/leather-", imgSuffix: ".webp",
+      imgW: 2048, imgH: 2048, square: true,
+      catLine: "Leather Wear \u00b7 Leather biker jacket \u00b7 Made in Sialkot, Pakistan",
+      fabric: "Genuine leather with quilted shoulders (market-standard starting point \u2014 leather and lining options confirmed on quote)",
+      custom: "Your leather colour, lining, hardware finish and logo \u2014 full custom design",
+      sizes: "Adult sizes; custom size chart shared on request",
+      relatedSub: "Same catalogue frame \u2014 leather biker jacket on clean white, six natural colourways \u2014 tap any design to view it.",
+      designs: [
+        { sku:"AS-LTH-01", name:"Midnight Black",
+          alt:"AS-LTH-01 Midnight Black — Leather Wear design, black leather biker jacket with asymmetric brushed silver zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding",
+          desc:"Midnight Black leather biker jacket with an asymmetric brushed silver front zip, notched snap lapels, quilted shoulders, diagonal zip pockets, zip cuffs and a subtle embossed AMIR chest mark — a natural black colourway. Leather colour, lining and logo fully customisable." },
+        { sku:"AS-LTH-02", name:"Cognac Brown",
+          alt:"AS-LTH-02 Cognac Brown — Leather Wear design, cognac brown leather biker jacket with asymmetric antique brass zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding",
+          desc:"Cognac Brown leather biker jacket with an asymmetric antique brass front zip, notched snap lapels, quilted shoulders, diagonal zip pockets, zip cuffs and a subtle embossed AMIR chest mark — a natural cognac brown colourway. Leather colour, lining and logo fully customisable." },
+        { sku:"AS-LTH-03", name:"Chocolate Brown",
+          alt:"AS-LTH-03 Chocolate Brown — Leather Wear design, chocolate brown leather biker jacket with asymmetric brushed silver zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding",
+          desc:"Chocolate Brown leather biker jacket with an asymmetric brushed silver front zip, notched snap lapels, quilted shoulders, diagonal zip pockets, zip cuffs and a subtle embossed AMIR chest mark — a natural chocolate brown colourway. Leather colour, lining and logo fully customisable." },
+        { sku:"AS-LTH-04", name:"Oxblood Burgundy",
+          alt:"AS-LTH-04 Oxblood Burgundy — Leather Wear design, oxblood burgundy leather biker jacket with asymmetric antique brass zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding",
+          desc:"Oxblood Burgundy leather biker jacket with an asymmetric antique brass front zip, notched snap lapels, quilted shoulders, diagonal zip pockets, zip cuffs and a subtle embossed AMIR chest mark — a natural oxblood burgundy colourway. Leather colour, lining and logo fully customisable." },
+        { sku:"AS-LTH-05", name:"Tan Camel",
+          alt:"AS-LTH-05 Tan Camel — Leather Wear design, tan camel leather biker jacket with asymmetric antique brass zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding",
+          desc:"Tan Camel leather biker jacket with an asymmetric antique brass front zip, notched snap lapels, quilted shoulders, diagonal zip pockets, zip cuffs and a subtle embossed AMIR chest mark — a natural tan camel colourway. Leather colour, lining and logo fully customisable." },
+        { sku:"AS-LTH-06", name:"Charcoal Grey",
+          alt:"AS-LTH-06 Charcoal Grey — Leather Wear design, charcoal grey leather biker jacket with asymmetric brushed silver zip, notched lapels, quilted shoulders, diagonal zip pockets and subtle embossed AMIR chest branding",
+          desc:"Charcoal Grey leather biker jacket with an asymmetric brushed silver front zip, notched snap lapels, quilted shoulders, diagonal zip pockets, zip cuffs and a subtle embossed AMIR chest mark — a natural charcoal grey colourway. Leather colour, lining and logo fully customisable." }
+      ]
     }
   };
   var homeMain = document.querySelector("main");
@@ -3141,7 +3291,8 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     shorts: document.getElementById("view-category-sht"),
     bags: document.getElementById("view-category-bag"),
     caps: document.getElementById("view-category-cap"),
-    hoodies: document.getElementById("view-category-hod")
+    hoodies: document.getElementById("view-category-hod"),
+    leather: document.getElementById("view-category-lth")
   };
   var detailView = document.getElementById("view-detail");
   var contactView = document.getElementById("view-contact");
@@ -3243,7 +3394,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   }
   /* render from a hash; restoreY = saved scroll for Back/Forward, else top */
   function applyRoute(hash, restoreY){
-    var m = /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies)(?:\/([A-Z]{2}-[A-Z]{3}-\d\d))?$/.exec(hash || "");
+    var m = /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(?:\/([A-Z]{2}-[A-Z]{3}-\d\d))?$/.exec(hash || "");
     if (m && m[2] && designBySku(m[1], m[2]) >= 0) {
       renderDetail(m[1], designBySku(m[1], m[2]));
       showView("detail", m[1]);
@@ -3292,7 +3443,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       history.back(); /* returns to the grid at its saved scroll */
       return;
     }
-    if (hash === "#contact" || /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps)(\/|$)/.test(hash)) {
+    if (hash === "#contact" || /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(hash)) {
       e.preventDefault();
       var was = currentView;
       if (was === "detail" && hash.indexOf("#" + currentCat + "/") === 0) {
@@ -3314,7 +3465,7 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
     var y = e.state && typeof e.state.scrollY === "number" ? e.state.scrollY : null;
     applyRoute(location.hash, y === null ? undefined : y);
   });
-  if (location.hash === "#contact" || /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps)(\/|$)/.test(location.hash)) applyRoute(location.hash);
+  if (location.hash === "#contact" || /^#(softball|baseball|basketball|sportswear|tracksuits|shorts|bags|caps|hoodies|leather)(\/|$)/.test(location.hash)) applyRoute(location.hash);
 
   /* scroll reveal — gentle rise, staggered within each row */
   var revealEls = document.querySelectorAll(".reveal");
