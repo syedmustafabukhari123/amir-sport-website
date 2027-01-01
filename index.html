@@ -1017,33 +1017,80 @@ html.preloading #preloader{
 }
 .msg-dock.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
+.ace-launcher{position:relative;display:flex;justify-content:flex-end}
 .msg-btn{
-  position:relative;display:inline-flex;align-items:center;gap:11px;
-  background:linear-gradient(180deg,#0a1c21,var(--black));color:#fff;
-  border:1.5px solid rgba(25,211,224,.55);border-radius:999px;
-  padding:6px 22px 6px 7px;min-height:58px;font-weight:800;font-size:15px;letter-spacing:.01em;
-  box-shadow:0 16px 36px rgba(3,24,28,.34),0 0 22px rgba(0,183,197,.22),inset 0 1px 0 rgba(255,255,255,.14);
-  transition:transform .25s var(--ease),border-color .2s,background .2s;
+  position:relative;display:inline-flex;align-items:flex-end;padding:0;color:#fff;
+  font-weight:800;font-size:15px;letter-spacing:.01em;
+  transition:transform .25s var(--ease);
 }
-.msg-btn:hover{transform:translateY(-2px);border-color:var(--teal-bright)}
-.msg-btn .dot{position:absolute;top:7px;right:12px;width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2.5px var(--black)}
+.msg-btn:hover{transform:translateY(-2px)}
+.msg-btn:active{transform:scale(.97)}
+/* Ace — the Amir Sport robot mascot (user-supplied transparent cutout,
+   assets/ace-mascot.webp): full figure floats/bobs/tilts over a soft
+   ground shadow; the label pill tucks in at his feet */
+.mascot-figure{position:relative;flex:none;width:78px;pointer-events:none}
+.mascot-figure::after{
+  content:"";position:absolute;left:50%;bottom:0;width:64px;height:11px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,55,64,.45),rgba(0,55,64,0) 68%);
+  animation:mascotShadow 3.2s ease-in-out infinite;
+}
+.mascot-figure img{
+  width:100%;height:auto;transform-origin:50% 92%;
+  filter:drop-shadow(0 10px 16px rgba(3,24,28,.35));
+  animation:mascotFloat 3.2s ease-in-out infinite;
+}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-7px) rotate(1.6deg)}}
+@keyframes mascotShadow{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.9}50%{transform:translateX(-50%) scaleX(.78);opacity:.5}}
+.msg-btn .lbl{
+  position:relative;white-space:nowrap;margin-left:-16px;margin-bottom:9px;
+  padding:11px 18px 11px 23px;border-radius:999px;
+  background:linear-gradient(180deg,#0a1c21,var(--black));
+  border:1.5px solid rgba(25,211,224,.55);
+  box-shadow:0 16px 36px rgba(3,24,28,.34),0 0 22px rgba(0,183,197,.22),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:border-color .2s;
+}
+.msg-btn:hover .lbl{border-color:var(--teal-bright)}
+.msg-btn .dot{position:absolute;right:10px;bottom:44px;width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2.5px var(--black)}
 .msg-dock.open .msg-btn .dot{display:none}
-/* Ace — the Amir Sport mascot: black kit, teal headband, drawn in SVG
-   and animated with CSS (gentle bob, blinking eyes, periodic wave) */
+/* speech-bubble note beside Ace — pops in when the dock appears
+   mid-page, hides while the chat is open, dismissible via its x */
+.ace-note{
+  position:absolute;right:96px;bottom:calc(100% + 12px);z-index:2;
+  width:max-content;max-width:198px;cursor:pointer;
+  background:#fff;color:var(--ink);border:1.5px solid rgba(0,183,197,.45);
+  border-radius:15px;padding:10px 30px 10px 14px;
+  font-size:13.5px;font-weight:700;line-height:1.35;
+  box-shadow:0 14px 32px rgba(3,24,28,.22);
+  opacity:0;visibility:hidden;transform-origin:bottom right;
+}
+.ace-note::after{
+  content:"";position:absolute;right:30px;bottom:-7px;width:13px;height:13px;background:#fff;
+  border-right:1.5px solid rgba(0,183,197,.45);border-bottom:1.5px solid rgba(0,183,197,.45);
+  border-bottom-right-radius:3px;transform:rotate(45deg);
+}
+.msg-dock.show:not(.open) .ace-note.on{
+  visibility:visible;
+  animation:aceNoteIn .45s var(--ease) .5s both,aceNoteBob 3.2s ease-in-out 1.3s infinite;
+}
+@keyframes aceNoteIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes aceNoteBob{0%,100%{margin-bottom:0}50%{margin-bottom:4px}}
+.ace-note-x{
+  position:absolute;top:3px;right:3px;width:22px;height:22px;min-height:22px;padding:0;
+  border-radius:50%;display:grid;place-items:center;color:#7d979d;transition:background .15s,color .15s;
+}
+.ace-note-x:hover{background:var(--soft);color:var(--ink)}
+.ace-note-x .icon{width:11px;height:11px}
+/* panel-header avatar: Ace's head/shoulders cropped in a teal disc */
 .mascot-wrap{
-  position:relative;flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;
+  position:relative;flex:none;width:54px;height:54px;border-radius:50%;overflow:hidden;
   background:radial-gradient(circle at 50% 30%,#19d3e0,#00a5b3 68%,#04555f);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);
 }
-.mascot-wrap .mascot{position:absolute;left:50%;bottom:-7px;width:56px;height:56px;transform:translateX(-50%)}
-.mascot{animation:mascotBob 2.8s ease-in-out infinite}
-@keyframes mascotBob{0%,100%{margin-bottom:0}50%{margin-bottom:3px}}
-.mascot .m-eye{transform-box:fill-box;transform-origin:center;animation:mascotBlink 4.4s ease-in-out infinite}
-@keyframes mascotBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
-.mascot .m-wave{transform-box:fill-box;transform-origin:8% 96%;animation:mascotWave 3.6s ease-in-out infinite}
-@keyframes mascotWave{0%,52%,100%{transform:rotate(0deg)}62%{transform:rotate(-17deg)}72%{transform:rotate(9deg)}82%{transform:rotate(-15deg)}92%{transform:rotate(0deg)}}
-.mascot .m-head{transform-box:fill-box;transform-origin:50% 88%;animation:mascotTilt 5.6s ease-in-out infinite}
-@keyframes mascotTilt{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-2.4deg)}65%{transform:rotate(2.2deg)}}
+.mascot-wrap img{
+  position:absolute;left:50%;top:3px;width:64px;height:auto;max-width:none;margin-left:-32px;
+  transform-origin:50% 30%;animation:mascotHeadBob 3.6s ease-in-out infinite;
+}
+@keyframes mascotHeadBob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-2.5px) rotate(1.4deg)}}
 /* chat panel (replaces the old two-option message panel) */
 .msg-panel{
   width:min(366px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);
@@ -1058,8 +1105,6 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   background:linear-gradient(105deg,var(--teal-deep),#043a42 60%,var(--teal-dark));
 }
 .chat-head::after{content:"";position:absolute;top:-60%;right:52px;width:52px;height:230%;background:rgba(25,211,224,.20);transform:skewX(-18deg);pointer-events:none}
-.chat-head .mascot-wrap{width:50px;height:50px}
-.chat-head .mascot-wrap .mascot{width:61px;height:61px;bottom:-8px}
 .chat-head .tx{flex:1;min-width:0;position:relative;z-index:1}
 .chat-head b{display:block;font-size:17.5px;letter-spacing:-.01em;line-height:1.2}
 .chat-head span{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;font-weight:600;color:#c9e8eb}
@@ -1190,11 +1235,13 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 }
 @media (max-width:680px){
   .msg-dock{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .msg-btn{width:62px;height:62px;min-height:62px;padding:5px;justify-content:center;border-radius:50%}
+  .msg-btn{padding:2px}
+  .mascot-figure{width:64px}
+  .mascot-figure::after{width:52px}
   .msg-btn .lbl{display:none}
-  .msg-btn .mascot-wrap{width:50px;height:50px}
-  .msg-btn .mascot-wrap .mascot{width:61px;height:61px;bottom:-8px}
-  .msg-btn .dot{top:3px;right:3px}
+  .msg-btn .dot{right:0;bottom:auto;top:8px;box-shadow:0 0 0 2.5px #fff}
+  .ace-note{right:38px;bottom:calc(100% + 10px);max-width:176px;padding:9px 28px 9px 12px;font-size:12.5px}
+  .ace-note::after{right:24px}
   .msg-panel{width:calc(100vw - 28px);height:min(560px,calc(100dvh - 112px))}
   .contact-body{padding-bottom:104px}
   .contact-info{gap:12px}
@@ -1230,7 +1277,8 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   .pre-rule{transform:none}
   .msg-dock,.msg-btn,.contact-card{transition:none}
   .msg-dock.open .msg-panel{animation:none}
-  .mascot,.mascot .m-eye,.mascot .m-wave,.mascot .m-head,.bubble,.bubble.typing i{animation:none}
+  .mascot-figure img,.mascot-figure::after,.mascot-wrap img,.ace-note,.bubble,.bubble.typing i{animation:none}
+  .msg-dock.show:not(.open) .ace-note.on{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -2762,47 +2810,13 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
 </footer>
 
 
-<!-- Ace, the Amir Sport mascot — cloned into the chat button and panel
-     header by the script below; bob / blink / wave are pure CSS -->
-<template id="mascotTpl">
-  <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-    <g class="m-wave">
-      <path d="M85 84 Q99 70 101 52" fill="none" stroke="#0b161a" stroke-width="13" stroke-linecap="round"/>
-      <circle cx="102" cy="45" r="8.5" fill="#f2c29b"/>
-      <path d="M97 38l-2.5-5M103 37l.5-6M108.5 39l3.5-4.5" fill="none" stroke="#f2c29b" stroke-width="3.4" stroke-linecap="round"/>
-    </g>
-    <path d="M35 86 Q24 98 26 112" fill="none" stroke="#0b161a" stroke-width="12" stroke-linecap="round"/>
-    <circle cx="27" cy="114" r="7" fill="#f2c29b"/>
-    <path d="M27 120 C27 94 40 81 60 81 C80 81 93 94 93 120 Z" fill="#0b161a"/>
-    <path d="M46 82 Q60 91 74 82 L74 89 Q60 98 46 89 Z" fill="#00b7c5"/>
-    <path d="M60 90 L60 120" stroke="#19d3e0" stroke-width="3.4"/>
-    <text x="43" y="109" font-family="Archivo,sans-serif" font-size="14" font-weight="900" font-style="italic" fill="#19d3e0" text-anchor="middle">AS</text>
-    <rect x="53" y="72" width="14" height="12" rx="5" fill="#eab086"/>
-    <g class="m-head">
-      <circle cx="30" cy="56" r="6" fill="#f2c29b"/>
-      <circle cx="90" cy="56" r="6" fill="#f2c29b"/>
-      <circle cx="60" cy="54" r="30" fill="#f2c29b"/>
-      <path d="M31 50 Q28 26 46 21 L42 12 L54 18 L59 8 L65 18 L77 11 L75 21 Q91 26 89 50 Q76 39 60 39 Q43 39 31 50 Z" fill="#0b161a"/>
-      <path d="M30.5 47 Q60 36.5 89.5 47 L89.5 56.5 Q60 46 30.5 56.5 Z" fill="#00b7c5"/>
-      <path d="M30.5 51.5 Q60 41 89.5 51.5" fill="none" stroke="#eafcff" stroke-width="2.6"/>
-      <path d="M88 52 q9 2 11 10 q-7 1 -11 -3 Z" fill="#009dab"/>
-      <path d="M42.5 57.5 Q48 54.8 53.5 57.5M66.5 57.5 Q72 54.8 77.5 57.5" fill="none" stroke="#0b161a" stroke-width="2.8" stroke-linecap="round"/>
-      <g class="m-eye"><ellipse cx="48" cy="63" rx="3.7" ry="4.8" fill="#12262c"/><circle cx="49.4" cy="61.2" r="1.3" fill="#fff"/></g>
-      <g class="m-eye"><ellipse cx="72" cy="63" rx="3.7" ry="4.8" fill="#12262c"/><circle cx="73.4" cy="61.2" r="1.3" fill="#fff"/></g>
-      <path d="M60 66 q2.2 3 .4 5" fill="none" stroke="#d99a68" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M50 74.5 Q60 82.5 70 74.5" fill="none" stroke="#8a4b2a" stroke-width="3.2" stroke-linecap="round"/>
-      <ellipse cx="41" cy="71" rx="5.2" ry="3.4" fill="#f09a7a" opacity=".45"/>
-      <ellipse cx="79" cy="71" rx="5.2" ry="3.4" fill="#f09a7a" opacity=".45"/>
-    </g>
-  </svg>
-</template>
-
-<!-- floating chat dock: Ace the mascot opens the Amir Sport chatbot.
-     Hidden over the hero and footer, shown mid-page on every view. -->
+<!-- floating chat dock: Ace, the robot mascot, opens the Amir Sport
+     chatbot. Hidden over the hero and footer, shown mid-page on
+     every view, with a dismissible "How can I help you?" note. -->
 <div class="msg-dock" id="msgDock">
   <div class="msg-panel" id="msgPanel" role="dialog" aria-label="Chat with Ace, the Amir Sport assistant" hidden>
     <div class="chat-head">
-      <span class="mascot-wrap" data-mascot aria-hidden="true"></span>
+      <span class="mascot-wrap" aria-hidden="true"><img src="assets/ace-mascot.webp" alt="" width="460" height="771" /></span>
       <span class="tx">
         <b>Ace</b>
         <span><i aria-hidden="true"></i>Amir Sport Assistant &middot; Online</span>
@@ -2828,9 +2842,15 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       </button>
     </form>
   </div>
-  <button class="msg-btn" id="msgBtn" type="button" aria-expanded="false" aria-controls="msgPanel" aria-label="Chat with Ace, the Amir Sport assistant">
-    <span class="mascot-wrap" data-mascot aria-hidden="true"></span><span class="lbl" id="msgBtnLbl">Chat with Ace</span><span class="dot" aria-hidden="true"></span>
-  </button>
+  <div class="ace-launcher">
+    <div class="ace-note on" id="aceNote">
+      <span>How can I help you?</span>
+      <button class="ace-note-x" id="aceNoteX" type="button" aria-label="Dismiss note"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <button class="msg-btn" id="msgBtn" type="button" aria-expanded="false" aria-controls="msgPanel" aria-label="Chat with Ace, the Amir Sport assistant">
+      <span class="mascot-figure" aria-hidden="true"><img src="assets/ace-mascot.webp" alt="" width="460" height="771" /></span><span class="lbl" id="msgBtnLbl">Chat with Ace</span><span class="dot" aria-hidden="true"></span>
+    </button>
+  </div>
 </div>
 
 <!-- search overlay -->
@@ -3275,10 +3295,6 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
   var msgPanel = document.getElementById("msgPanel");
   var chatLog = document.getElementById("chatLog");
   var chatInput = document.getElementById("chatInput");
-  var mascotTpl = document.getElementById("mascotTpl");
-  document.querySelectorAll("[data-mascot]").forEach(function(slot){
-    slot.appendChild(mascotTpl.content.firstElementChild.cloneNode(true));
-  });
   function setMsgOpen(open){
     msgDock.classList.toggle("open", open);
     msgPanel.hidden = !open;
@@ -3291,6 +3307,18 @@ body.drawer-open .msg-dock{opacity:0;visibility:hidden;pointer-events:none}
       if (window.innerWidth > 680) chatInput.focus();
     }
   }
+  /* "How can I help you?" note — tapping it opens the chat; the x
+     dismisses it for the rest of the visit */
+  var aceNote = document.getElementById("aceNote");
+  try {
+    if (sessionStorage.getItem("amir-ace-note-dismissed")) aceNote.classList.remove("on");
+  } catch (e) {}
+  aceNote.addEventListener("click", function(){ setMsgOpen(true); });
+  document.getElementById("aceNoteX").addEventListener("click", function(e){
+    e.stopPropagation();
+    aceNote.classList.remove("on");
+    try { sessionStorage.setItem("amir-ace-note-dismissed", "1"); } catch (err) {}
+  });
   msgBtn.addEventListener("click", function(e){
     e.stopPropagation();
     setMsgOpen(!msgDock.classList.contains("open"));
